@@ -9,7 +9,7 @@ handle: "@bibliaclara.br"
 publicacao: bitbrowser
 
 # Slides 2 em diante: "preto" (só a capa tem imagem) ou "imagem" (recortes da arte)
-fundo_slides: preto
+fundo_slides: imagem          # slides internos com a capa borrada ao fundo (como nos primeiros posts)
 
 perfil: >
   Perfil de Instagram que explica a Bíblia de um jeito tão simples que até uma
