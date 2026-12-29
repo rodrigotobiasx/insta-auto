@@ -80,6 +80,13 @@ def posts_prontos(cfg, conta):
     for h in r.json():
         if h.get("status") != "pronto" or not h.get("slides"):
             continue
+        apos = h.get("publicar_apos")
+        if apos:
+            try:
+                if datetime.fromisoformat(apos) > datetime.now().astimezone():
+                    continue  # ainda não chegou o horário
+            except ValueError:
+                pass
         try:
             if datetime.fromisoformat(h.get("pronto_em", h["data"])) < limite:
                 continue  # velho demais: não publica atrasado
@@ -168,6 +175,66 @@ def fechar_avisos(page):
             break
 
 
+def labels_da_pagina(page):
+    try:
+        return page.evaluate("""() => Array.from(document.querySelectorAll('svg[aria-label], a[aria-label], div[role=button][aria-label], a[role=link] span'))
+            .map(e => e.getAttribute('aria-label') || e.innerText).filter(Boolean).slice(0, 80)""")
+    except Exception:
+        return []
+
+
+def tem_input_arquivo(page):
+    return page.locator('input[type="file"]').count() > 0
+
+
+def abrir_criar(page):
+    """Abre o fluxo de nova publicação, tentando vários caminhos (o layout muda conforme a largura)."""
+    try:
+        page.set_viewport_size({"width": 1500, "height": 950})
+        pausa(1, 2)
+    except Exception:
+        pass
+    padrao = re.compile(r"^(Criar|Create|Nova publicação|New post|Novo post)$", re.I)
+    tentativas = [
+        lambda: page.get_by_role("link", name=padrao).first.click(timeout=4000),
+        lambda: page.get_by_role("button", name=padrao).first.click(timeout=4000),
+        lambda: page.locator('svg[aria-label*="Criar"], svg[aria-label*="Create"], svg[aria-label*="Nova publica"], '
+                             'svg[aria-label*="New post"]').first.click(timeout=4000),
+        lambda: page.get_by_text(padrao).first.click(timeout=4000),
+    ]
+    for t in tentativas:
+        try:
+            t()
+            pausa()
+            break
+        except Exception:
+            continue
+    else:
+        # menu "Mais" (≡) às vezes guarda o Criar
+        try:
+            page.locator('svg[aria-label="Configurações"], svg[aria-label="Settings"], svg[aria-label="Mais"], '
+                         'svg[aria-label="More"]').first.click(timeout=4000)
+            pausa()
+            page.get_by_text(padrao).first.click(timeout=4000)
+            pausa()
+        except Exception:
+            log("rótulos na página:", labels_da_pagina(page))
+            raise RuntimeError("Não achei o botão Criar no Instagram")
+    if not tem_input_arquivo(page):
+        for papel in ("link", "menuitem", "button"):
+            try:
+                clicar(page, papel, T["publicacao"], timeout=3000)
+                break
+            except Exception:
+                continue
+        else:
+            try:
+                page.get_by_text(re.compile(T["publicacao"], re.I)).first.click(timeout=3000)
+                pausa()
+            except Exception:
+                pass
+
+
 def publicar_instagram(page, arquivos, legenda, ensaio=False):
     page.goto("https://www.instagram.com/", wait_until="domcontentloaded")
     pausa(4, 7)
@@ -180,24 +247,7 @@ def publicar_instagram(page, arquivos, legenda, ensaio=False):
     pausa(1, 2)
 
     # Criar -> Publicação
-    criado = False
-    for papel in ("link", "button"):
-        try:
-            clicar(page, papel, T["criar"], timeout=6000)
-            criado = True
-            break
-        except Exception:
-            continue
-    if not criado:
-        page.locator('svg[aria-label="Nova publicação"], svg[aria-label="New post"], '
-                     'svg[aria-label="Criar"], svg[aria-label="Create"]').first.click()
-        pausa()
-    for papel in ("link", "menuitem", "button"):
-        try:
-            clicar(page, papel, T["publicacao"], timeout=3000)
-            break
-        except Exception:
-            continue
+    abrir_criar(page)
 
     # Envia as imagens (várias = carrossel)
     entrada = page.locator('input[type="file"]').first

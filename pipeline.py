@@ -144,15 +144,15 @@ def criar_post_revisado(conta, angulo, historico):
     raise RuntimeError("Dois posts seguidos reprovados: " + "; ".join(rev.get("problemas", []) or ["formato inválido"]))
 
 
-def preparar(conta_id):
+def preparar(conta_id, publicar_apos=None, forcar=False):
     conta = carregar_conta(conta_id)
     historico = ler_json(hist_arq(conta_id), [])
-    if any(h["status"] == "preparado" for h in historico):
+    if not forcar and any(h["status"] == "preparado" for h in historico):
         log(conta_id, "já tem post preparado esperando; pulando")
         return
     angulo = escolher_angulo(conta, historico)
     agora = datetime.now(BRT)
-    post_id = f"{conta_id}-{agora:%Y%m%d-%H%M}"
+    post_id = f"{conta_id}-{agora:%Y%m%d-%H%M%S}"
     pasta = fila_dir(conta_id, post_id)
     os.makedirs(pasta, exist_ok=True)
     log(conta_id, "ângulo:", angulo["nome"])
@@ -184,7 +184,8 @@ def preparar(conta_id):
     gravar_json(os.path.join(pasta, "post.json"), post)
 
     historico.append({"id": post_id, "data": agora.isoformat(), "passagem": post.get("passagem"),
-                      "tema": post.get("tema"), "angulo": angulo["nome"], "status": "preparado"})
+                      "tema": post.get("tema"), "angulo": angulo["nome"], "status": "preparado",
+                      **({"publicar_apos": publicar_apos} if publicar_apos else {})})
     gravar_json(hist_arq(conta_id), historico)
     salvar_no_repo(f"preparado {post_id}")
 
@@ -268,9 +269,16 @@ def main():
         contas = prontas
     for c in cmd_list:
         if c == "preparar":
+            qtd = max(1, int(os.environ.get("QTD") or 1))
+            horarios = [x.strip() for x in (os.environ.get("HORARIOS") or "").split(",") if x.strip()]
             for conta in contas:
+              for k in range(qtd):
+                apos = None
+                if k < len(horarios):
+                    hh, mm = horarios[k].split(":")
+                    apos = datetime.now(BRT).replace(hour=int(hh), minute=int(mm), second=0, microsecond=0).isoformat()
                 try:
-                    preparar(conta)
+                    preparar(conta, apos, forcar=qtd > 1)
                 except Exception as e:
                     falhas.append(f"{conta}: {e}")
                     telegram.mensagem(f"⚠️ Não consegui preparar o post de {conta}: {str(e)[:500]}")

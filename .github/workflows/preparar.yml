@@ -9,6 +9,14 @@ on:
         description: 'id da conta (vazio = todas)'
         required: false
         default: ''
+      qtd:
+        description: 'quantos posts criar'
+        required: false
+        default: '1'
+      horarios:
+        description: 'horários de publicação, ex: 17:00,18:00'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -38,4 +46,6 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           IG_TOKEN_BIBLIACLARA: ${{ secrets.IG_TOKEN_BIBLIACLARA }}
           HORARIO_PUBLICACAO: '19:30'
+          QTD: ${{ github.event.inputs.qtd }}
+          HORARIOS: ${{ github.event.inputs.horarios }}
         run: python pipeline.py preparar ${{ github.event.inputs.conta }}
