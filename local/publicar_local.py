@@ -147,7 +147,7 @@ def abrir_perfil(cfg, pid):
 
 T = {
     "criar": r"^(Criar|Create|Nova publicação|New post)$",
-    "publicacao": r"^(Publicação|Post)$",
+    "publicacao": r"^(Publicação|Post|Postar)$",
     "corte": r"(Selecionar corte|Select crop|Selecionar recorte)",
     "avancar": r"^(Avançar|Next)$",
     "compartilhar": r"^(Compartilhar|Share)$",
@@ -194,11 +194,12 @@ def abrir_criar(page):
         pausa(1, 2)
     except Exception:
         pass
-    padrao = re.compile(r"^(Criar|Create|Nova publicação|New post|Novo post)$", re.I)
+    padrao = re.compile(r"^(Postar|Post|Criar|Create|Nova publicação|New post|Novo post)$", re.I)
     tentativas = [
         lambda: page.get_by_role("link", name=padrao).first.click(timeout=4000),
         lambda: page.get_by_role("button", name=padrao).first.click(timeout=4000),
-        lambda: page.locator('svg[aria-label*="Criar"], svg[aria-label*="Create"], svg[aria-label*="Nova publica"], '
+        lambda: page.locator('svg[aria-label="Postar"], svg[aria-label="Post"], svg[aria-label*="Criar"], '
+                             'svg[aria-label*="Create"], svg[aria-label*="Nova publica"], '
                              'svg[aria-label*="New post"]').first.click(timeout=4000),
         lambda: page.get_by_text(padrao).first.click(timeout=4000),
     ]
