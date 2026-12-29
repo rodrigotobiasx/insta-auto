@@ -119,9 +119,67 @@ def baixar(h):
 
 # ---------------- BitBrowser ----------------
 
+def achar_exe_bitbrowser(cfg):
+    if cfg.get("bitbrowser_exe") and os.path.exists(cfg["bitbrowser_exe"]):
+        return cfg["bitbrowser_exe"]
+    env = os.environ
+    bases = [env.get("ProgramFiles", r"C:\Program Files"), env.get("ProgramFiles(x86)", r"C:\Program Files (x86)"),
+             os.path.join(env.get("LOCALAPPDATA", ""), "Programs"), env.get("LOCALAPPDATA", ""), env.get("APPDATA", "")]
+    for base in bases:
+        for pasta in ("BitBrowser", "bitbrowser", "BitBrowser-global"):
+            for nome in ("BitBrowser.exe", "bitbrowser.exe"):
+                c = os.path.join(base, pasta, nome)
+                if base and os.path.exists(c):
+                    return c
+    # atalhos da Área de Trabalho e do menu Iniciar
+    perfil = env.get("USERPROFILE", "")
+    for pasta in (os.path.join(perfil, "Desktop"), os.path.join(perfil, "OneDrive", "Desktop"),
+                  os.path.join(perfil, "Área de Trabalho"), r"C:\Users\Public\Desktop",
+                  os.path.join(env.get("APPDATA", ""), r"Microsoft\Windows\Start Menu\Programs"),
+                  r"C:\ProgramData\Microsoft\Windows\Start Menu\Programs"):
+        try:
+            for raiz, _, nomes in os.walk(pasta):
+                for n in nomes:
+                    if n.lower().endswith(".lnk") and "bit" in n.lower() and "browser" in n.lower():
+                        return os.path.join(raiz, n)
+        except Exception:
+            pass
+    return None
+
+
+def iniciar_bitbrowser(cfg):
+    """Se o BitBrowser estiver fechado, abre ele e espera a API local responder."""
+    exe = achar_exe_bitbrowser(cfg)
+    if not exe:
+        log("o BitBrowser está fechado e não achei o programa para abrir; abra o BitBrowser")
+        return False
+    log("o BitBrowser estava fechado; abrindo:", exe)
+    try:
+        os.startfile(exe)
+    except Exception as e:
+        log("não consegui abrir o BitBrowser:", e)
+        return False
+    base = cfg.get("bitbrowser_api", "http://127.0.0.1:54345")
+    for _ in range(24):
+        time.sleep(5)
+        try:
+            requests.post(f"{base}/browser/list", json={"page": 0, "pageSize": 1}, timeout=10)
+            time.sleep(10)
+            return True
+        except requests.RequestException:
+            continue
+    log("abri o BitBrowser, mas a API local não respondeu em 2 min (precisa estar logado no BitBrowser)")
+    return False
+
+
 def bb(cfg, rota, dados):
     base = cfg.get("bitbrowser_api", "http://127.0.0.1:54345")
-    r = requests.post(f"{base}/{rota}", json=dados, timeout=120)
+    try:
+        r = requests.post(f"{base}/{rota}", json=dados, timeout=120)
+    except requests.ConnectionError:
+        if not iniciar_bitbrowser(cfg):
+            raise RuntimeError("O BitBrowser está fechado. Deixe o BitBrowser aberto (pode ficar minimizado).")
+        r = requests.post(f"{base}/{rota}", json=dados, timeout=120)
     j = r.json()
     if not j.get("success"):
         raise RuntimeError(f"BitBrowser {rota}: {j.get('msg')}")
