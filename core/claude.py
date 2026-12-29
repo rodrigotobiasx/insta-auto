@@ -5,7 +5,9 @@ import os
 
 from .comum import extrair_json, http, segredo
 
-MODELO_GEMINI = os.environ.get("GEMINI_MODELO_TEXTO", "gemini-2.5-flash")
+MODELOS_GEMINI = [m for m in [os.environ.get("GEMINI_MODELO_TEXTO")] if m] + [
+    "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite"]
+_modelo_ok = None
 MODELO_CLAUDE = os.environ.get("CLAUDE_MODELO", "claude-sonnet-5-5")
 
 
@@ -37,13 +39,25 @@ def _gemini(sistema, blocos, max_tokens):
             partes.append({"text": b["text"]})
         else:
             partes.append({"inline_data": {"mime_type": b["mime"], "data": b["data"]}})
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODELO_GEMINI}:generateContent"
-    r = http("POST", url, headers={"x-goog-api-key": segredo("GEMINI_API_KEY"), "Content-Type": "application/json"},
-             json={"system_instruction": {"parts": [{"text": sistema}]},
-                   "contents": [{"role": "user", "parts": partes}],
-                   "generationConfig": {"maxOutputTokens": max_tokens, "temperature": 0.9}}, tentativas=4)
+    global _modelo_ok
+    corpo = {"system_instruction": {"parts": [{"text": sistema}]},
+             "contents": [{"role": "user", "parts": partes}],
+             "generationConfig": {"maxOutputTokens": max_tokens, "temperature": 0.9}}
+    erros = []
+    for modelo in ([_modelo_ok] if _modelo_ok else []) + MODELOS_GEMINI:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent"
+        r = http("POST", url, headers={"x-goog-api-key": segredo("GEMINI_API_KEY"), "Content-Type": "application/json"},
+                 json=corpo, tentativas=3)
+        if r.status_code == 200:
+            _modelo_ok = modelo
+            break
+        erros.append(f"{modelo}: {r.status_code} {r.text[:200]}")
+        if r.status_code not in (400, 403, 404, 429):
+            break
+    else:
+        raise RuntimeError("Nenhum modelo Gemini respondeu: " + " | ".join(erros))
     if r.status_code != 200:
-        raise RuntimeError(f"Gemini texto {r.status_code}: {r.text[:500]}")
+        raise RuntimeError("Gemini texto: " + " | ".join(erros))
     cands = r.json().get("candidates", [])
     return "".join(p.get("text", "") for c in cands for p in c.get("content", {}).get("parts", []))
 
