@@ -1,0 +1,279 @@
+#!/usr/bin/env python3
+"""Piloto automático de Instagram.
+
+  python pipeline.py preparar   -> cria o próximo post de cada conta ativa e manda a prévia
+  python pipeline.py publicar   -> publica os posts preparados (respeitando o Telegram)
+  python pipeline.py renovar    -> renova os tokens do Instagram
+  python pipeline.py testar     -> roda tudo localmente sem APIs (MODO_TESTE=1)
+"""
+import os
+import shutil
+import subprocess
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+
+from core import gerar_post, imagem, instagram, montar, telegram
+from core.comum import (RAIZ, carregar_conta, contas_ativas, gravar_json, http, ler_json, log,
+                        teste)
+
+BRT = timezone(timedelta(hours=-3))
+HORARIO = os.environ.get("HORARIO_PUBLICACAO", "19:30")
+
+
+# ---------- utilidades ----------
+
+def hist_arq(conta_id):
+    return os.path.join(RAIZ, "historico", f"{conta_id}.json")
+
+
+def fila_dir(conta_id, post_id=""):
+    return os.path.join(RAIZ, "fila", conta_id, post_id)
+
+
+def git(*args, checar=True):
+    return subprocess.run(["git", *args], cwd=RAIZ, check=checar, capture_output=True, text=True)
+
+
+def salvar_no_repo(msg):
+    if teste() or not os.environ.get("GITHUB_ACTIONS"):
+        return
+    git("config", "user.name", "insta-auto")
+    git("config", "user.email", "insta-auto@users.noreply.github.com")
+    git("add", "-A")
+    if git("diff", "--cached", "--quiet", checar=False).returncode == 0:
+        return
+    git("commit", "-m", msg)
+    for _ in range(3):
+        if git("push", checar=False).returncode == 0:
+            return
+        git("pull", "--rebase", checar=False)
+    raise RuntimeError("Não consegui salvar no repositório (git push).")
+
+
+def url_publica(caminho):
+    rel = os.path.relpath(caminho, RAIZ).replace(os.sep, "/")
+    repo = os.environ.get("GITHUB_REPOSITORY", "usuario/repo")
+    ramo = os.environ.get("GITHUB_REF_NAME", "main")
+    return f"https://raw.githubusercontent.com/{repo}/{ramo}/{rel}"
+
+
+def esperar_urls(urls, limite=240):
+    fim = time.time() + limite
+    pendentes = list(urls)
+    while pendentes and time.time() < fim:
+        pendentes = [u for u in pendentes if http("HEAD", u).status_code != 200]
+        if pendentes:
+            time.sleep(10)
+    if pendentes:
+        raise RuntimeError(f"Imagens ainda não estão públicas: {pendentes[:2]}")
+
+
+def escolher_angulo(conta, historico):
+    angulos = conta["angulos"]
+    recentes = [h["angulo"] for h in historico[-3:]]
+    ultimo = historico[-1]["angulo"] if historico else None
+    nomes = [a["nome"] for a in angulos]
+    ini = (nomes.index(ultimo) + 1) if ultimo in nomes else 0
+    for k in range(len(angulos)):
+        a = angulos[(ini + k) % len(angulos)]
+        if a["nome"] not in recentes:
+            return a
+    return angulos[ini % len(angulos)]
+
+
+def legenda_final(post, conta):
+    tags = []
+    for t in conta.get("hashtags_base", []) + post.get("hashtags", []):
+        t = "#" + t.lstrip("#").replace(" ", "")
+        if t.lower() not in [x.lower() for x in tags]:
+            tags.append(t)
+    fim = "\n\n".join([conta["cta"]["legenda"], f"Siga {conta['handle']}", " ".join(tags[:10])])
+    corpo = post["legenda"].strip()
+    limite = 2200 - len(fim) - 4  # limite de legenda do Instagram
+    if len(corpo) > limite:
+        corpo = corpo[:limite].rsplit("\n", 1)[0]
+    return corpo + "\n\n" + fim
+
+
+def opcoes_gancho(post):
+    g = post["ganchos"]
+    esc = max(0, min(int(post.get("gancho_escolhido", 0)), len(g) - 1))
+    outros = [i for i in (10, 11, 12, 1, 2) if i < len(g) and i != esc]
+    return [(esc, g[esc])] + [(i, g[i]) for i in outros[:2]]
+
+
+# ---------- etapas ----------
+
+def valido(p):
+    try:
+        ok = (len(p["ganchos"]) >= 1 and all(g.get("tag") and g.get("linhas") for g in p["ganchos"])
+              and 3 <= len(p["slides"]) and all(s.get("titulo") and s.get("texto") for s in p["slides"])
+              and p.get("legenda") and p.get("prompt_imagem"))
+    except (KeyError, TypeError):
+        return False
+    return bool(ok)
+
+
+def ajustar(p):
+    p["slides"] = p["slides"][:7]  # capa + 7 + CTA = 9 (limite do Instagram é 10)
+    for s in p["slides"]:
+        if isinstance(s["titulo"], str):
+            s["titulo"] = [s["titulo"]]
+    for g in p["ganchos"]:
+        if isinstance(g["linhas"], str):
+            g["linhas"] = [g["linhas"]]
+    return p
+
+
+def criar_post_revisado(conta, angulo, historico):
+    rev = {}
+    for tentativa in range(2):
+        post = gerar_post.criar(conta, angulo, historico)
+        if not valido(post):
+            log("post fora do formato, gerando de novo")
+            continue
+        rev = gerar_post.revisar(post)
+        if rev.get("aprovado"):
+            final = rev.get("post") if valido(rev.get("post")) else post
+            final["revisao"] = rev.get("problemas", [])
+            return ajustar(final)
+        log("revisão reprovou o post:", rev.get("problemas"))
+    raise RuntimeError("Dois posts seguidos reprovados: " + "; ".join(rev.get("problemas", []) or ["formato inválido"]))
+
+
+def preparar(conta_id):
+    conta = carregar_conta(conta_id)
+    historico = ler_json(hist_arq(conta_id), [])
+    if any(h["status"] == "preparado" for h in historico):
+        log(conta_id, "já tem post preparado esperando; pulando")
+        return
+    angulo = escolher_angulo(conta, historico)
+    agora = datetime.now(BRT)
+    post_id = f"{conta_id}-{agora:%Y%m%d-%H%M}"
+    pasta = fila_dir(conta_id, post_id)
+    os.makedirs(pasta, exist_ok=True)
+    log(conta_id, "ângulo:", angulo["nome"])
+
+    if teste():
+        post = ler_json(os.path.join(RAIZ, "exemplos", "post_exemplo.json"), None)
+        shutil.copy(os.path.join(RAIZ, "exemplos", "arte_exemplo.jpg"), os.path.join(pasta, "base.jpg"))
+        base = os.path.join(pasta, "base.jpg")
+    else:
+        post = criar_post_revisado(conta, angulo, historico)
+        base = imagem.gerar(post["prompt_imagem"], conta["estilos_arte"][angulo["arte"]],
+                            os.path.join(pasta, "base.jpg"))
+
+    post["angulo"] = angulo["nome"]
+    post["arte"] = angulo["arte"]
+    post["id"] = post_id
+    post["base"] = os.path.basename(base)
+    if teste():
+        crops, pos = [s.get("crop", [0.5, 0.4, 1.6]) for s in post["slides"]], "bottom"
+    else:
+        crops, pos = gerar_post.escolher_recortes(base, post["slides"])
+    post["crops"], post["capa_pos"] = crops, pos
+    post["legenda_final"] = legenda_final(post, conta)
+
+    opcoes = opcoes_gancho(post)
+    spec = montar.spec_render(post, conta, crops, pos, opcoes[0][1])
+    montar.renderizar(base, spec, pasta)
+    post["gancho_usado"] = opcoes[0][0]
+    gravar_json(os.path.join(pasta, "post.json"), post)
+
+    historico.append({"id": post_id, "data": agora.isoformat(), "passagem": post.get("passagem"),
+                      "tema": post.get("tema"), "angulo": angulo["nome"], "status": "preparado"})
+    gravar_json(hist_arq(conta_id), historico)
+    salvar_no_repo(f"preparado {post_id}")
+
+    pngs = [os.path.join(pasta, f"slide_{i}.png") for i in range(1, len(spec["slides"]) + 2)]
+    telegram.enviar_previa(conta, post_id, pngs, post, opcoes, HORARIO)
+    log("preparado:", post_id)
+
+
+def publicar_conta(conta_id, decisoes):
+    conta = carregar_conta(conta_id)
+    historico = ler_json(hist_arq(conta_id), [])
+    for h in historico:
+        if h["status"] != "preparado":
+            continue
+        pasta = fila_dir(conta_id, h["id"])
+        post = ler_json(os.path.join(pasta, "post.json"), None)
+        if not post:
+            h["status"] = "erro"
+            continue
+        dec = decisoes.get(h["id"])
+        if dec == "cancelar":
+            h["status"] = "cancelado"
+            telegram.mensagem(f"🚫 Post {h['id']} cancelado.")
+            continue
+        if isinstance(dec, int) and 0 <= dec < len(post["ganchos"]) and dec != post.get("gancho_usado"):
+            spec = montar.spec_render(post, conta, post["crops"], post["capa_pos"], post["ganchos"][dec])
+            montar.renderizar(os.path.join(pasta, post["base"]), spec, pasta)
+            post["gancho_usado"] = dec
+            gravar_json(os.path.join(pasta, "post.json"), post)
+            log("gancho trocado para", dec)
+        n = len(post["slides"]) + 2
+        jpgs = [os.path.join(pasta, f"slide_{i}.jpg") for i in range(1, n + 1)]
+        salvar_no_repo(f"slides finais {h['id']}")
+        urls = [url_publica(j) for j in jpgs]
+        if teste():
+            log("TESTE: publicaria", len(urls), "imagens:", urls[0])
+            h["status"], h["link"] = "publicado", "teste"
+            continue
+        try:
+            esperar_urls(urls)
+            media_id, link = instagram.publicar_carrossel(conta_id, urls, post["legenda_final"],
+                                                          conta.get("rotulo_ia", True))
+            h.update({"status": "publicado", "media_id": media_id, "link": link,
+                      "publicado_em": datetime.now(BRT).isoformat()})
+            telegram.mensagem(f"✅ Publicado em {conta['handle']}: {link}")
+        except Exception as e:
+            h["tentativas"] = h.get("tentativas", 0) + 1
+            if h["tentativas"] >= 3:
+                h["status"] = "erro"
+            telegram.mensagem(f"⚠️ Falha ao publicar {h['id']} ({h['tentativas']}/3): {str(e)[:500]}")
+            log("erro ao publicar:", e)
+    gravar_json(hist_arq(conta_id), historico)
+
+
+def main():
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "testar"
+    contas = [sys.argv[2]] if len(sys.argv) > 2 else contas_ativas()
+    if cmd == "testar":
+        os.environ["MODO_TESTE"] = "1"
+        cmd_list = ["preparar", "publicar"]
+    else:
+        cmd_list = [cmd]
+    falhas = []
+    for c in cmd_list:
+        if c == "preparar":
+            for conta in contas:
+                try:
+                    preparar(conta)
+                except Exception as e:
+                    falhas.append(f"{conta}: {e}")
+                    telegram.mensagem(f"⚠️ Não consegui preparar o post de {conta}: {str(e)[:500]}")
+        elif c == "publicar":
+            dec = telegram.decisoes()
+            for conta in contas:
+                try:
+                    publicar_conta(conta, dec)
+                except Exception as e:
+                    falhas.append(f"{conta}: {e}")
+            salvar_no_repo("publicação")
+        elif c == "renovar":
+            for conta in contas:
+                try:
+                    instagram.renovar_token(conta)
+                except Exception as e:
+                    falhas.append(f"{conta}: {e}")
+                    telegram.mensagem(f"⚠️ Token de {conta} não renovou: {str(e)[:300]}")
+            salvar_no_repo("tokens renovados")
+    if falhas:
+        log("FALHAS:", *falhas)
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,35 @@
+name: publicar
+# Publica o post do dia (19h30 de Brasília)
+on:
+  schedule:
+    - cron: '30 22 * * *'
+  workflow_dispatch:
+    inputs:
+      conta:
+        description: 'id da conta (vazio = todas)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: insta-auto
+  cancel-in-progress: false
+
+jobs:
+  rodar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: publicar
+        env:
+          SECRETS_JSON: ${{ toJSON(secrets) }}
+          HORARIO_PUBLICACAO: '19:30'
+        run: python pipeline.py publicar ${{ github.event.inputs.conta }}

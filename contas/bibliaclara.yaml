@@ -1,0 +1,68 @@
+# Configuração de uma conta. Para outra conta, copie este arquivo,
+# troque o "id" e ajuste os textos. O "id" vira parte do nome dos segredos:
+#   IG_TOKEN_<ID>  (ex.: IG_TOKEN_BIBLIACLARA)
+id: bibliaclara
+ativa: true
+handle: "@bibliaclara.br"
+
+perfil: >
+  Perfil de Instagram que explica a Bíblia de um jeito tão simples que até uma
+  criança de 7 anos entende e fica impressionada. Mostra que a pessoa leu ou
+  entendeu errado uma passagem e explica pelo contexto histórico, sem polêmica
+  denominacional. Nunca se apresenta como pastor, padre ou teólogo.
+
+publico: >
+  Cristãos brasileiros, evangélicos e católicos, maioria com mais de 35 anos,
+  que leem a Bíblia mas sentem que não entendem.
+
+# Último slide e fim da legenda
+cta:
+  titulo: ["A BÍBLIA FICA *FÁCIL*", "QUANDO ALGUÉM EXPLICA"]
+  texto: "Comece pelos 4 Evangelhos."
+  botao: "COMENTE: EVANGELHOS"
+  legenda: "📖 Quer entender os 4 Evangelhos desse jeito, passo a passo? Comenta EVANGELHOS que eu te envio o link."
+
+# Rodízio de ângulos: o sistema nunca repete o ângulo do post anterior
+# e evita os usados nos últimos posts.
+angulos:
+  - nome: voce_leu_errado
+    descricao: "Mostrar que a interpretação popular está errada e explicar o contexto."
+    arte: escuro
+  - nome: medo
+    descricao: "Passagem assustadora e real da Bíblia, com tensão e consequência."
+    arte: escuro
+  - nome: ninguem_te_contou
+    descricao: "Parte pouco conhecida de uma história famosa."
+    arte: claro
+  - nome: espelho
+    descricao: "Coloca o leitor no lugar do personagem com uma pergunta pessoal."
+    arte: escuro
+  - nome: curiosidade
+    descricao: "Fato curioso e surpreendente, com resposta no próprio texto bíblico."
+    arte: escuro
+  - nome: pergunta
+    descricao: "Pergunta que o leitor quer responder nos comentários antes de deslizar."
+    arte: claro
+  - nome: fato_impactante
+    descricao: "Acontecimento chocante narrado na Bíblia, com lição clara."
+    arte: escuro
+
+estilos_arte:
+  # Em inglês: o gerador de imagem gratuito entende melhor.
+  escuro: >
+    Cinematic realistic digital painting, dramatic high-contrast lighting,
+    dark tones of black, ember red and gold, mist and light particles,
+    shallow depth of field, epic biblical movie poster quality.
+  claro: >
+    Hand-drawn colored pencil illustration on textured cream paper, bold black
+    outlines, visible pencil strokes, cross-hatching in the shadows, warm colors,
+    expressive biblical storybook style, not photographic, not 3D.
+
+hashtags_base: ["#bíblia", "#palavradedeus", "#estudobíblico", "#fé", "#jesus"]
+
+# Traduções que podem ser citadas literalmente (domínio público).
+# Nas demais, o texto deve parafrasear.
+traducao_literal: "Almeida Revista e Corrigida (ARC)"
+
+# Marcar o post como conteúdo de IA no Instagram
+rotulo_ia: true

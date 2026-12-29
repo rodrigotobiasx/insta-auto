@@ -1,0 +1,72 @@
+"""Modelo de texto. Padrão: Gemini (plano gratuito da API).
+Se existir o segredo ANTHROPIC_API_KEY, usa o Claude."""
+import base64
+import os
+
+from .comum import extrair_json, http, segredo
+
+MODELO_GEMINI = os.environ.get("GEMINI_MODELO_TEXTO", "gemini-2.5-flash")
+MODELO_CLAUDE = os.environ.get("CLAUDE_MODELO", "claude-sonnet-5-5")
+
+
+def _usa_claude():
+    return bool(segredo("ANTHROPIC_API_KEY", obrigatorio=False))
+
+
+def _claude(sistema, blocos, max_tokens):
+    conteudo = []
+    for b in blocos:
+        if b["type"] == "text":
+            conteudo.append(b)
+        else:
+            conteudo.append({"type": "image", "source": {"type": "base64", "media_type": b["mime"], "data": b["data"]}})
+    r = http("POST", "https://api.anthropic.com/v1/messages", headers={
+        "x-api-key": segredo("ANTHROPIC_API_KEY"), "anthropic-version": "2023-06-01",
+        "content-type": "application/json"}, json={
+        "model": MODELO_CLAUDE, "max_tokens": max_tokens, "system": sistema,
+        "messages": [{"role": "user", "content": conteudo}]})
+    if r.status_code != 200:
+        raise RuntimeError(f"Claude API {r.status_code}: {r.text[:500]}")
+    return "".join(p.get("text", "") for p in r.json().get("content", []) if p.get("type") == "text")
+
+
+def _gemini(sistema, blocos, max_tokens):
+    partes = []
+    for b in blocos:
+        if b["type"] == "text":
+            partes.append({"text": b["text"]})
+        else:
+            partes.append({"inline_data": {"mime_type": b["mime"], "data": b["data"]}})
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODELO_GEMINI}:generateContent"
+    r = http("POST", url, headers={"x-goog-api-key": segredo("GEMINI_API_KEY"), "Content-Type": "application/json"},
+             json={"system_instruction": {"parts": [{"text": sistema}]},
+                   "contents": [{"role": "user", "parts": partes}],
+                   "generationConfig": {"maxOutputTokens": max_tokens, "temperature": 0.9}}, tentativas=4)
+    if r.status_code != 200:
+        raise RuntimeError(f"Gemini texto {r.status_code}: {r.text[:500]}")
+    cands = r.json().get("candidates", [])
+    return "".join(p.get("text", "") for c in cands for p in c.get("content", {}).get("parts", []))
+
+
+def perguntar(sistema, conteudo, max_tokens=8000):
+    blocos = [{"type": "text", "text": conteudo}] if isinstance(conteudo, str) else conteudo
+    if _usa_claude():
+        return _claude(sistema, blocos, max_tokens)
+    return _gemini(sistema, blocos, max(max_tokens, 16000))
+
+
+def perguntar_json(sistema, conteudo, **kw):
+    ultimo = None
+    for _ in range(3):
+        txt = perguntar(sistema, conteudo, **kw)
+        try:
+            return extrair_json(txt)
+        except Exception as e:
+            ultimo = e
+    raise RuntimeError(f"Modelo não devolveu JSON válido: {ultimo}")
+
+
+def bloco_imagem(caminho):
+    with open(caminho, "rb") as fh:
+        dados = base64.b64encode(fh.read()).decode()
+    return {"type": "image", "mime": "image/png" if caminho.lower().endswith(".png") else "image/jpeg", "data": dados}
