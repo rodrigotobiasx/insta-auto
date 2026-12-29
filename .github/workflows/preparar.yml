@@ -1,8 +1,8 @@
 name: preparar
-# Cria o post do dia (16h de Brasília) e manda a prévia
+# Cria os posts do dia às 5h (Brasília); o PC publica nos horários
 on:
   schedule:
-    - cron: '0 19 * * *'
+    - cron: '7 8 * * *'
   workflow_dispatch:
     inputs:
       conta:
@@ -12,7 +12,7 @@ on:
       qtd:
         description: 'quantos posts criar'
         required: false
-        default: '1'
+        default: '5'
       horarios:
         description: 'horários de publicação, ex: 17:00,18:00'
         required: false
@@ -28,7 +28,7 @@ concurrency:
 jobs:
   rodar:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -46,6 +46,6 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           IG_TOKEN_BIBLIACLARA: ${{ secrets.IG_TOKEN_BIBLIACLARA }}
           HORARIO_PUBLICACAO: '19:30'
-          QTD: ${{ github.event.inputs.qtd }}
-          HORARIOS: ${{ github.event.inputs.horarios }}
+          QTD: ${{ github.event.inputs.qtd || '5' }}
+          HORARIOS: ${{ github.event.inputs.horarios || '09:00,11:00,13:00,15:00,17:00' }}
         run: python pipeline.py preparar ${{ github.event.inputs.conta }}
