@@ -169,7 +169,7 @@
     "#genesissiete",
     "#palavradedeus"
   ],
-  "prompt_imagem": "A light clean hand-drawn colored sketch style illustration of Noah standing next to a massive wooden ark on a sunny day. Noah is an elderly man with a white beard, wearing a soft brown tunic. Multiple pairs of sheep and clean animals walk side by side up a wide wooden ramp into the illuminated entrance of the ark under a bright sky. Soft pastel colors, warm daylight, clean line art. The lower third of the image is simple grassy ground with minimal details, ideal for text overlay.",
+  "prompt_imagem": "Old bearded biblical patriarch Noah in simple ancient brown robes and a staff, standing at the bottom of the ramp of a huge wooden ark, calmly guiding animals walking up the ramp in pairs and small groups: sheep, goats, oxen, doves flying, a pair of lions, a pair of camels and a pair of elephants; dark rain clouds gathering in the sky, green hills.",
   "revisao": [
     "Slide 5: Apresentava a explicação lógica de por que a espécie seria extinta como se fosse afirmação explícita do texto bíblico em Gênesis 8:20. O texto registra o fato de Noé ter oferecido sacrifícios de animais limpos, mas não faz o comentário dedutivo.",
     "Slide 6: Aplicava Gênesis 8:21 a um pensamento genérico de autoajuda/provisão futura, quando o texto bíblico relata especificamente a resposta de Deus ao sacrifício e a Sua promessa no coração de não voltar a amaldiçoar a terra por causa do homem."
@@ -180,34 +180,34 @@
   "base": "base.jpg",
   "crops": [
     [
+      0.5,
       0.52,
+      1.1
+    ],
+    [
+      0.52,
+      0.32,
+      2.0
+    ],
+    [
+      0.78,
+      0.68,
+      1.8
+    ],
+    [
+      0.26,
+      0.64,
+      1.8
+    ],
+    [
+      0.35,
       0.28,
       1.6
     ],
     [
-      0.53,
-      0.24,
-      2.1
-    ],
-    [
-      0.75,
-      0.67,
-      1.8
-    ],
-    [
-      0.78,
-      0.64,
-      2.3
-    ],
-    [
-      0.55,
-      0.8,
-      1.5
-    ],
-    [
       0.5,
-      0.5,
-      1.0
+      0.58,
+      1.25
     ]
   ],
   "capa_pos": "bottom",
