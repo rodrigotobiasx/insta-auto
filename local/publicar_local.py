@@ -355,12 +355,19 @@ def intervalo_da_conta(cfg, conta):
 
 # ---------------- Seguir pessoas do nicho ----------------
 
+SEGUIR_PADRAO = {"bibliaclara": {"ativo": True, "fontes": ["biblianimada23", "bibliaemarte17"],
+                                  "por_vez": 3, "a_cada_horas": 2, "das": 8, "ate": 22}}
+
+
 def config_seguir(cfg):
     try:
         r = requests.get(raw(cfg, "local/seguir.json"), params={"t": int(time.time())}, timeout=60)
-        return r.json() if r.status_code == 200 else {}
-    except Exception:
-        return {}
+        if r.status_code == 200:
+            return r.json()
+        log(f"seguir: não consegui ler o seguir.json (HTTP {r.status_code}); usando o padrão")
+    except Exception as e:
+        log("seguir: não consegui ler o seguir.json:", e, "; usando o padrão")
+    return SEGUIR_PADRAO
 
 
 def com_navegador(cfg, pid, acao):
@@ -468,6 +475,12 @@ def rodada_seguir(cfg, forcar=False):
         conf = conf_geral.get(conta) or {}
         if not conf.get("ativo"):
             continue
+        info0 = seg.get(conta, {})
+        if not forcar and not (int(conf.get("das", 8)) <= agora.hour < int(conf.get("ate", 22))):
+            continue
+        if not forcar and time.time() - info0.get("ultimo", 0) < float(conf.get("a_cada_horas", 2)) * 3600 - 300:
+            continue
+        log(conta, "seguir: chegou a hora de seguir")
         info = seg.setdefault(conta, {"ultimo": 0, "pausado_ate": 0, "seguidos": []})
         if not forcar:
             if time.time() < info.get("pausado_ate", 0):
