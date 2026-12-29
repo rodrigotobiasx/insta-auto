@@ -12,9 +12,10 @@ from .comum import http, log, segredo
 
 MODELO_GEMINI = os.environ.get("GEMINI_MODELO_IMAGEM", "gemini-3.1-flash-image")
 
-FIXO = ("Vertical 4:5 portrait composition. Main characters in the upper and central part of the frame; "
-        "the bottom third simple, dark or plain, with little detail. No text, no letters, no numbers, "
-        "no readable symbols, no logo, no watermark, no frame, no gore.")
+FIXO = ("Vertical 4:5 portrait composition. The main characters are large, clearly visible, well lit and "
+        "fill the upper two thirds of the frame, faces and action easy to read. The bottom fifth is simple "
+        "ground with little detail. No text, no letters, no numbers, no readable symbols, no logo, "
+        "no watermark, no frame, no gore.")
 
 
 def _gemini(prompt, destino):
@@ -35,7 +36,7 @@ def _gemini(prompt, destino):
 
 
 def _pollinations(prompt, destino):
-    params = {"width": 1080, "height": 1350, "model": os.environ.get("POLLINATIONS_MODELO", "flux"),
+    params = {"width": 1080, "height": 1452, "model": os.environ.get("POLLINATIONS_MODELO", "flux"),
               "nologo": "true", "enhance": "false", "seed": random.randint(1, 10 ** 9)}
     headers = {}
     tok = segredo("POLLINATIONS_TOKEN", obrigatorio=False)
@@ -47,7 +48,10 @@ def _pollinations(prompt, destino):
         if r.status_code == 200 and r.headers.get("content-type", "").startswith("image"):
             with open(destino, "wb") as fh:
                 fh.write(r.content)
-            Image.open(destino).verify()
+            im = Image.open(destino).convert("RGB")
+            if not tok:  # sem cadastro vem marca d'água no rodapé: corta a faixa de baixo
+                im = im.crop((0, 0, im.width, int(im.height * 0.93)))
+            im.save(destino, "JPEG", quality=95)
             return destino
         log("Pollinations", r.status_code, "- nova tentativa")
         time.sleep(20 * (tentativa + 1))

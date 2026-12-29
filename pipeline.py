@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import sys
 import time
+import unicodedata
 from datetime import datetime, timedelta, timezone
 
 from core import gerar_post, imagem, instagram, montar, telegram
@@ -86,7 +87,8 @@ def legenda_final(post, conta):
     tags = []
     for t in conta.get("hashtags_base", []) + post.get("hashtags", []):
         t = "#" + t.lstrip("#").replace(" ", "")
-        if t.lower() not in [x.lower() for x in tags]:
+        chave = unicodedata.normalize("NFKD", t.lower()).encode("ascii", "ignore")
+        if chave not in [unicodedata.normalize("NFKD", x.lower()).encode("ascii", "ignore") for x in tags]:
             tags.append(t)
     fim = "\n\n".join([conta["cta"]["legenda"], f"Siga {conta['handle']}", " ".join(tags[:10])])
     corpo = post["legenda"].strip()

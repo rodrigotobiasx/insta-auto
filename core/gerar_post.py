@@ -32,6 +32,7 @@ FORMATO DOS SLIDES:
 
 PROMPT DA IMAGEM (escreva em INGLÊS, o gerador de imagem entende melhor):
 - Descreva uma única cena que resume a história, com personagens, época e ação, em até 90 palavras.
+- Os personagens principais devem aparecer grandes, iluminados e reconhecíveis (nada de cena escura onde não se vê ninguém).
 - Composição: personagens no terço superior e central; terço inferior simples e com pouco detalhe.
 - Sem texto, letras ou símbolos legíveis. Sem sangue ou violência explícita. Sem sensualidade.
 - Não descreva personagens protegidos de filmes, séries ou marcas.
@@ -40,7 +41,7 @@ LEGENDA:
 - Primeira linha repete a ideia do gancho escolhido.
 - Explica a história em 3 a 5 passos numerados com emojis 1️⃣ 2️⃣ 3️⃣, com referências.
 - Fecha com a lição, uma pergunta para comentários e depois o CTA (será adicionado pelo sistema).
-- Não coloque o CTA nem hashtags na legenda; devolva hashtags separadas (6 a 8, sem repetir as base).
+- Não coloque o CTA nem hashtags na legenda; devolva hashtags separadas (6 a 8, só em português, sem repetir as base).
 """
 
 SISTEMA = """Você é o estrategista de conteúdo e roteirista de um perfil de Instagram sobre a Bíblia.
