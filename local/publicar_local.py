@@ -623,9 +623,39 @@ def explorar_meta(cfg):
         linhas.append("== depois de anexar ==")
         linhas += textos(page)
         page.screenshot(path=os.path.join(pasta_erros, "explorar-meta-2.png"), full_page=True)
-        for palavra in ("música", "Música", "áudio", "Áudio", "Music", "Audio"):
-            n = page.get_by_text(palavra).count()
-            linhas.append(f"tem '{palavra}': {n}")
+        def conta_musica(etapa):
+            for palavra in ("música", "Música", "áudio", "Áudio", "Music", "Audio"):
+                linhas.append(f"[{etapa}] tem '{palavra}': {page.get_by_text(palavra).count()}")
+
+        conta_musica("anexado")
+        # Prosseguir pelo fluxo (nunca clica em Publicar/Programar/Compartilhar)
+        seguir_pat = re.compile(r"^(Avançar|Próximo|Prosseguir|Continuar|Next|Continue)$", re.I)
+        for etapa in range(1, 4):
+            botao = page.get_by_role("button", name=seguir_pat)
+            if botao.count() == 0:
+                linhas.append(f"== etapa {etapa}: nenhum botão de prosseguir ==")
+                break
+            try:
+                botao.first.click(timeout=8000)
+            except Exception as e:
+                linhas.append(f"erro ao prosseguir: {e}")
+                break
+            pausa(5, 7)
+            linhas.append(f"== depois de prosseguir {etapa} ==")
+            linhas += textos(page)
+            page.screenshot(path=os.path.join(pasta_erros, f"explorar-meta-3-{etapa}.png"), full_page=True)
+            conta_musica(f"etapa {etapa}")
+            alvo = page.get_by_text(re.compile(r"(Adicionar música|Adicionar áudio|Música|Áudio)", re.I))
+            if alvo.count():
+                try:
+                    alvo.first.click(timeout=6000)
+                    pausa(4, 6)
+                    linhas.append("== tela de música aberta ==")
+                    linhas += textos(page)
+                    page.screenshot(path=os.path.join(pasta_erros, "explorar-meta-4-musica.png"), full_page=True)
+                except Exception as e:
+                    linhas.append(f"erro ao abrir música: {e}")
+                break
         return linhas
 
     pid = achar_perfil(cfg, cfg["contas"][conta])
