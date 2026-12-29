@@ -1,0 +1,136 @@
+{
+  "theme": "dark",
+  "handle": "@bibliaclara.br",
+  "cover": {
+    "tag": "HISTÓRIA REAL",
+    "ref": "DANIEL 5",
+    "lines": [
+      "UMA MÃO SEM CORPO",
+      "*APARECEU NA PAREDE*"
+    ],
+    "layout": "center",
+    "pos": "center"
+  },
+  "slides": [
+    {
+      "n": 2,
+      "tag": "PRIMEIRO",
+      "crop": [
+        0.3,
+        0.75,
+        1.4
+      ],
+      "title": [
+        "UMA GRANDE FESTA",
+        "COM *COPOS SAGRADOS*"
+      ],
+      "body": [
+        "O rei Belsazar fez um grande banquete. Ele mandou trazer as taças sagradas do Templo de Deus para beber vinho com seus convidados."
+      ],
+      "ref": "DANIEL 5:1-3"
+    },
+    {
+      "n": 3,
+      "tag": "DE REPENTE",
+      "crop": [
+        0.45,
+        0.3,
+        1.6
+      ],
+      "title": [
+        "UMA MÃO SEM CORPO",
+        "*APARECEU NO AR*"
+      ],
+      "body": [
+        "No meio da festa, surgiram dedos de mão humana. Eles começaram a escrever na parede do palácio, perto do candelabro."
+      ],
+      "ref": "DANIEL 5:5"
+    },
+    {
+      "n": 4,
+      "tag": "O MEDO",
+      "crop": [
+        0.2,
+        0.8,
+        1.8
+      ],
+      "title": [
+        "O REI FICOU PÁLIDO",
+        "E *TREMEU DE MEDO*"
+      ],
+      "body": [
+        "O rei tomou um susto enorme. O rosto dele mudou de cor, as pernas fraquejaram e os joelhos batiam um no outro de pavor."
+      ],
+      "ref": "DANIEL 5:6"
+    },
+    {
+      "n": 5,
+      "tag": "A MENSAGEM",
+      "crop": [
+        0.7,
+        0.4,
+        1.5
+      ],
+      "title": [
+        "DANIEL EXPLICOU",
+        "O *RECADO DE DEUS*"
+      ],
+      "body": [
+        "Ninguém entendia as palavras. Daniel foi chamado e revelou: Deus contou os dias do seu reino, pesou suas atitudes e o seu tempo acabou."
+      ],
+      "ref": "DANIEL 5:25-28"
+    },
+    {
+      "n": 6,
+      "tag": "O FINAL",
+      "crop": [
+        0.5,
+        0.5,
+        1.0
+      ],
+      "title": [
+        "A SENTENÇA FOI",
+        "*CUMPRIDA NA NOITE*"
+      ],
+      "body": [
+        "Não demorou nada. Naquela mesma noite, o rei Belsazar foi morto e o seu reino foi entregue a outro povo."
+      ],
+      "ref": "DANIEL 5:30-31"
+    },
+    {
+      "n": 7,
+      "tag": "A LIÇÃO",
+      "crop": [
+        0.92,
+        0.6,
+        2.2
+      ],
+      "title": [
+        "DEUS VÊ O ORGULHO",
+        "E *EXIGE RESPEITO*"
+      ],
+      "body": [
+        "Essa história mostra que Deus vê tudo o que fazemos. O orgulho e a falta de respeito com as coisas de Deus trazem sérias consequências."
+      ],
+      "ref": "DANIEL 5:22-23"
+    },
+    {
+      "n": 8,
+      "tag": "COMECE AQUI",
+      "crop": [
+        0.5,
+        0.5,
+        1.05
+      ],
+      "last": true,
+      "title": [
+        "A BÍBLIA FICA *FÁCIL*",
+        "QUANDO ALGUÉM EXPLICA"
+      ],
+      "body": [
+        "Comece pelos 4 Evangelhos."
+      ],
+      "cta": "COMENTE: EVANGELHOS"
+    }
+  ]
+}
