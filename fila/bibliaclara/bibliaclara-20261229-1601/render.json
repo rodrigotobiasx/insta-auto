@@ -1,0 +1,136 @@
+{
+  "theme": "dark",
+  "handle": "@bibliaclara.br",
+  "cover": {
+    "tag": "VOCÊ LEU ERRADO",
+    "ref": "MATEUS 2",
+    "lines": [
+      "A BÍBLIA NUNCA DISSE QUE",
+      "ERAM *TRÊS REIS MAGOS*"
+    ],
+    "layout": "center",
+    "pos": "bottom"
+  },
+  "slides": [
+    {
+      "n": 2,
+      "tag": "PRIMEIRO",
+      "crop": [
+        0.5,
+        0.5,
+        1.0
+      ],
+      "title": [
+        "TODO MUNDO",
+        "APRENDEU *ASSIM*"
+      ],
+      "body": [
+        "A gente cresce vendo no presépio três reis magos chegando na mesma noite que Jesus nasceu na manjedoura. Mas o texto bíblico mostra algo diferente."
+      ],
+      "ref": "MATEUS 2:1"
+    },
+    {
+      "n": 3,
+      "tag": "O DETALHE 1",
+      "crop": [
+        0.43,
+        0.15,
+        2.0
+      ],
+      "title": [
+        "ELES NÃO ERAM",
+        "*CHAMADOS DE REIS*"
+      ],
+      "body": [
+        "A Bíblia chama esses homens de magos. Naquela época, magos eram estudiosos das estrelas e conselheiros de reis, não reis de outros países."
+      ],
+      "ref": "MATEUS 2:1"
+    },
+    {
+      "n": 4,
+      "tag": "O DETALHE 2",
+      "crop": [
+        0.52,
+        0.71,
+        2.2
+      ],
+      "title": [
+        "A BÍBLIA NUNCA",
+        "DISSE QUE ERAM *TRÊS*"
+      ],
+      "body": [
+        "O texto bíblico não fala a quantidade de magos. As pessoas acham que eram três só porque eles entregaram três presentes: ouro, incenso e mirra."
+      ],
+      "ref": "MATEUS 2:11"
+    },
+    {
+      "n": 5,
+      "tag": "O LUGAR",
+      "crop": [
+        0.5,
+        0.55,
+        1.5
+      ],
+      "title": [
+        "ELES NÃO FORAM",
+        "PARA A *MANJEDOURA*"
+      ],
+      "body": [
+        "Os magos não estavam no curral no dia do nascimento. A Bíblia diz que eles entraram em uma casa e viram o menino com Maria."
+      ],
+      "ref": "MATEUS 2:11"
+    },
+    {
+      "n": 6,
+      "tag": "A PROVA",
+      "crop": [
+        0.52,
+        0.28,
+        1.9
+      ],
+      "title": [
+        "JESUS JÁ NÃO ERA",
+        "UM *RECÉM-NASCIDO*"
+      ],
+      "body": [
+        "Quando Herodes perguntou sobre a estrela, mandou matar meninos de até dois anos. Ou seja, já tinha passado bastante tempo desde o nascimento!"
+      ],
+      "ref": "MATEUS 2:16"
+    },
+    {
+      "n": 7,
+      "tag": "A LIÇÃO",
+      "crop": [
+        0.54,
+        0.72,
+        1.7
+      ],
+      "title": [
+        "BUSQUE A DEUS",
+        "COM *TODO CORAÇÃO*"
+      ],
+      "body": [
+        "Não importa a quantidade ou a data exata. O exemplo deles mostra pessoas que viajaram de muito longe apenas para adorar o Rei dos reis."
+      ],
+      "ref": "MATEUS 2:11"
+    },
+    {
+      "n": 8,
+      "tag": "COMECE AQUI",
+      "crop": [
+        0.5,
+        0.5,
+        1.05
+      ],
+      "last": true,
+      "title": [
+        "A BÍBLIA FICA *FÁCIL*",
+        "QUANDO ALGUÉM EXPLICA"
+      ],
+      "body": [
+        "Comece pelos 4 Evangelhos."
+      ],
+      "cta": "COMENTE: EVANGELHOS"
+    }
+  ]
+}
