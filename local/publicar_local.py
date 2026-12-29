@@ -345,14 +345,19 @@ def _publicar_uma_vez(cfg, pid, h, arquivos, ensaio):
             pass
 
 
+def intervalo_da_conta(cfg, conta):
+    """Horas mínimas entre posts: "intervalos" por conta no config.json, senão o padrão global."""
+    padrao = float(cfg.get("intervalo_minimo_horas", 6))
+    return float(cfg.get("intervalos", {}).get(conta, padrao)) * 3600
+
+
 def uma_rodada(cfg, ensaio=False):
     estado = ler(ESTADO, {"publicados": {}, "ultimo": {}})
-    intervalo = float(cfg.get("intervalo_minimo_horas", 6)) * 3600
     contas = list(cfg["contas"].items())
     random.shuffle(contas)
     for n, (conta, _) in enumerate(contas):
         ultimo = estado["ultimo"].get(conta, 0)
-        if not ensaio and time.time() - ultimo < intervalo:
+        if not ensaio and time.time() - ultimo < intervalo_da_conta(cfg, conta):
             continue
         fila = [h for h in posts_prontos(cfg, conta) if h["id"] not in estado["publicados"]]
         if not fila:
@@ -378,10 +383,9 @@ def uma_rodada(cfg, ensaio=False):
 def proximo_horario(cfg):
     """Momento (epoch) em que o próximo post pode sair: o horário marcado ou o fim do intervalo mínimo."""
     estado = ler(ESTADO, {"publicados": {}, "ultimo": {}})
-    intervalo = float(cfg.get("intervalo_minimo_horas", 6)) * 3600
     candidatos = []
     for conta in cfg["contas"]:
-        livre = estado["ultimo"].get(conta, 0) + intervalo
+        livre = estado["ultimo"].get(conta, 0) + intervalo_da_conta(cfg, conta)
         try:
             atrasados = [h for h in posts_prontos(cfg, conta) if h["id"] not in estado["publicados"]]
             futuros = [h for h in posts_prontos(cfg, conta, futuros=True) if h["id"] not in estado["publicados"]]
