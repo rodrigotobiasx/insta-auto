@@ -1,0 +1,140 @@
+{
+  "theme": "dark",
+  "handle": "@seuaurelio.estoico",
+  "cover": {
+    "tag": "RESPIRA E LÊ",
+    "ref": "SÊNECA, CARTA 13",
+    "lines": [
+      "SEU MAIOR PROBLEMA",
+      "*AINDA NÃO EXISTE*"
+    ],
+    "layout": "center",
+    "pos": "bottom"
+  },
+  "slides": [
+    {
+      "n": 2,
+      "tag": "À NOITE",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "A CABEÇA COBRA",
+        "*ANTES DA HORA*"
+      ],
+      "body": [
+        "Você deita e o problema aparece: a demissão, a briga, o boleto. Só que nada disso aconteceu hoje."
+      ],
+      "fundo": "preto"
+    },
+    {
+      "n": 3,
+      "tag": "SÊNECA",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "MAIS SUSTO",
+        "*DO QUE FERIDA*"
+      ],
+      "body": [
+        "Há quase 2 mil anos, Sêneca avisou o amigo Lucílio: são mais as coisas que nos assustam do que as que nos atingem."
+      ],
+      "fundo": "preto",
+      "ref": "SÊNECA, CARTA 13"
+    },
+    {
+      "n": 4,
+      "tag": "OS 3 ERROS",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "A GENTE SOFRE",
+        "*FORA DE HORA*"
+      ],
+      "body": [
+        "Ele apontou três erros: sofrer mais do que devia, sofrer antes do que devia e sofrer pelo que nem devia doer."
+      ],
+      "fundo": "preto",
+      "ref": "SÊNECA, CARTA 13"
+    },
+    {
+      "n": 5,
+      "tag": "PASSO 1",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "É FATO",
+        "*OU É MEDO?*"
+      ],
+      "body": [
+        "Escreva a preocupação numa folha. Ao lado, anote só o que você sabe com certeza. O resto ainda é suposição."
+      ],
+      "fundo": "preto"
+    },
+    {
+      "n": 6,
+      "tag": "PASSO 2",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "DÁ PARA AGIR",
+        "*AGORA?*"
+      ],
+      "body": [
+        "Se dá, faça um passo pequeno hoje. Se não dá, marque uma hora para cuidar disso e guarde a folha."
+      ],
+      "fundo": "preto"
+    },
+    {
+      "n": 7,
+      "tag": "A LIÇÃO",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "NÃO CORRA",
+        "*ATRÁS DA DOR*"
+      ],
+      "body": [
+        "Se o problema vier, você cuida dele no dia. Não precisa sofrer hoje por garantia."
+      ],
+      "fundo": "preto",
+      "ref": "SÊNECA, CARTA 13"
+    },
+    {
+      "n": 8,
+      "tag": "COMECE AQUI",
+      "crop": [
+        0.5,
+        0.5,
+        1.05
+      ],
+      "last": true,
+      "title": [
+        "UMA LIÇÃO DESSAS",
+        "*POR DIA*"
+      ],
+      "body": [
+        "Sabedoria de 2.000 anos para problema de segunda-feira."
+      ],
+      "cta": "SIGA E SALVE ESTE POST",
+      "fundo": "preto"
+    }
+  ]
+}
