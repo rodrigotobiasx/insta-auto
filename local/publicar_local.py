@@ -70,7 +70,7 @@ def raw(cfg, caminho):
     return f"https://raw.githubusercontent.com/{cfg['repo']}/{cfg.get('ramo', 'main')}/{caminho}"
 
 
-def posts_prontos(cfg, conta):
+def posts_prontos(cfg, conta, futuros=False):
     r = requests.get(raw(cfg, f"historico/{conta}.json"), params={"t": int(time.time())}, timeout=60)
     if r.status_code != 200:
         log(conta, "sem histórico no GitHub ainda")
@@ -83,8 +83,8 @@ def posts_prontos(cfg, conta):
         apos = h.get("publicar_apos")
         if apos:
             try:
-                if datetime.fromisoformat(apos) > datetime.now().astimezone():
-                    continue  # ainda não chegou o horário
+                if (datetime.fromisoformat(apos) > datetime.now().astimezone()) != futuros:
+                    continue  # separa os que já podem sair dos que ainda vão sair
             except ValueError:
                 pass
         try:
@@ -345,6 +345,58 @@ def _publicar_uma_vez(cfg, pid, h, arquivos, ensaio):
             pass
 
 
+def uma_rodada(cfg, ensaio=False):
+    estado = ler(ESTADO, {"publicados": {}, "ultimo": {}})
+    intervalo = float(cfg.get("intervalo_minimo_horas", 6)) * 3600
+    contas = list(cfg["contas"].items())
+    random.shuffle(contas)
+    for n, (conta, _) in enumerate(contas):
+        ultimo = estado["ultimo"].get(conta, 0)
+        if not ensaio and time.time() - ultimo < intervalo:
+            continue
+        fila = [h for h in posts_prontos(cfg, conta) if h["id"] not in estado["publicados"]]
+        if not fila:
+            continue
+        h = sorted(fila, key=lambda x: (x.get("publicar_apos") or "", x["id"]))[0]
+        log(conta, "publicando", h["id"], "(ensaio)" if ensaio else "")
+        try:
+            ok = publicar_um(cfg, conta, h, ensaio)
+            if ok:
+                estado["publicados"][h["id"]] = datetime.now().isoformat()
+                estado["ultimo"][conta] = time.time()
+                gravar(ESTADO, estado)
+                log(conta, "publicado:", h["id"])
+                avisar(cfg, f"✅ Publicado pelo BitBrowser: {h['id']}")
+        except Exception as e:
+            log(conta, "ERRO:", e)
+            log(traceback.format_exc())
+            avisar(cfg, f"⚠️ O PC não conseguiu publicar {h['id']}: {str(e)[:300]}")
+        if n < len(contas) - 1:
+            time.sleep(random.uniform(120, 420))  # contas em momentos diferentes
+
+
+def proximo_horario(cfg):
+    """Momento (epoch) em que o próximo post pode sair: o horário marcado ou o fim do intervalo mínimo."""
+    estado = ler(ESTADO, {"publicados": {}, "ultimo": {}})
+    intervalo = float(cfg.get("intervalo_minimo_horas", 6)) * 3600
+    candidatos = []
+    for conta in cfg["contas"]:
+        livre = estado["ultimo"].get(conta, 0) + intervalo
+        try:
+            atrasados = [h for h in posts_prontos(cfg, conta) if h["id"] not in estado["publicados"]]
+            futuros = [h for h in posts_prontos(cfg, conta, futuros=True) if h["id"] not in estado["publicados"]]
+        except Exception:
+            continue
+        if atrasados:
+            candidatos.append(livre)
+        for h in futuros:
+            try:
+                candidatos.append(max(livre, datetime.fromisoformat(h["publicar_apos"]).timestamp()))
+            except Exception:
+                pass
+    return min(candidatos) if candidatos else None
+
+
 def main():
     cfg = ler(CONFIG, None)
     if not cfg:
@@ -361,35 +413,18 @@ def main():
         return
     open(TRAVA, "w").close()
     try:
-        estado = ler(ESTADO, {"publicados": {}, "ultimo": {}})
-        padrao_h = float(cfg.get("intervalo_minimo_horas", 6))
-        por_conta = cfg.get("intervalos", {})  # ex.: {"mestredocharme": 1.5} (horas)
-        contas = list(cfg["contas"].items())
-        random.shuffle(contas)
-        for n, (conta, _) in enumerate(contas):
-            ultimo = estado["ultimo"].get(conta, 0)
-            intervalo = float(por_conta.get(conta, padrao_h)) * 3600
-            if not ensaio and time.time() - ultimo < intervalo:
-                continue
-            fila = [h for h in posts_prontos(cfg, conta) if h["id"] not in estado["publicados"]]
-            if not fila:
-                continue
-            h = sorted(fila, key=lambda x: x["id"])[0]
-            log(conta, "publicando", h["id"], "(ensaio)" if ensaio else "")
-            try:
-                ok = publicar_um(cfg, conta, h, ensaio)
-                if ok:
-                    estado["publicados"][h["id"]] = datetime.now().isoformat()
-                    estado["ultimo"][conta] = time.time()
-                    gravar(ESTADO, estado)
-                    log(conta, "publicado:", h["id"])
-                    avisar(cfg, f"✅ Publicado pelo BitBrowser: {h['id']}")
-            except Exception as e:
-                log(conta, "ERRO:", e)
-                log(traceback.format_exc())
-                avisar(cfg, f"⚠️ O PC não conseguiu publicar {h['id']}: {str(e)[:300]}")
-            if n < len(contas) - 1:
-                time.sleep(random.uniform(120, 420))  # contas em momentos diferentes
+        inicio = time.time()
+        limite = inicio + 28 * 60   # o Agendador chama de novo em 30 min
+        while True:
+            uma_rodada(cfg, ensaio)
+            if ensaio:
+                break
+            prox = proximo_horario(cfg)
+            if not prox or prox > limite or prox <= time.time():
+                break   # nada para hoje nesta meia hora, ou o post que devia sair falhou (tenta de novo na próxima)
+            espera = max(0, prox - time.time()) + random.uniform(20, 90)
+            log(f"próximo post às {datetime.fromtimestamp(prox).strftime('%H:%M')}; esperando para publicar na hora")
+            time.sleep(espera)
     finally:
         try:
             os.remove(TRAVA)
