@@ -5,8 +5,8 @@
     "tag": "SUMIU DO DIRECT",
     "ref": "MENSAGEM PARA REATIVAR CONVERSA PARADA",
     "lines": [
-      "A *conversa morreu*?",
-      "Mande *isso* para voltar"
+      "A *CONVERSA MORREU*?",
+      "MANDE *ISSO* PARA VOLTAR"
     ],
     "layout": "center",
     "pos": "bottom"
@@ -17,7 +17,7 @@
       "tag": "O ERRO",
       "crop": [
         0.5,
-        0.3,
+        0.5,
         1.2
       ],
       "title": [
@@ -34,8 +34,8 @@
       "tag": "A SAÍDA",
       "crop": [
         0.5,
-        0.4,
-        1.5
+        0.5,
+        1.2
       ],
       "title": [
         "USE UM",
@@ -52,7 +52,7 @@
       "crop": [
         0.5,
         0.5,
-        2.0
+        1.2
       ],
       "title": [
         "O TESTE DO",
@@ -68,8 +68,8 @@
       "tag": "EXEMPLO 2",
       "crop": [
         0.5,
-        0.35,
-        1.6
+        0.5,
+        1.2
       ],
       "title": [
         "O GANCHINHO",
@@ -85,8 +85,8 @@
       "tag": "O PORQUÊ",
       "crop": [
         0.5,
-        0.3,
-        1.4
+        0.5,
+        1.2
       ],
       "title": [
         "MENOS PRESSÃO,",
@@ -102,8 +102,8 @@
       "tag": "A REGRA",
       "crop": [
         0.5,
-        0.4,
-        1.3
+        0.5,
+        1.2
       ],
       "title": [
         "UMA TENTATIVA",

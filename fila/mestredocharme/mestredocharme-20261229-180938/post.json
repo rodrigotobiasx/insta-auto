@@ -169,7 +169,7 @@
     "#mestredocharme",
     "#comunicacao"
   ],
-  "prompt_imagem": "Cinematic dark moody lighting portrait of a focused Brazilian man in his late 20s looking down at his smartphone screen, warm orange glow reflecting on his face from the display, dark blurred background with subtle bokeh, high contrast, professional photography, vertical composition, upper body shot.",
+  "prompt_imagem": "The man sits at a cafe table at night, looking down at his smartphone with a slight smile, face well lit by warm light, medium shot, blurred city lights behind him.",
   "revisao": [],
   "arte": "escuro",
   "angulo": "frase_pronta",
@@ -178,33 +178,33 @@
   "crops": [
     [
       0.5,
-      0.3,
+      0.5,
       1.2
     ],
     [
       0.5,
-      0.4,
-      1.5
+      0.5,
+      1.2
     ],
     [
       0.5,
       0.5,
-      2.0
+      1.2
     ],
     [
       0.5,
-      0.35,
-      1.6
+      0.5,
+      1.2
     ],
     [
       0.5,
-      0.3,
-      1.4
+      0.5,
+      1.2
     ],
     [
       0.5,
-      0.4,
-      1.3
+      0.5,
+      1.2
     ]
   ],
   "capa_pos": "bottom",
