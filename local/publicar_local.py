@@ -569,6 +569,11 @@ def main():
             print(f"- nome: {p.get('name')} | id: {p.get('id')} | nº {p.get('seq')}")
         return
     ensaio = "--ensaio" in sys.argv
+    try:  # lista local dos perfis (nome e id), para ligar contas novas no config.json
+        gravar(os.path.join(AQUI, "perfis.json"),
+               [{"nome": p.get("name"), "id": p.get("id"), "seq": p.get("seq")} for p in listar_perfis(cfg)])
+    except Exception as e:
+        log("não consegui listar os perfis do BitBrowser:", e)
 
     if os.path.exists(TRAVA) and time.time() - os.path.getmtime(TRAVA) < 3 * 3600:
         log("outra rodada ainda está em andamento; saindo")
