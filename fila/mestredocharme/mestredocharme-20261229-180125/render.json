@@ -1,0 +1,144 @@
+{
+  "theme": "dark",
+  "handle": "@mestredocharme",
+  "cover": {
+    "tag": "ERRO NO DIRECT",
+    "ref": "ELOGIO FÍSICO NA PRIMEIRA MENSAGEM",
+    "lines": [
+      "ELOGIAR O CORPO",
+      "DELA NA *PRIMEIRA*",
+      "MENSAGEM"
+    ],
+    "layout": "center",
+    "pos": "bottom"
+  },
+  "slides": [
+    {
+      "n": 2,
+      "tag": "O ERRO",
+      "crop": [
+        0.5,
+        0.25,
+        1.8
+      ],
+      "title": [
+        "ELOGIAR O CORPO",
+        "DELA NA *PRIMEIRA*",
+        "MENSAGEM"
+      ],
+      "body": [
+        "Parece uma boa ideia, mas na prática é o caminho mais rápido para ser ignorado."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 3,
+      "tag": "O MOTIVO",
+      "crop": [
+        0.5,
+        0.75,
+        2.0
+      ],
+      "title": [
+        "ELAS OUVEM ISSO",
+        "*TODO* SANTO",
+        "DIA"
+      ],
+      "body": [
+        "Dezenas de caras mandam elogios físicos parecidos todos os dias. Você vira só mais um na multidão."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 4,
+      "tag": "A REAÇÃO",
+      "crop": [
+        0.5,
+        0.5,
+        1.4
+      ],
+      "title": [
+        "O QUE ELA",
+        "*PENSA* QUANDO",
+        "VÊ ISSO"
+      ],
+      "body": [
+        "Ela pensa que você só quer uma coisa e que a conversa vai ser chata e previsível."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 5,
+      "tag": "O JEITO CERTO",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "REPARE EM",
+        "ALGO NO *CONTEXTO*",
+        "DA FOTO"
+      ],
+      "body": [
+        "Olhe o fundo, o lugar, o hobby ou um objeto. Mostre que você prestou atenção na pessoa, não só no corpo."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 6,
+      "tag": "EXEMPLO PRÁTICO",
+      "crop": [
+        0.5,
+        0.8,
+        2.2
+      ],
+      "title": [
+        "TROQUE O",
+        "ELOGIO POR",
+        "UMA *PERGUNTA*"
+      ],
+      "body": [
+        "Em vez de comentários vazios, diga: 'Esse lugar da foto é incrível, fica em qual cidade?'"
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 7,
+      "tag": "A LIÇÃO",
+      "crop": [
+        0.5,
+        0.4,
+        1.6
+      ],
+      "title": [
+        "CURIOSIDADE",
+        "GERA MAIS",
+        "*CONVERSA*"
+      ],
+      "body": [
+        "Faça perguntas sobre o mundo dela. O interesse genuíno sempre se destaca da mesmice."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 8,
+      "tag": "COMECE AQUI",
+      "crop": [
+        0.5,
+        0.5,
+        1.05
+      ],
+      "last": true,
+      "title": [
+        "QUER O PASSO A PASSO",
+        "*COMPLETO*?"
+      ],
+      "body": [
+        "Mensagens prontas e o roteiro inteiro, do primeiro oi ao encontro."
+      ],
+      "cta": "COMENTE: CHARME",
+      "fundo": "branco"
+    }
+  ]
+}
