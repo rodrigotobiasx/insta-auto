@@ -152,6 +152,10 @@ def gerar_imagem_checada(post, conta, destino, prompt_cena=None):
             melhor, nota_melhor = caminho, nota
         if nota >= 7:
             break
+    if nota_melhor < 5:  # nenhuma tentativa prestou: capa só com texto, fundo preto
+        log("imagens fracas; usando capa com fundo preto")
+        from PIL import Image
+        Image.new("RGB", (1080, 1350), (11, 11, 11)).save(melhor, "JPEG", quality=95)
     shutil.copy(melhor, destino)
     for t in range(3):
         try:
