@@ -4,11 +4,13 @@
 2. Abre o perfil da conta no BitBrowser (API local 127.0.0.1:54345).
 3. Publica o carrossel no instagram.com, com pausas de uma pessoa.
 4. Guarda o que já publicou em estado.json e avisa no Telegram.
+5. Segue poucas pessoas que seguem perfis parecidos (local/seguir.json no GitHub).
 
 Uso:
   python publicar_local.py            -> publica o que estiver pronto
   python publicar_local.py --perfis   -> lista os perfis do BitBrowser
   python publicar_local.py --ensaio   -> faz tudo, menos clicar em Compartilhar
+  python publicar_local.py --seguir   -> faz só a rodada de seguir agora (ignora o intervalo)
 """
 import json
 import os
@@ -351,6 +353,149 @@ def intervalo_da_conta(cfg, conta):
     return float(cfg.get("intervalos", {}).get(conta, padrao)) * 3600
 
 
+# ---------------- Seguir pessoas do nicho ----------------
+
+def config_seguir(cfg):
+    try:
+        r = requests.get(raw(cfg, "local/seguir.json"), params={"t": int(time.time())}, timeout=60)
+        return r.json() if r.status_code == 200 else {}
+    except Exception:
+        return {}
+
+
+def com_navegador(cfg, pid, acao):
+    """Abre o perfil do BitBrowser, roda acao(page) e fecha."""
+    from playwright.sync_api import sync_playwright
+
+    ws = abrir_perfil(cfg, pid)
+    pausa(5, 8)
+    try:
+        with sync_playwright() as pw:
+            nav = pw.chromium.connect_over_cdp(ws)
+            ctx = nav.contexts[0] if nav.contexts else nav.new_context()
+            abertas = [p for p in ctx.pages if not p.is_closed()]
+            page = abertas[0] if abertas else ctx.new_page()
+            page.bring_to_front()
+            try:
+                page.set_viewport_size({"width": 1500, "height": 950})
+            except Exception:
+                pass
+            return acao(page)
+    finally:
+        try:
+            bb(cfg, "browser/close", {"id": pid})
+        except Exception:
+            pass
+
+
+BLOQUEIO = re.compile(r"(Tente novamente mais tarde|Try again later|Ação bloqueada|Action blocked|restring|limitamos)", re.I)
+
+
+def seguir_na_pagina(page, fontes, quantos, ja_seguidos):
+    """Abre a lista de seguidores de um perfil parecido e segue alguns. Devolve (seguidos, bloqueado)."""
+    seguidos = []
+    random.shuffle(fontes)
+    for fonte in fontes:
+        if len(seguidos) >= quantos:
+            break
+        page.goto(f"https://www.instagram.com/{fonte}/", wait_until="domcontentloaded")
+        pausa(4, 7)
+        if "accounts/login" in page.url:
+            raise RuntimeError("O perfil do BitBrowser não está logado no Instagram")
+        fechar_avisos(page)
+        try:
+            page.locator(f'a[href="/{fonte}/followers/"]').first.click(timeout=10000)
+        except Exception:
+            log(f"seguir: não consegui abrir os seguidores de @{fonte}")
+            continue
+        dialogo = page.locator('div[role="dialog"]').last
+        try:
+            dialogo.wait_for(state="visible", timeout=15000)
+        except Exception:
+            continue
+        pausa(3, 5)
+        rolagens = 0
+        while len(seguidos) < quantos and rolagens < 8:
+            botoes = dialogo.get_by_role("button", name=re.compile(r"^Seguir$|^Follow$"))
+            achou = False
+            for i in range(botoes.count()):
+                if len(seguidos) >= quantos:
+                    break
+                b = botoes.nth(i)
+                try:
+                    nome = b.evaluate("""el => { let n = el; for (let k = 0; k < 8 && n; k++) {
+                        const a = n.querySelector && n.querySelector('a[href^="/"][role="link"], a[href^="/"]');
+                        if (a) return a.getAttribute('href').replaceAll('/', ''); n = n.parentElement; } return ''; }""")
+                except Exception:
+                    nome = ""
+                if not nome or nome in ja_seguidos or nome == fonte:
+                    continue
+                achou = True
+                b.scroll_into_view_if_needed()
+                pausa(1, 3)
+                b.click()
+                pausa(3, 5)
+                if BLOQUEIO.search(page.locator("body").inner_text()[:20000]):
+                    log("seguir: o Instagram mostrou aviso de bloqueio; parando")
+                    return seguidos, True
+                seguidos.append(nome)
+                ja_seguidos.add(nome)
+                log(f"seguir: segui @{nome} (seguidor de @{fonte})")
+                if len(seguidos) < quantos:
+                    time.sleep(random.uniform(25, 80))  # espaço entre um e outro, como gente
+            if not achou or len(seguidos) < quantos:
+                try:
+                    dialogo.locator("div").filter(has=page.get_by_role("button")).last.hover()
+                    page.mouse.wheel(0, random.randint(500, 900))
+                except Exception:
+                    pass
+                pausa(2, 4)
+                rolagens += 1
+        try:
+            page.keyboard.press("Escape")
+        except Exception:
+            pass
+        pausa(2, 4)
+    return seguidos, False
+
+
+def rodada_seguir(cfg, forcar=False):
+    conf_geral = config_seguir(cfg)
+    estado = ler(ESTADO, {"publicados": {}, "ultimo": {}})
+    seg = estado.setdefault("seguir", {})
+    agora = datetime.now()
+    for conta, pid_nome in cfg["contas"].items():
+        conf = conf_geral.get(conta) or {}
+        if not conf.get("ativo"):
+            continue
+        info = seg.setdefault(conta, {"ultimo": 0, "pausado_ate": 0, "seguidos": []})
+        if not forcar:
+            if time.time() < info.get("pausado_ate", 0):
+                continue
+            if not (int(conf.get("das", 8)) <= agora.hour < int(conf.get("ate", 22))):
+                continue
+            if time.time() - info.get("ultimo", 0) < float(conf.get("a_cada_horas", 2)) * 3600 - 300:
+                continue
+        pid = achar_perfil(cfg, pid_nome)
+        ja = set(info.get("seguidos", []))
+        log(conta, "seguir: começando")
+        try:
+            feitos, bloqueado = com_navegador(
+                cfg, pid, lambda page: seguir_na_pagina(page, list(conf.get("fontes", [])), int(conf.get("por_vez", 3)), ja))
+        except Exception as e:
+            log(conta, "seguir ERRO:", e)
+            continue
+        info["ultimo"] = time.time()
+        info["seguidos"] = (info.get("seguidos", []) + feitos)[-5000:]
+        if bloqueado:
+            info["pausado_ate"] = time.time() + 48 * 3600
+            avisar(cfg, f"⚠️ {conta}: Instagram mostrou aviso ao seguir; pausei o seguir por 48 h")
+        estado = ler(ESTADO, {"publicados": {}, "ultimo": {}})
+        estado.setdefault("seguir", {})[conta] = info
+        gravar(ESTADO, estado)
+        log(conta, f"seguir: {len(feitos)} seguidos nesta rodada")
+
+
 def uma_rodada(cfg, ensaio=False):
     estado = ler(ESTADO, {"publicados": {}, "ultimo": {}})
     contas = list(cfg["contas"].items())
@@ -417,12 +562,19 @@ def main():
         return
     open(TRAVA, "w").close()
     try:
+        if "--seguir" in sys.argv:
+            rodada_seguir(cfg, forcar=True)
+            return
         inicio = time.time()
         limite = inicio + 28 * 60   # o Agendador chama de novo em 30 min
         while True:
             uma_rodada(cfg, ensaio)
             if ensaio:
                 break
+            try:
+                rodada_seguir(cfg)
+            except Exception as e:
+                log("seguir ERRO:", e)
             prox = proximo_horario(cfg)
             if not prox or prox > limite or prox <= time.time():
                 break   # nada para hoje nesta meia hora, ou o post que devia sair falhou (tenta de novo na próxima)
