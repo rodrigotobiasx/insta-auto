@@ -1,0 +1,39 @@
+name: refazer_imagem
+# Refaz a arte de posts já preparados (sem mexer no texto)
+on:
+  workflow_dispatch:
+    inputs:
+      refazer:
+        description: 'post_id::prompt em inglês || post_id::prompt'
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: insta-auto
+  cancel-in-progress: false
+
+jobs:
+  rodar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: refazer
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+          TOKEN_KEY: ${{ secrets.TOKEN_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          IG_TOKEN_BIBLIACLARA: ${{ secrets.IG_TOKEN_BIBLIACLARA }}
+          HORARIO_PUBLICACAO: '19:30'
+          REFAZER: ${{ github.event.inputs.refazer }}
+        run: python pipeline.py refazer_imagem

@@ -247,8 +247,33 @@ def publicar_conta(conta_id, decisoes):
     gravar_json(hist_arq(conta_id), historico)
 
 
+def refazer_imagem(post_id, prompt_cena):
+    conta_id = post_id.rsplit("-", 2)[0]
+    conta = carregar_conta(conta_id)
+    pasta = fila_dir(conta_id, post_id)
+    post = ler_json(os.path.join(pasta, "post.json"), None)
+    if not post:
+        raise RuntimeError(f"post {post_id} não encontrado")
+    base = imagem.gerar(prompt_cena or post["prompt_imagem"], conta["estilos_arte"][post["arte"]],
+                        os.path.join(pasta, "base.jpg"))
+    crops, pos = gerar_post.escolher_recortes(base, post["slides"])
+    post.update({"base": os.path.basename(base), "crops": crops, "capa_pos": pos,
+                 "prompt_imagem": prompt_cena or post["prompt_imagem"]})
+    spec = montar.spec_render(post, conta, crops, pos, post["ganchos"][post.get("gancho_usado", 0)])
+    montar.renderizar(base, spec, pasta)
+    gravar_json(os.path.join(pasta, "post.json"), post)
+    salvar_no_repo(f"imagem refeita {post_id}")
+    log("imagem refeita:", post_id)
+
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else "testar"
+    if cmd == "refazer_imagem":
+        for item in os.environ.get("REFAZER", "").split("||"):
+            if "::" in item:
+                pid, pr = item.split("::", 1)
+                refazer_imagem(pid.strip(), pr.strip())
+        return
     contas = [sys.argv[2]] if len(sys.argv) > 2 else contas_ativas()
     if cmd == "testar":
         os.environ["MODO_TESTE"] = "1"
