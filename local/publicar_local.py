@@ -126,8 +126,8 @@ def achar_exe_bitbrowser(cfg):
     bases = [env.get("ProgramFiles", r"C:\Program Files"), env.get("ProgramFiles(x86)", r"C:\Program Files (x86)"),
              os.path.join(env.get("LOCALAPPDATA", ""), "Programs"), env.get("LOCALAPPDATA", ""), env.get("APPDATA", "")]
     for base in bases:
-        for pasta in ("BitBrowser", "bitbrowser", "BitBrowser-global"):
-            for nome in ("BitBrowser.exe", "bitbrowser.exe"):
+        for pasta in ("BitBrowser Global", "BitBrowser", "bitbrowser", "BitBrowser-global"):
+            for nome in ("BitBrowser Global.exe", "BitBrowser.exe", "bitbrowser.exe"):
                 c = os.path.join(base, pasta, nome)
                 if base and os.path.exists(c):
                     return c
@@ -571,6 +571,77 @@ def rodada_seguir(cfg, forcar=False):
         log(conta, f"seguir: {len(feitos)} seguidos nesta rodada")
 
 
+# ---------------- Exploração do Meta Business Suite (só olha, não publica) ----------------
+
+def explorar_meta(cfg):
+    """Abre o editor do Business Suite, anexa 3 slides, grava o que aparece na tela e cancela. Roda uma vez."""
+    try:
+        r = requests.get(raw(cfg, "local/explorar_meta.json"), params={"t": int(time.time())}, timeout=60)
+        pedido = r.json() if r.status_code == 200 else {}
+    except Exception:
+        return
+    if not pedido.get("ativo"):
+        return
+    estado = ler(ESTADO, {"publicados": {}, "ultimo": {}})
+    if estado.get("explorado_meta") == pedido.get("versao"):
+        return
+    conta = pedido.get("conta", "bibliaclara")
+    pasta_erros = os.path.join(AQUI, "erros")
+    os.makedirs(pasta_erros, exist_ok=True)
+    saida = os.path.join(pasta_erros, "explorar-meta.txt")
+    slides = []
+    base = os.path.join(AQUI, "baixados")
+    for d in sorted(os.listdir(base)) if os.path.isdir(base) else []:
+        fs = sorted(f for f in os.listdir(os.path.join(base, d)) if f.endswith(".jpg"))
+        if len(fs) >= 3:
+            slides = [os.path.join(base, d, f) for f in fs[:3]]
+            break
+
+    def textos(page):
+        try:
+            return page.evaluate("""() => Array.from(document.querySelectorAll('[role=button],button,[aria-label],label,span,div[role=switch],input'))
+                .map(e => (e.getAttribute('aria-label') || e.innerText || e.getAttribute('placeholder') || '').trim())
+                .filter(t => t && t.length < 80).filter((t,i,a) => a.indexOf(t) === i).slice(0, 400)""")
+        except Exception as e:
+            return [f"erro: {e}"]
+
+    def acao(page):
+        linhas = []
+        page.goto(pedido["url"], wait_until="domcontentloaded")
+        pausa(8, 10)
+        linhas.append("== editor aberto ==")
+        linhas += textos(page)
+        page.screenshot(path=os.path.join(pasta_erros, "explorar-meta-1.png"))
+        if slides:
+            entradas = page.locator('input[type="file"]')
+            linhas.append(f"== inputs de arquivo: {entradas.count()} ==")
+            try:
+                entradas.first.set_input_files(slides)
+                pausa(10, 12)
+            except Exception as e:
+                linhas.append(f"erro ao anexar: {e}")
+        linhas.append("== depois de anexar ==")
+        linhas += textos(page)
+        page.screenshot(path=os.path.join(pasta_erros, "explorar-meta-2.png"), full_page=True)
+        for palavra in ("música", "Música", "áudio", "Áudio", "Music", "Audio"):
+            n = page.get_by_text(palavra).count()
+            linhas.append(f"tem '{palavra}': {n}")
+        return linhas
+
+    pid = achar_perfil(cfg, cfg["contas"][conta])
+    log("explorando o editor do Meta Business Suite (não publica nada)")
+    try:
+        linhas = com_navegador(cfg, pid, acao)
+    except Exception as e:
+        linhas = [f"ERRO: {e}", traceback.format_exc()]
+    with open(saida, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(str(x) for x in linhas))
+    estado = ler(ESTADO, {"publicados": {}, "ultimo": {}})
+    estado["explorado_meta"] = pedido.get("versao")
+    gravar(ESTADO, estado)
+    log("exploração do Business Suite gravada em", saida)
+
+
 def uma_rodada(cfg, ensaio=False):
     estado = ler(ESTADO, {"publicados": {}, "ultimo": {}})
     contas = list(cfg["contas"].items())
@@ -645,6 +716,9 @@ def main():
         if "--seguir" in sys.argv:
             rodada_seguir(cfg, forcar=True)
             return
+        if "--explorar" in sys.argv:
+            explorar_meta(cfg)
+            return
         inicio = time.time()
         limite = inicio + 28 * 60   # o Agendador chama de novo em 30 min
         while True:
@@ -655,6 +729,10 @@ def main():
                 rodada_seguir(cfg)
             except Exception as e:
                 log("seguir ERRO:", e)
+            try:
+                explorar_meta(cfg)
+            except Exception as e:
+                log("explorar ERRO:", e)
             prox = proximo_horario(cfg)
             if not prox or prox > limite or prox <= time.time():
                 break   # nada para hoje nesta meia hora, ou o post que devia sair falhou (tenta de novo na próxima)
