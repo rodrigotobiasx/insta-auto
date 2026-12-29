@@ -1,0 +1,116 @@
+{
+  "passagem": "1 Samuel 17",
+  "tema": "Davi não era uma criança indefesa",
+  "ideia_central": "Davi era um jovem pastor corajoso e experiente na defesa de seu rebanho",
+  "ganchos": [
+    {
+      "tag": "IDADE DE DAVI",
+      "linhas": [
+        "Davi *não era*",
+        "uma criancinha."
+      ]
+    }
+  ],
+  "gancho_escolhido": 0,
+  "motivo_escolha": "O gancho ataca diretamente a imagem mental mais comum que as pessoas têm da história, gerando curiosidade imediata para ver o texto bíblico.",
+  "slides": [
+    {
+      "tag": "A IMAGEM",
+      "titulo": [
+        "O MENINO",
+        "E O GIGANTE"
+      ],
+      "texto": "Costuma-se imaginar que Davi era apenas um menino frágil quando enfrentou o gigante Golias.",
+      "ref": "1 SAMUEL 17:4",
+      "foco": "pastor de ovelhas segurando cajado"
+    },
+    {
+      "tag": "O TEXTO",
+      "titulo": [
+        "O QUE A BÍBLIA",
+        "DIZ"
+      ],
+      "texto": "Saul disse a Davi que ele era jovem, mas Davi já havia demonstrado grande coragem e força defendendo suas ovelhas.",
+      "ref": "1 SAMUEL 17:33-37",
+      "foco": "jovem forte vestindo túnica simples"
+    },
+    {
+      "tag": "A EXPERIÊNCIA",
+      "titulo": [
+        "CORAGEM",
+        "COMPROVADA"
+      ],
+      "texto": "Davi relatou a Saul que já havia matado leões e ursos para defender o rebanho de seu pai.",
+      "ref": "1 SAMUEL 17:34-35",
+      "foco": "jovem corajoso olhando para frente"
+    },
+    {
+      "tag": "A ARMA",
+      "titulo": [
+        "A FUNDA",
+        "E AS PEDRAS"
+      ],
+      "texto": "Davi escolheu seu cajado, cinco pedras lisas do riacho e a sua funda, confiando no Deus de Israel.",
+      "ref": "1 SAMUEL 17:40",
+      "foco": "pedras lisas e tira de couro"
+    },
+    {
+      "tag": "O FINAL",
+      "titulo": [
+        "VITÓRIA",
+        "PELA FÉ"
+      ],
+      "texto": "Davi enfrentou o gigante não por sua própria força física, mas em nome do Senhor dos Exércitos.",
+      "ref": "1 SAMUEL 17:45-50",
+      "foco": "luz dourada no rosto do jovem"
+    }
+  ],
+  "legenda": "Sempre imaginamos Davi como uma criancinha indefesa diante de Golias. Mas o texto bíblico mostra um contexto mais amplo:\n\n1️⃣ Saul ponderou que Davi era jovem, mas Davi já exercia o trabalho exigente de pastor (1 Samuel 17:33).\n2️⃣ Ele já havia enfrentado ursos e leões sozinho no campo para proteger as ovelhas (1 Samuel 17:34-35).\n3️⃣ Sua confiança estava firmada no Senhor, que o livrara das garras do leão e do urso (1 Samuel 17:37).\n\nA verdadeira força de Davi não estava em sua idade, mas em sua total confiança em Deus. Você imaginava essa cena assim? Conta aqui nos comentários!",
+  "hashtags": [
+    "#historiabiblica",
+    "#estudobiblico",
+    "#palavradedeus",
+    "#curiosidadesbiblicas",
+    "#davi",
+    "#antigotestamento"
+  ],
+  "prompt_imagem": "Dark cinematic medium shot of a focused young Israelite shepherd with short dark hair, wearing simple ancient Middle Eastern tunic, holding a leather sling, standing in a vast green valley under a dramatic dark stormy sky with rays of light breaking through, highly detailed skin texture, dramatic lighting, photorealistic, 8k resolution, no text, no letters.",
+  "revisao": [
+    "Ajustado o tom do slide 4 para evitar afirmar anacronismos históricos sobre a funda como 'arma padrão de exército' além do que o texto diz, mantendo o foco no relato bíblico.",
+    "Corrigida a citação de 1 Samuel 17:33 na legenda para refletir exatamente a fala de Saul no texto ('Tu não poderás ir contra este filisteu para pelejar com ele, pois tu és ainda moço, e ele homem de guerra desde a sua mocidade', enquanto o texto mostra Davi relatando suas vitórias sobre leões e ursos a Saul nos versos 34-37)."
+  ],
+  "arte": "escuro",
+  "angulo": "curiosidade",
+  "id": "bibliaclara-20261229-190657",
+  "base": "base.jpg",
+  "crops": [
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ]
+  ],
+  "capa_pos": "bottom",
+  "legenda_final": "Sempre imaginamos Davi como uma criancinha indefesa diante de Golias. Mas o texto bíblico mostra um contexto mais amplo:\n\n1️⃣ Saul ponderou que Davi era jovem, mas Davi já exercia o trabalho exigente de pastor (1 Samuel 17:33).\n2️⃣ Ele já havia enfrentado ursos e leões sozinho no campo para proteger as ovelhas (1 Samuel 17:34-35).\n3️⃣ Sua confiança estava firmada no Senhor, que o livrara das garras do leão e do urso (1 Samuel 17:37).\n\nA verdadeira força de Davi não estava em sua idade, mas em sua total confiança em Deus. Você imaginava essa cena assim? Conta aqui nos comentários!\n\n📖 Quer entender os 4 Evangelhos desse jeito, passo a passo? Comenta EVANGELHOS que eu te envio o link.\n\nSiga @bibliaclara.br\n\n#bíblia #palavradedeus #estudobíblico #fé #jesus #historiabiblica #curiosidadesbiblicas #davi #antigotestamento",
+  "gancho_usado": 0
+}

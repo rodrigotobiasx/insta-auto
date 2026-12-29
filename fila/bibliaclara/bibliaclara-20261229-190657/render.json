@@ -1,0 +1,125 @@
+{
+  "theme": "dark",
+  "handle": "@bibliaclara.br",
+  "cover": {
+    "tag": "IDADE DE DAVI",
+    "ref": "1 SAMUEL 17",
+    "lines": [
+      "DAVI *NÃO ERA*",
+      "UMA CRIANCINHA."
+    ],
+    "layout": "center",
+    "pos": "bottom"
+  },
+  "slides": [
+    {
+      "n": 2,
+      "tag": "A IMAGEM",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "O MENINO",
+        "E O GIGANTE"
+      ],
+      "body": [
+        "Costuma-se imaginar que Davi era apenas um menino frágil quando enfrentou o gigante Golias."
+      ],
+      "fundo": "preto",
+      "ref": "1 SAMUEL 17:4"
+    },
+    {
+      "n": 3,
+      "tag": "O TEXTO",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "O QUE A BÍBLIA",
+        "DIZ"
+      ],
+      "body": [
+        "Saul disse a Davi que ele era jovem, mas Davi já havia demonstrado grande coragem e força defendendo suas ovelhas."
+      ],
+      "fundo": "preto",
+      "ref": "1 SAMUEL 17:33-37"
+    },
+    {
+      "n": 4,
+      "tag": "A EXPERIÊNCIA",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "CORAGEM",
+        "COMPROVADA"
+      ],
+      "body": [
+        "Davi relatou a Saul que já havia matado leões e ursos para defender o rebanho de seu pai."
+      ],
+      "fundo": "preto",
+      "ref": "1 SAMUEL 17:34-35"
+    },
+    {
+      "n": 5,
+      "tag": "A ARMA",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "A FUNDA",
+        "E AS PEDRAS"
+      ],
+      "body": [
+        "Davi escolheu seu cajado, cinco pedras lisas do riacho e a sua funda, confiando no Deus de Israel."
+      ],
+      "fundo": "preto",
+      "ref": "1 SAMUEL 17:40"
+    },
+    {
+      "n": 6,
+      "tag": "O FINAL",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "VITÓRIA",
+        "PELA FÉ"
+      ],
+      "body": [
+        "Davi enfrentou o gigante não por sua própria força física, mas em nome do Senhor dos Exércitos."
+      ],
+      "fundo": "preto",
+      "ref": "1 SAMUEL 17:45-50"
+    },
+    {
+      "n": 7,
+      "tag": "COMECE AQUI",
+      "crop": [
+        0.5,
+        0.5,
+        1.05
+      ],
+      "last": true,
+      "title": [
+        "A BÍBLIA FICA *FÁCIL*",
+        "QUANDO ALGUÉM EXPLICA"
+      ],
+      "body": [
+        "Comece pelos 4 Evangelhos."
+      ],
+      "cta": "COMENTE: EVANGELHOS",
+      "fundo": "preto"
+    }
+  ]
+}
