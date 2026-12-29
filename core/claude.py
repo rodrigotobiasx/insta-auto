@@ -6,7 +6,7 @@ import os
 from .comum import extrair_json, http, segredo
 
 MODELOS_GEMINI = [m for m in [os.environ.get("GEMINI_MODELO_TEXTO")] if m] + [
-    "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite"]
+    "gemini-3.5-flash", "gemini-3.6-flash", "gemini-3.7-flash", "gemini-3.5-flash-lite"]
 _modelo_ok = None
 MODELO_CLAUDE = os.environ.get("CLAUDE_MODELO", "claude-sonnet-5-5")
 
@@ -46,8 +46,12 @@ def _gemini(sistema, blocos, max_tokens):
     erros = []
     for modelo in ([_modelo_ok] if _modelo_ok else []) + MODELOS_GEMINI:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent"
-        r = http("POST", url, headers={"x-goog-api-key": segredo("GEMINI_API_KEY"), "Content-Type": "application/json"},
-                 json=corpo, tentativas=3)
+        try:
+            r = http("POST", url, headers={"x-goog-api-key": segredo("GEMINI_API_KEY"),
+                                           "Content-Type": "application/json"}, json=corpo, tentativas=2)
+        except RuntimeError as e:  # 503/429 persistente: tenta o próximo modelo
+            erros.append(f"{modelo}: {str(e)[:200]}")
+            continue
         if r.status_code == 200:
             _modelo_ok = modelo
             break
