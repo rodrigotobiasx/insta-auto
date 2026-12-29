@@ -30,6 +30,12 @@ jobs:
       - run: pip install -r requirements.txt
       - name: preparar
         env:
-          SECRETS_JSON: ${{ toJSON(secrets) }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+          TOKEN_KEY: ${{ secrets.TOKEN_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          IG_TOKEN_BIBLIACLARA: ${{ secrets.IG_TOKEN_BIBLIACLARA }}
           HORARIO_PUBLICACAO: '19:30'
         run: python pipeline.py preparar ${{ github.event.inputs.conta }}

@@ -40,7 +40,7 @@ Sem Telegram, os posts saem direto, sem prévia.
 ## Adicionar outra conta
 
 1. Copie `contas/bibliaclara.yaml` para `contas/<novo_id>.yaml` e ajuste os textos.
-2. Crie o segredo `IG_TOKEN_<NOVO_ID>` (em maiúsculas).
+2. Só no modo `api`: crie o segredo `IG_TOKEN_<NOVO_ID>` e acrescente a linha dele no `env:` dos três arquivos em `.github/workflows/`.
 3. Pronto: no dia seguinte ela entra no rodízio.
 
 Use temas, visuais e horários diferentes em cada conta: conteúdo quase igual em várias contas
