@@ -3,11 +3,12 @@ Se existir o segredo ANTHROPIC_API_KEY, usa o Claude."""
 import base64
 import os
 
-from .comum import extrair_json, http, segredo
+from .comum import extrair_json, http, log, segredo
 
 MODELOS_GEMINI = [m for m in [os.environ.get("GEMINI_MODELO_TEXTO")] if m] + [
     "gemini-3.5-flash", "gemini-3.6-flash", "gemini-3.7-flash", "gemini-3.5-flash-lite"]
 _modelo_ok = None
+_lentos = set()  # modelos que falharam nesta execução vão para o fim da fila
 MODELO_CLAUDE = os.environ.get("CLAUDE_MODELO", "claude-sonnet-5-5")
 
 
@@ -44,13 +45,16 @@ def _gemini(sistema, blocos, max_tokens):
              "contents": [{"role": "user", "parts": partes}],
              "generationConfig": {"maxOutputTokens": max_tokens, "temperature": 0.9}}
     erros = []
-    for modelo in ([_modelo_ok] if _modelo_ok else []) + MODELOS_GEMINI:
+    ordem = sorted(dict.fromkeys(([_modelo_ok] if _modelo_ok else []) + MODELOS_GEMINI), key=lambda m: m in _lentos)
+    for modelo in ordem:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent"
         try:
             r = http("POST", url, headers={"x-goog-api-key": segredo("GEMINI_API_KEY"),
-                                           "Content-Type": "application/json"}, json=corpo, tentativas=2)
+                                           "Content-Type": "application/json"}, json=corpo, tentativas=1, timeout=90)
         except RuntimeError as e:  # 503/429 persistente: tenta o próximo modelo
             erros.append(f"{modelo}: {str(e)[:200]}")
+            _lentos.add(modelo)
+            log("Gemini", modelo, "falhou, indo para o próximo:", str(e)[-120:])
             continue
         if r.status_code == 200:
             _modelo_ok = modelo

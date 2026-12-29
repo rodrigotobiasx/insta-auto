@@ -6,6 +6,7 @@
   python pipeline.py renovar    -> renova os tokens do Instagram
   python pipeline.py testar     -> roda tudo localmente sem APIs (MODO_TESTE=1)
 """
+import json
 import os
 import shutil
 import subprocess
@@ -128,20 +129,35 @@ def ajustar(p):
     return p
 
 
+def entradas_manuais():
+    """O que foi digitado ao rodar o workflow na mão (vazio quando é agendado)."""
+    try:
+        with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as fh:
+            return json.load(fh).get("inputs") or {}
+    except (KeyError, OSError, ValueError):
+        return {}
+
+
 def gerar_imagem_checada(post, conta, destino, prompt_cena=None):
     """Gera a capa e pede para a IA conferir; até 3 tentativas, fica com a melhor."""
     from core.claude import bloco_imagem, perguntar_json
     cena = prompt_cena or post["prompt_imagem"]
     estilo = conta["estilos_arte"].get(post.get("arte", "escuro"), conta["estilos_arte"]["escuro"])
+    criterio = conta.get("criterio_imagem") or (
+        "Nota alta só se a cena descrita aparece claramente, "
+        "os personagens principais estão visíveis e iluminados, nada moderno ou fora de época "
+        "(óculos, roupas atuais, papel impresso), sem texto/letras e sem marca d'água.")
     melhor, nota_melhor = None, -1
     for tent in range(3):
-        caminho = imagem.gerar(cena, estilo, destino.replace(".jpg", f"_t{tent}.jpg"))
+        try:
+            caminho = imagem.gerar(cena, estilo, destino.replace(".jpg", f"_t{tent}.jpg"))
+        except Exception as e:  # gerador fora do ar: não joga o texto fora
+            log("não consegui gerar a imagem:", e)
+            break
         try:
             r = perguntar_json(
                 "Você avalia a capa de um post de Instagram. Responda só JSON em <json></json>: "
-                '{"nota": 0-10, "problema": "..."}. Nota alta só se a cena descrita aparece claramente, '
-                "os personagens principais estão visíveis e iluminados, nada moderno ou fora de época "
-                "(óculos, roupas atuais, papel impresso), sem texto/letras e sem marca d'água.",
+                '{"nota": 0-10, "problema": "..."}. ' + criterio,
                 [bloco_imagem(caminho), {"type": "text", "text": "Cena pedida: " + cena}], max_tokens=600)
             nota = float(r.get("nota", 0))
             log(f"imagem tentativa {tent + 1}: nota {nota} - {r.get('problema', '')}")
@@ -155,6 +171,7 @@ def gerar_imagem_checada(post, conta, destino, prompt_cena=None):
     if nota_melhor < 5:  # nenhuma tentativa prestou: capa só com texto, fundo preto
         log("imagens fracas; usando capa com fundo preto")
         from PIL import Image
+        melhor = melhor or destino.replace(".jpg", "_t0.jpg")
         Image.new("RGB", (1080, 1350), (11, 11, 11)).save(melhor, "JPEG", quality=95)
     shutil.copy(melhor, destino)
     for t in range(3):
@@ -216,7 +233,7 @@ def preparar(conta_id, publicar_apos=None, forcar=False):
     post["base"] = os.path.basename(base)
     if teste():
         crops, pos = [s.get("crop", [0.5, 0.4, 1.6]) for s in post["slides"]], "bottom"
-    elif conta.get("fundo_slides") == "preto":
+    elif conta.get("fundo_slides") in ("preto", "branco"):
         crops, pos = [[0.5, 0.5, 1.2]] * len(post["slides"]), "bottom"
     else:
         crops, pos = gerar_post.escolher_recortes(base, post["slides"])
@@ -305,7 +322,7 @@ def refazer_imagem(post_id, prompt_cena):
         raise RuntimeError(f"post {post_id} não encontrado")
     post["arte"] = "escuro"
     base = gerar_imagem_checada(post, conta, os.path.join(pasta, "base.jpg"), prompt_cena or None)
-    if conta.get("fundo_slides") == "preto":
+    if conta.get("fundo_slides") in ("preto", "branco"):
         crops, pos = [[0.5, 0.5, 1.2]] * len(post["slides"]), "bottom"
     else:
         crops, pos = gerar_post.escolher_recortes(base, post["slides"])
@@ -353,11 +370,14 @@ def main():
         if c == "preparar":
             qtd = max(1, int(os.environ.get("QTD") or 1))
             horarios = [x.strip() for x in (os.environ.get("HORARIOS") or "").split(",") if x.strip()]
+            # pedido manual (qtd/horarios digitados no workflow) vale mais que o yaml
+            manual = entradas_manuais()
+            hrs_manual = [x.strip() for x in (manual.get("horarios") or "").split(",") if x.strip()]
             for conta in contas:
-              qtd_conta = int(carregar_conta(conta).get("posts_por_dia") or qtd)
+              qtd_conta = int(manual.get("qtd") or carregar_conta(conta).get("posts_por_dia") or qtd)
               for k in range(qtd_conta):
                 apos = None
-                hrs = carregar_conta(conta).get("horarios") or horarios
+                hrs = hrs_manual or carregar_conta(conta).get("horarios") or horarios
                 if k < len(hrs):
                     hh, mm = str(hrs[k]).split(":")
                     apos = datetime.now(BRT).replace(hour=int(hh), minute=int(mm), second=0, microsecond=0).isoformat()

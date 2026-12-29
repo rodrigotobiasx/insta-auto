@@ -53,8 +53,9 @@ def _pollinations(prompt, destino):
                 im = im.crop((0, 0, im.width, int(im.height * 0.93)))
             im.save(destino, "JPEG", quality=95)
             return destino
-        log("Pollinations", r.status_code, "- nova tentativa")
-        time.sleep(20 * (tentativa + 1))
+        log("Pollinations", r.status_code, "- nova tentativa", r.text[:160].replace("\n", " "))
+        if tentativa < 4:
+            time.sleep(20)
     raise RuntimeError("Pollinations não gerou a imagem")
 
 
