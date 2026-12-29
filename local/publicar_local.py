@@ -362,11 +362,13 @@ def main():
     open(TRAVA, "w").close()
     try:
         estado = ler(ESTADO, {"publicados": {}, "ultimo": {}})
-        intervalo = float(cfg.get("intervalo_minimo_horas", 6)) * 3600
+        padrao_h = float(cfg.get("intervalo_minimo_horas", 6))
+        por_conta = cfg.get("intervalos", {})  # ex.: {"mestredocharme": 1.5} (horas)
         contas = list(cfg["contas"].items())
         random.shuffle(contas)
         for n, (conta, _) in enumerate(contas):
             ultimo = estado["ultimo"].get(conta, 0)
+            intervalo = float(por_conta.get(conta, padrao_h)) * 3600
             if not ensaio and time.time() - ultimo < intervalo:
                 continue
             fila = [h for h in posts_prontos(cfg, conta) if h["id"] not in estado["publicados"]]

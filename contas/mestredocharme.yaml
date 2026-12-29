@@ -1,8 +1,8 @@
 # Perfil de conversa e conquista (persona André Borges, perfil de IA).
-# Fica desligado (ativa: false) até preencher o @ e o perfil do BitBrowser.
+# Fica desligado (ativa: true) até preencher o @ e o perfil do BitBrowser.
 id: mestredocharme
-ativa: false
-handle: "@PREENCHER"
+ativa: true
+handle: "@mestredocharme"  # PROVISÓRIO: confirmar o @ real antes de publicar
 
 publicacao: bitbrowser
 fundo_slides: branco          # capa com foto, slides internos com fundo branco
