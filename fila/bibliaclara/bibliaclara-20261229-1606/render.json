@@ -1,0 +1,142 @@
+{
+  "theme": "dark",
+  "handle": "@bibliaclara.br",
+  "cover": {
+    "tag": "VOCÊ LEU ERRADO",
+    "ref": "GÊNESIS 3:1-6",
+    "lines": [
+      "ADÃO NÃO ESTAVA *LONGE*",
+      "ELE ESTAVA DO LADO"
+    ],
+    "layout": "center",
+    "pos": "bottom"
+  },
+  "slides": [
+    {
+      "n": 2,
+      "tag": "O MITO",
+      "crop": [
+        0.59,
+        0.75,
+        2.0
+      ],
+      "title": [
+        "TODO MUNDO",
+        "ACHA QUE EVA",
+        "ESTAVA *SOZINHA*"
+      ],
+      "body": [
+        "A gente cresceu ouvindo que Eva conversou com a serpente longe de Adão e depois levou o fruto para ele."
+      ],
+      "ref": "GÊNESIS 3:1"
+    },
+    {
+      "n": 3,
+      "tag": "O TEXTO",
+      "crop": [
+        0.43,
+        0.72,
+        2.1
+      ],
+      "title": [
+        "MAS A BÍBLIA",
+        "DIZ ALGO *DIFERENTE*",
+        "NO TEXTO SAGRADO"
+      ],
+      "body": [
+        "Quando você lê com atenção o texto sagrado, descobre um detalhe que muda toda a cena."
+      ],
+      "ref": "GÊNESIS 3:6"
+    },
+    {
+      "n": 4,
+      "tag": "O DETALHE",
+      "crop": [
+        0.5,
+        0.75,
+        1.7
+      ],
+      "title": [
+        "ADÃO ESTAVA",
+        "BEM *DO LADO*",
+        "DELA O TEMPO TODO"
+      ],
+      "body": [
+        "A Bíblia diz que Eva comeu o fruto e deu ao marido 'que estava com ela'. Ele estava ali do lado!"
+      ],
+      "ref": "GÊNESIS 3:6"
+    },
+    {
+      "n": 5,
+      "tag": "O SILÊNCIO",
+      "crop": [
+        0.44,
+        0.7,
+        2.2
+      ],
+      "title": [
+        "ELE VIU TUDO",
+        "E FICOU *CALADO*",
+        "SEM PROTEGER"
+      ],
+      "body": [
+        "Adão tinha recebido a ordem de Deus primeiro. Mesmo assim, ele viu a tentação acontecer e não disse nada."
+      ],
+      "ref": "GÊNESIS 2:16-17"
+    },
+    {
+      "n": 6,
+      "tag": "O CONTEXTO",
+      "crop": [
+        0.5,
+        0.35,
+        1.1
+      ],
+      "title": [
+        "POR QUE A GENTE",
+        "APRENDEU *ERRADO*",
+        "ESSA HISTÓRIA?"
+      ],
+      "body": [
+        "Pinturas antigas desenhavam Eva sozinha para simplificar a cena. E essa imagem ficou na nossa cabeça."
+      ],
+      "ref": "GÊNESIS 3:6"
+    },
+    {
+      "n": 7,
+      "tag": "A LIÇÃO",
+      "crop": [
+        0.5,
+        0.6,
+        1.35
+      ],
+      "title": [
+        "OMISSÃO TAMBÉM",
+        "É UMA *ESCOLHA*",
+        "PERIGOSA"
+      ],
+      "body": [
+        "O silêncio de Adão ensina que ficar calado diante do erro também é falhar. Proteger quem amamos exige atitude."
+      ],
+      "ref": "GÊNESIS 3:6"
+    },
+    {
+      "n": 8,
+      "tag": "COMECE AQUI",
+      "crop": [
+        0.5,
+        0.5,
+        1.05
+      ],
+      "last": true,
+      "title": [
+        "A BÍBLIA FICA *FÁCIL*",
+        "QUANDO ALGUÉM EXPLICA"
+      ],
+      "body": [
+        "Comece pelos 4 Evangelhos."
+      ],
+      "cta": "COMENTE: EVANGELHOS"
+    }
+  ]
+}
