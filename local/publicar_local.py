@@ -738,6 +738,14 @@ def main():
     except Exception as e:
         log("não consegui listar os perfis do BitBrowser:", e)
 
+    try:
+        pz = requests.get(raw(cfg, "local/pausa.json"), params={"t": int(time.time())}, timeout=30)
+        ate = pz.json().get("ate") if pz.status_code == 200 else None
+        if ate and datetime.now().astimezone() < datetime.fromisoformat(ate):
+            log(f"robô pausado até {ate} (agendamento manual no Business Suite); saindo")
+            return
+    except Exception:
+        pass
     if os.path.exists(TRAVA) and time.time() - os.path.getmtime(TRAVA) < 3 * 3600:
         log("outra rodada ainda está em andamento; saindo")
         return
