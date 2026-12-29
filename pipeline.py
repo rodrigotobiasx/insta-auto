@@ -21,6 +21,7 @@ from core.comum import (RAIZ, carregar_conta, contas_ativas, gravar_json, http, 
 
 BRT = timezone(timedelta(hours=-3))
 HORARIO = os.environ.get("HORARIO_PUBLICACAO", "19:30")
+EXTERNAS = ("bitbrowser", "buffer")  # a nuvem só prepara; quem publica é o PC ou o Buffer
 
 
 # ---------- utilidades ----------
@@ -249,7 +250,7 @@ def preparar(conta_id, publicar_apos=None, forcar=False):
     novo = {"id": post_id, "data": agora.isoformat(), "passagem": post.get("passagem"),
             "tema": post.get("tema"), "angulo": angulo["nome"], "status": "preparado",
             **({"publicar_apos": publicar_apos} if publicar_apos else {})}
-    if conta.get("publicacao") == "bitbrowser" and not telegram.ativo():
+    if conta.get("publicacao") in EXTERNAS and not telegram.ativo():
         marcar_pronto(novo, post, conta, pasta)
     historico.append(novo)
     gravar_json(hist_arq(conta_id), historico)
@@ -286,12 +287,12 @@ def publicar_conta(conta_id, decisoes):
         jpgs = [os.path.join(pasta, f"slide_{i}.jpg") for i in range(1, n + 1)]
         salvar_no_repo(f"slides finais {h['id']}")
         urls = [url_publica(j) for j in jpgs]
-        if conta.get("publicacao", "api") == "bitbrowser":
+        if conta.get("publicacao", "api") in EXTERNAS:
             # o PC do Rodrigo publica pelo BitBrowser (local/publicar_local.py)
             h.update({"status": "pronto", "slides": urls, "legenda": post["legenda_final"],
                       "pronto_em": datetime.now(BRT).isoformat()})
-            telegram.mensagem(f"📦 Post {h['id']} pronto. O seu PC publica em {conta['handle']} "
-                              "na próxima rodada (BitBrowser aberto).")
+            quem = "O Buffer" if conta["publicacao"] == "buffer" else "O seu PC (BitBrowser aberto)"
+            telegram.mensagem(f"📦 Post {h['id']} pronto. {quem} publica em {conta['handle']}.")
             continue
         if teste():
             log("TESTE: publicaria", len(urls), "imagens:", urls[0])
@@ -333,7 +334,7 @@ def refazer_imagem(post_id, prompt_cena):
     gravar_json(os.path.join(pasta, "post.json"), post)
     historico = ler_json(hist_arq(conta_id), [])
     for h in historico:
-        if h["id"] == post_id and h["status"] in ("preparado", "pronto") and conta.get("publicacao") == "bitbrowser":
+        if h["id"] == post_id and h["status"] in ("preparado", "pronto") and conta.get("publicacao") in EXTERNAS:
             marcar_pronto(h, post, conta, pasta)
     gravar_json(hist_arq(conta_id), historico)
     salvar_no_repo(f"imagem refeita {post_id}")
@@ -360,7 +361,7 @@ def main():
         if not segredo("GEMINI_API_KEY", obrigatorio=False) and not segredo("ANTHROPIC_API_KEY", obrigatorio=False):
             log("Ainda sem GEMINI_API_KEY: nada a fazer até a configuração terminar.")
             return
-        prontas = [c for c in contas if carregar_conta(c).get("publicacao") == "bitbrowser"
+        prontas = [c for c in contas if carregar_conta(c).get("publicacao") in EXTERNAS
                    or segredo(f"IG_TOKEN_{c.upper()}", obrigatorio=False)
                    or os.path.exists(os.path.join(RAIZ, "tokens", f"{c}.enc"))]
         for c in set(contas) - set(prontas):
