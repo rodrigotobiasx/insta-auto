@@ -133,6 +133,8 @@ def palette(light):
 
 
 def background(src, spec):
+    if spec.get("fundo") == "branco":
+        return Image.new("RGBA", (W, H), (250, 250, 248, 255))
     if spec.get("fundo") == "preto":
         bg = Image.new("RGBA", (W, H), (11, 11, 11, 255))
         g = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -157,7 +159,7 @@ def background(src, spec):
 
 
 def build(src, spec, out_path):
-    light = spec.get("theme") == "light"
+    light = spec.get("theme") == "light" or spec.get("fundo") == "branco"
     P = palette(light)
     base = background(src, spec)
     shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))

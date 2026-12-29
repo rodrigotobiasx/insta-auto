@@ -4,22 +4,24 @@ import json
 
 from .claude import bloco_imagem, perguntar_json
 
-REGRAS = """
-REGRAS DE CONTEÚDO (obrigatórias):
-- Tudo em português do Brasil, frases curtas, linguagem que uma criança de 7 anos entende.
+BIBLIA_CONTEUDO = """- Tudo em português do Brasil, frases curtas, linguagem que uma criança de 7 anos entende.
 - A história é explicada em passos, uma ideia por slide, com reviravolta ou detalhe surpreendente.
 - Só afirme o que o texto bíblico diz. Se a Bíblia não explica algo, diga isso. Nada inventado.
 - Cada slide de conteúdo tem a referência exata (livro capítulo:versículos) que sustenta o texto.
 - Não cite literalmente traduções protegidas (NVI, NAA, NVT etc.): parafraseie. Citação literal só de {traducao}.
 - Sem polêmica denominacional, sem atacar igrejas, sem prometer cura, prosperidade ou proteção.
 - Sem ameaçar o leitor ("se não compartilhar...").
-- O perfil nunca se apresenta como pastor, padre ou teólogo.
+- O perfil nunca se apresenta como pastor, padre ou teólogo."""
+
+REGRAS = """
+REGRAS DE CONTEÚDO (obrigatórias):
+{conteudo}
 
 REGRAS DE GANCHO:
 - 13 ganchos: os 10 primeiros com a MESMA ideia central, os 3 últimos com ângulos diferentes.
 - Cada gancho tem "tag" (2 a 4 palavras, maiúsculas, vai numa faixa vermelha) e "linhas" (1 ou 2 linhas
   curtas em MAIÚSCULAS, no máximo 32 caracteres por linha). Marque o trecho de destaque entre *asteriscos*.
-- O gancho precisa gerar curiosidade forte para um cristão que acha que já conhece a história.
+- O gancho precisa gerar curiosidade forte para {publico_gancho}.
 - O gancho não pode prometer algo que o carrossel não entrega.
 
 FORMATO DOS SLIDES:
@@ -27,7 +29,7 @@ FORMATO DOS SLIDES:
 - "tag": 1 a 3 palavras maiúsculas (ex.: PRIMEIRO, DEPOIS, O DETALHE, O FINAL, A LIÇÃO).
 - "titulo": 2 ou 3 linhas curtas em MAIÚSCULAS (máx. 22 caracteres por linha), destaque entre *asteriscos*.
 - "texto": 1 ou 2 frases simples (máx. 180 caracteres).
-- "ref": referência em MAIÚSCULAS (ex.: "DANIEL 5:6"). O último slide de conteúdo (a lição) pode ficar sem ref.
+{regra_ref}
 - "foco": o que da imagem combina com esse slide (ex.: "rosto do rei", "a mão na parede").
 
 PROMPT DA IMAGEM (escreva em INGLÊS, o gerador de imagem entende melhor):
@@ -39,12 +41,12 @@ PROMPT DA IMAGEM (escreva em INGLÊS, o gerador de imagem entende melhor):
 
 LEGENDA:
 - Primeira linha repete a ideia do gancho escolhido.
-- Explica a história em 3 a 5 passos numerados com emojis 1️⃣ 2️⃣ 3️⃣, com referências.
+- Explica em 3 a 5 passos numerados com emojis 1️⃣ 2️⃣ 3️⃣{com_refs}.
 - Fecha com a lição, uma pergunta para comentários e depois o CTA (será adicionado pelo sistema).
 - Não coloque o CTA nem hashtags na legenda; devolva hashtags separadas (6 a 8, só em português, sem repetir as base).
 """
 
-SISTEMA = """Você é o estrategista de conteúdo e roteirista de um perfil de Instagram sobre a Bíblia.
+SISTEMA = """Você é o estrategista de conteúdo e roteirista de um perfil de Instagram sobre {assunto}.
 Perfil: {perfil}
 Público: {publico}
 {regras}
@@ -53,6 +55,7 @@ Responda somente com um JSON dentro de <json></json>."""
 
 def criar(conta, angulo, historico):
     usados = [f"- {h['passagem']} | {h['tema']} | ângulo {h['angulo']}" for h in historico[-80:]]
+    rotulo_passagem = conta.get("rotulo_tema", "Livro capítulo (ex.: Daniel 5)")
     pedido = f"""Crie o próximo post (carrossel).
 
 Ângulo obrigatório deste post: {angulo['nome']} — {angulo['descricao']}
@@ -63,7 +66,7 @@ Passagens e temas JÁ USADOS (não repita a mesma história nem o mesmo tema):
 
 Devolva este JSON:
 {{
-  "passagem": "Livro capítulo (ex.: Daniel 5)",
+  "passagem": "{rotulo_passagem}",
   "tema": "resumo do tema em poucas palavras",
   "ideia_central": "a ideia que o gancho vende",
   "ganchos": [{{"tag": "...", "linhas": ["...", "..."]}}, ... 13 itens],
@@ -74,8 +77,16 @@ Devolva este JSON:
   "hashtags": ["#...", "..."],
   "prompt_imagem": "..."
 }}"""
-    sistema = SISTEMA.format(perfil=conta["perfil"], publico=conta["publico"],
-                             regras=REGRAS.format(traducao=conta.get("traducao_literal", "ARC")))
+    biblia = conta.get("exige_referencia", True)
+    conteudo = conta.get("regras_conteudo") or BIBLIA_CONTEUDO.format(traducao=conta.get("traducao_literal", "ARC"))
+    regras = REGRAS.format(
+        conteudo=conteudo,
+        publico_gancho=conta.get("publico_gancho", "um cristão que acha que já conhece a história"),
+        regra_ref=('- "ref": referência em MAIÚSCULAS (ex.: "DANIEL 5:6"). O último slide de conteúdo (a lição) '
+                   'pode ficar sem ref.') if biblia else '- "ref": deixe vazio ("").',
+        com_refs=", com referências" if biblia else "")
+    sistema = SISTEMA.format(perfil=conta["perfil"], publico=conta["publico"], regras=regras,
+                             assunto=conta.get("assunto", "a Bíblia"))
     return perguntar_json(sistema, pedido, max_tokens=8000)
 
 
@@ -90,8 +101,8 @@ Responda somente com JSON dentro de <json></json>:
 {"aprovado": true/false, "problemas": ["..."], "post": { ...o post completo já corrigido, mesmo formato... }}"""
 
 
-def revisar(post):
-    return perguntar_json(REVISOR, "Post para revisar:\n" + json.dumps(post, ensure_ascii=False, indent=2),
+def revisar(post, conta=None):
+    return perguntar_json((conta or {}).get("revisor") or REVISOR, "Post para revisar:\n" + json.dumps(post, ensure_ascii=False, indent=2),
                           max_tokens=9000)
 
 

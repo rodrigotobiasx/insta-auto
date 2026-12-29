@@ -1,0 +1,80 @@
+# Perfil de conversa e conquista (persona André Borges, perfil de IA).
+# Fica desligado (ativa: false) até preencher o @ e o perfil do BitBrowser.
+id: mestredocharme
+ativa: false
+handle: "@PREENCHER"
+
+publicacao: bitbrowser
+fundo_slides: branco          # capa com foto, slides internos com fundo branco
+posts_por_dia: 5
+horarios: ["10:00", "12:00", "14:00", "16:00", "18:00"]   # diferentes da Bíblia Clara
+
+assunto: "conversa, conquista e confiança masculina"
+exige_referencia: false
+rotulo_tema: "Tema em poucas palavras (ex.: primeira mensagem no direct)"
+publico_gancho: "um homem que trava na hora de puxar assunto ou deixa a conversa morrer"
+
+perfil: >
+  Mestre do Charme: perfil apresentado pela persona André Borges (personagem de IA)
+  que ensina homens a conversar melhor com mulheres, com confiança, bom humor e
+  respeito. Conteúdo prático: o que falar, o que evitar, como manter a conversa viva
+  e como chamar para sair sem forçar.
+
+publico: >
+  Homens brasileiros de 20 a 40 anos, tímidos ou sem prática, que querem conversar
+  melhor no direct, no WhatsApp e pessoalmente.
+
+regras_conteudo: |
+  - Tudo em português do Brasil, frases curtas, direto ao ponto, com exemplos de frases reais.
+  - Cada post ensina UMA coisa prática, em passos, com um erro comum e o jeito certo.
+  - Respeito sempre: nada de manipulação, chantagem emocional, insistir depois de um "não",
+    mentir, pressionar, humilhar, "testes" para baixar a autoestima dela ou táticas para burlar consentimento.
+  - A mulher é tratada como pessoa, nunca como objeto ou troféu. Nada de conteúdo sexual explícito.
+  - Não invente estatísticas, estudos ou "a ciência diz" sem fonte; prefira experiência prática.
+  - Sem ataque a grupos, sem discurso de ódio contra mulheres ou homens.
+  - O perfil é de uma persona de IA: nunca afirme credenciais (psicólogo, terapeuta, coach certificado).
+
+revisor: |
+  Você revisa um carrossel de Instagram sobre conversa e conquista antes de publicar.
+  Reprove ou corrija tudo que for: manipulação, pressão, insistência depois de recusa, mentira para
+  conseguir algo, desrespeito, objetificação, conteúdo sexual explícito, estatística ou estudo
+  inventado, promessa garantida ("ela vai ficar na sua"), ataque a grupos, ou gancho que promete o
+  que o post não entrega. Mantenha o estilo direto e prático.
+  Responda somente com JSON dentro de <json></json>:
+  {"aprovado": true/false, "problemas": ["..."], "post": { ...o post completo já corrigido, mesmo formato... }}
+
+cta:
+  titulo: ["QUER O PASSO A PASSO", "*COMPLETO*?"]
+  texto: "Mensagens prontas e o roteiro inteiro, do primeiro oi ao encontro."
+  botao: "COMENTE: CHARME"
+  legenda: "📲 Quer o guia completo com as mensagens prontas? Comenta CHARME que eu te mando o link."
+
+angulos:
+  - nome: erro_comum
+    descricao: "O erro que quase todo homem comete numa situação e o que fazer no lugar."
+    arte: escuro
+  - nome: frase_pronta
+    descricao: "Mensagens prontas para uma situação específica, com o porquê de funcionarem."
+    arte: escuro
+  - nome: mito
+    descricao: "Um conselho popular que atrapalha mais do que ajuda, e o jeito melhor."
+    arte: escuro
+  - nome: espelho
+    descricao: "Pergunta que faz o leitor se reconhecer numa situação comum."
+    arte: escuro
+  - nome: passo_a_passo
+    descricao: "Roteiro em passos para uma situação (puxar assunto, chamar para sair, retomar conversa)."
+    arte: escuro
+  - nome: sinais
+    descricao: "Como perceber interesse ou desinteresse e respeitar a resposta dela."
+    arte: escuro
+
+estilos_arte:
+  escuro: >
+    Cinematic realistic lifestyle photograph, warm evening city lights, shallow depth of field,
+    the same recurring character: a confident Brazilian man in his early 30s, short dark hair,
+    neatly trimmed beard, navy blazer over a plain white t-shirt, friendly natural smile.
+    Elegant, respectful, not sexual, no real celebrities.
+
+hashtags_base: ["#conquista", "#relacionamento", "#autoconfiança", "#dicasdeconversa", "#homemdevalor"]
+rotulo_ia: true

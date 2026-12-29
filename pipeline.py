@@ -138,7 +138,7 @@ def gerar_imagem_checada(post, conta, destino, prompt_cena=None):
         caminho = imagem.gerar(cena, estilo, destino.replace(".jpg", f"_t{tent}.jpg"))
         try:
             r = perguntar_json(
-                "Você avalia a capa de um post bíblico no Instagram. Responda só JSON em <json></json>: "
+                "Você avalia a capa de um post de Instagram. Responda só JSON em <json></json>: "
                 '{"nota": 0-10, "problema": "..."}. Nota alta só se a cena descrita aparece claramente, '
                 "os personagens principais estão visíveis e iluminados, nada moderno ou fora de época "
                 "(óculos, roupas atuais, papel impresso), sem texto/letras e sem marca d'água.",
@@ -179,7 +179,7 @@ def criar_post_revisado(conta, angulo, historico):
         if not valido(post):
             log("post fora do formato, gerando de novo")
             continue
-        rev = gerar_post.revisar(post)
+        rev = gerar_post.revisar(post, conta)
         if rev.get("aprovado"):
             final = rev.get("post") if valido(rev.get("post")) else post
             final["revisao"] = rev.get("problemas", [])
@@ -354,13 +354,15 @@ def main():
             qtd = max(1, int(os.environ.get("QTD") or 1))
             horarios = [x.strip() for x in (os.environ.get("HORARIOS") or "").split(",") if x.strip()]
             for conta in contas:
-              for k in range(qtd):
+              qtd_conta = int(carregar_conta(conta).get("posts_por_dia") or qtd)
+              for k in range(qtd_conta):
                 apos = None
-                if k < len(horarios):
-                    hh, mm = horarios[k].split(":")
+                hrs = carregar_conta(conta).get("horarios") or horarios
+                if k < len(hrs):
+                    hh, mm = str(hrs[k]).split(":")
                     apos = datetime.now(BRT).replace(hour=int(hh), minute=int(mm), second=0, microsecond=0).isoformat()
                 try:
-                    preparar(conta, apos, forcar=qtd > 1)
+                    preparar(conta, apos, forcar=qtd_conta > 1)
                 except Exception as e:
                     falhas.append(f"{conta}: {e}")
                     telegram.mensagem(f"⚠️ Não consegui preparar o post de {conta}: {str(e)[:500]}")
