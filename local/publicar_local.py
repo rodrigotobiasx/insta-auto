@@ -296,17 +296,37 @@ def publicar_instagram(page, arquivos, legenda, ensaio=False):
 
 
 def publicar_um(cfg, conta, h, ensaio=False):
-    from playwright.sync_api import sync_playwright
-
+    """Tenta até 3 vezes; se a janela do BitBrowser fechar no meio, reabre e recomeça."""
     arquivos = baixar(h)
     pid = achar_perfil(cfg, cfg["contas"][conta])
+    for tentativa in range(1, 4):
+        try:
+            return _publicar_uma_vez(cfg, pid, h, arquivos, ensaio)
+        except Exception as e:
+            fechou = "has been closed" in str(e) or "Target closed" in str(e) or "TargetClosed" in type(e).__name__
+            if not fechou or tentativa == 3:
+                raise
+            log(f"a janela do navegador fechou no meio (tentativa {tentativa}); reabrindo em 20 s")
+            try:
+                bb(cfg, "browser/close", {"id": pid})
+            except Exception:
+                pass
+            time.sleep(20)
+
+
+def _publicar_uma_vez(cfg, pid, h, arquivos, ensaio):
+    from playwright.sync_api import sync_playwright
+
     ws = abrir_perfil(cfg, pid)
-    pausa(3, 6)
+    pausa(5, 8)
     try:
         with sync_playwright() as pw:
             nav = pw.chromium.connect_over_cdp(ws)
             ctx = nav.contexts[0] if nav.contexts else nav.new_context()
-            page = ctx.new_page()
+            # usa a aba que o BitBrowser já abriu (abas novas às vezes são fechadas por ele)
+            abertas = [p for p in ctx.pages if not p.is_closed()]
+            page = abertas[0] if abertas else ctx.new_page()
+            page.bring_to_front()
             try:
                 return publicar_instagram(page, arquivos, h["legenda"], ensaio)
             except Exception:
@@ -318,11 +338,6 @@ def publicar_um(cfg, conta, h, ensaio=False):
                 except Exception:
                     pass
                 raise
-            finally:
-                try:
-                    page.close()
-                except Exception:
-                    pass
     finally:
         try:
             bb(cfg, "browser/close", {"id": pid})
