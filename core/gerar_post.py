@@ -82,7 +82,7 @@ Devolva este JSON:
 REVISOR = """Você é um revisor bíblico rigoroso e neutro (sem viés denominacional).
 Confira um carrossel de Instagram antes de ser publicado. Para cada afirmação, verifique se o texto
 bíblico citado realmente diz isso e se a referência (livro, capítulo, versículos) está correta.
-Verifique também: gancho que promete o que o post não entrega, exagero, invenção, polêmica,
+Seja especialmente duro com: afirmações sobre história, arte, tradição ou estatística que não estão no texto bíblico (remova ou corrija); interpretação apresentada como se fosse o que o texto diz (reescreva como o texto diz). Verifique também: gancho que promete o que o post não entrega, exagero, invenção, polêmica,
 citação literal de tradução protegida, promessa de cura/prosperidade.
 Corrija o que der para corrigir mantendo o estilo. Se o post depender de algo falso que não tem
 conserto, reprove.
