@@ -246,6 +246,16 @@ def main():
     else:
         cmd_list = [cmd]
     falhas = []
+    if not teste():
+        from core.comum import segredo
+        if not segredo("GEMINI_API_KEY", obrigatorio=False) and not segredo("ANTHROPIC_API_KEY", obrigatorio=False):
+            log("Ainda sem GEMINI_API_KEY: nada a fazer até a configuração terminar.")
+            return
+        prontas = [c for c in contas if segredo(f"IG_TOKEN_{c.upper()}", obrigatorio=False)
+                   or os.path.exists(os.path.join(RAIZ, "tokens", f"{c}.enc"))]
+        for c in set(contas) - set(prontas):
+            log(c, "ainda sem token do Instagram: pulando")
+        contas = prontas
     for c in cmd_list:
         if c == "preparar":
             for conta in contas:
