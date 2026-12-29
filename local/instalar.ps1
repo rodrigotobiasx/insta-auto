@@ -4,7 +4,7 @@ param(
     [string]$Perfil = "",
     [string]$Repo = "rodrigotobiasx/insta-auto"
 )
-$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Continue"
 $dir = Join-Path $env:USERPROFILE "insta-auto-local"
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
 $raw = "https://raw.githubusercontent.com/$Repo/main/local"
@@ -17,7 +17,7 @@ foreach ($f in @("publicar_local.py", "executar.ps1")) {
 Write-Host "2/4 Conferindo o Python..."
 $py = $null
 foreach ($c in @("py", "python")) {
-    try { & $c --version *> $null; if ($LASTEXITCODE -eq 0) { $py = $c; break } } catch {}
+    try { cmd /c "$c --version >nul 2>&1"; if ($LASTEXITCODE -eq 0) { $py = $c; break } } catch {}
 }
 if (-not $py) {
     Write-Host "Instalando o Python 3.12 (winget)..."
@@ -28,7 +28,9 @@ if (-not $py) {
 Set-Content -Path (Join-Path $dir "python.txt") -Value $py
 
 Write-Host "3/4 Instalando bibliotecas..."
-& $py -m pip install --upgrade --quiet requests playwright
+cmd /c "$py -m pip install --upgrade --quiet --disable-pip-version-check requests playwright 2>&1"
+if ($LASTEXITCODE -ne 0) { Write-Host "ERRO ao instalar as bibliotecas (codigo $LASTEXITCODE)"; exit 1 }
+cmd /c "$py -c ""import requests, playwright; print('bibliotecas OK')"" 2>&1"
 
 $cfg = Join-Path $dir "config.json"
 if (-not (Test-Path $cfg)) {
@@ -49,4 +51,4 @@ schtasks /Create /TN "InstaAuto Publicador" /SC MINUTE /MO 30 /TR $acao /F | Out
 Write-Host ""
 Write-Host "Pronto. Pasta: $dir"
 Write-Host "Perfis do BitBrowser encontrados:"
-& $py (Join-Path $dir "publicar_local.py") --perfis
+cmd /c "$py ""$(Join-Path $dir "publicar_local.py")"" --perfis 2>&1"
