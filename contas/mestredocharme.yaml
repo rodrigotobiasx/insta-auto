@@ -2,7 +2,7 @@
 # Fica desligado (ativa: true) até preencher o @ e o perfil do BitBrowser.
 id: mestredocharme
 ativa: false  # ligar depois de confirmar o @ e aprovar o 1º post
-handle: "@mestredocharme"  # PROVISÓRIO: confirmar o @ real antes de publicar
+handle: "@mestredalabia"
 
 publicacao: bitbrowser
 fundo_slides: branco          # capa com foto, slides internos com fundo branco

@@ -139,8 +139,30 @@ def entradas_manuais():
         return {}
 
 
+def foto_do_banco(conta_id):
+    """Foto de fotos/<conta>/ menos usada até agora (None se a conta não tem banco de fotos)."""
+    pasta = os.path.join(RAIZ, "fotos", conta_id)
+    if not os.path.isdir(pasta):
+        return None
+    fotos = sorted(f for f in os.listdir(pasta) if f.lower().endswith((".jpg", ".jpeg", ".png")))
+    if not fotos:
+        return None
+    arq = os.path.join(pasta, "uso.json")
+    uso = ler_json(arq, {})
+    escolhida = min(fotos, key=lambda f: uso.get(f, ""))  # nunca usada primeiro, depois a mais antiga
+    uso[escolhida] = datetime.now(BRT).isoformat()
+    gravar_json(arq, uso)
+    log("foto do banco:", escolhida)
+    return os.path.join(pasta, escolhida)
+
+
 def gerar_imagem_checada(post, conta, destino, prompt_cena=None):
     """Gera a capa e pede para a IA conferir; até 3 tentativas, fica com a melhor."""
+    foto = None if prompt_cena else foto_do_banco(conta["id"])
+    if foto:
+        from PIL import Image
+        Image.open(foto).convert("RGB").save(destino, "JPEG", quality=95)
+        return destino
     from core.claude import bloco_imagem, perguntar_json
     cena = prompt_cena or post["prompt_imagem"]
     estilo = conta["estilos_arte"].get(post.get("arte", "escuro"), conta["estilos_arte"]["escuro"])

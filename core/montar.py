@@ -12,7 +12,7 @@ from .comum import RAIZ, gravar_json
 def spec_render(post, conta, crops, capa_pos, gancho):
     tema = "light" if post.get("arte") == "claro" else "dark"
     fundo = conta.get("fundo_slides", "imagem")
-    cover = {"tag": gancho["tag"], "ref": post.get("passagem", "").upper(), "lines": [l.upper() for l in gancho["linhas"]]}
+    cover = {"tag": gancho["tag"], "ref": post.get("passagem", "").upper() if conta.get("exige_referencia", True) else "", "lines": [l.upper() for l in gancho["linhas"]]}
     if tema == "dark":
         cover.update({"layout": "center", "pos": capa_pos})
     slides = []
