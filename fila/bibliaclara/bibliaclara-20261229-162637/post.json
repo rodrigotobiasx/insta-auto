@@ -169,7 +169,7 @@
     "#ensinamentobiblico",
     "#versiculododia"
   ],
-  "prompt_imagem": "Cinematic dark scene inside a grand ancient Babylonian palace banquet hall. A terrified ancient king with crown, trembling in fear, staring at a mysterious glowing ethereal hand writing light marks on a dark stone wall near a golden candlestick. Warm torchlight and dramatic deep shadows. High contrast, cinematic lighting, atmospheric dark movie scene. The king is prominent in the upper center, wide-eyed with horror. Bottom third is dark and clean with simple floor shadows.",
+  "prompt_imagem": "Inside an ancient Babylonian royal banquet hall lit by many golden oil lamps and a tall golden lampstand, a giant glowing pale human hand with no body floats in the air writing bright glowing marks on a white plaster wall; in the foreground a terrified Babylonian king with a golden crown and purple robes leans back from his throne, pale face, dropping a golden goblet; nobles at long feast tables behind him look shocked. The hand, the wall and the king are bright and clearly visible.",
   "revisao": [
     "Correção de erro de digitação no Gancho 8: 'APASSUSTOU' foi corrigido para 'ASSUSTOU'."
   ],
@@ -179,37 +179,37 @@
   "base": "base.jpg",
   "crops": [
     [
-      0.3,
-      0.75,
-      1.4
-    ],
-    [
-      0.45,
-      0.3,
+      0.65,
+      0.6,
       1.6
     ],
     [
-      0.2,
-      0.8,
-      1.8
+      0.3,
+      0.3,
+      1.9
     ],
     [
-      0.7,
-      0.4,
-      1.5
-    ],
-    [
-      0.5,
-      0.5,
-      1.0
-    ],
-    [
-      0.92,
+      0.85,
       0.6,
-      2.2
+      2.0
+    ],
+    [
+      0.3,
+      0.5,
+      1.6
+    ],
+    [
+      0.5,
+      0.25,
+      1.3
+    ],
+    [
+      0.3,
+      0.75,
+      1.8
     ]
   ],
-  "capa_pos": "center",
+  "capa_pos": "bottom",
   "legenda_final": "Uma mão sem corpo apareceu do nada e escreveu na parede, fazendo o rei tremer de pavor.\n\nVocê já conhecia esse momento impressionante da Bíblia?\n\n1️⃣ O rei Belsazar fez uma festa enorme e usou os copos sagrados do Templo de Deus sem nenhum respeito (Daniel 5:1-3).\n\n2️⃣ No meio do banquete, dedos de mão humana surgiram no ar e escreveram na parede perto da luz (Daniel 5:5).\n\n3️⃣ O rei ficou tão aterrorizado que perdeu as forças e seus joelhos batiam um no outro de medo (Daniel 5:6).\n\n4️⃣ O profeta Daniel explicou que Deus havia contado e pesado o reino de Belsazar, decretando o seu fim (Daniel 5:25-28).\n\n5️⃣ Naquela mesma noite, o rei perdeu a vida e o seu reino acabou (Daniel 5:30).\n\nA Bíblia nos mostra que Deus merece todo o respeito e que o orgulho traz consequências reais.\n\nVocê já conhecia o motivo desse medo do rei?\n\n📖 Quer entender os 4 Evangelhos desse jeito, passo a passo? Comenta EVANGELHOS que eu te envio o link.\n\nSiga @bibliaclara.br\n\n#bíblia #palavradedeus #estudobíblico #fé #jesus #historiasdabiblia #leiturabiblica #contextohistorico #daniel5 #ensinamentobiblico",
   "gancho_usado": 0
 }
