@@ -128,6 +128,46 @@ def ajustar(p):
     return p
 
 
+def gerar_imagem_checada(post, conta, destino, prompt_cena=None):
+    """Gera a capa e pede para a IA conferir; até 3 tentativas, fica com a melhor."""
+    from core.claude import bloco_imagem, perguntar_json
+    cena = prompt_cena or post["prompt_imagem"]
+    estilo = conta["estilos_arte"].get(post.get("arte", "escuro"), conta["estilos_arte"]["escuro"])
+    melhor, nota_melhor = None, -1
+    for tent in range(3):
+        caminho = imagem.gerar(cena, estilo, destino.replace(".jpg", f"_t{tent}.jpg"))
+        try:
+            r = perguntar_json(
+                "Você avalia a capa de um post bíblico no Instagram. Responda só JSON em <json></json>: "
+                '{"nota": 0-10, "problema": "..."}. Nota alta só se a cena descrita aparece claramente, '
+                "os personagens principais estão visíveis e iluminados, nada moderno ou fora de época "
+                "(óculos, roupas atuais, papel impresso), sem texto/letras e sem marca d'água.",
+                [bloco_imagem(caminho), {"type": "text", "text": "Cena pedida: " + cena}], max_tokens=600)
+            nota = float(r.get("nota", 0))
+            log(f"imagem tentativa {tent + 1}: nota {nota} - {r.get('problema', '')}")
+        except Exception as e:
+            log("não consegui avaliar a imagem:", e)
+            nota = 5
+        if nota > nota_melhor:
+            melhor, nota_melhor = caminho, nota
+        if nota >= 7:
+            break
+    shutil.copy(melhor, destino)
+    for t in range(3):
+        try:
+            os.remove(destino.replace(".jpg", f"_t{t}.jpg"))
+        except OSError:
+            pass
+    return destino
+
+
+def marcar_pronto(h, post, conta, pasta):
+    n = len(post["slides"]) + 2
+    h.update({"status": "pronto", "legenda": post["legenda_final"],
+              "slides": [url_publica(os.path.join(pasta, f"slide_{i}.jpg")) for i in range(1, n + 1)],
+              "pronto_em": datetime.now(BRT).isoformat()})
+
+
 def criar_post_revisado(conta, angulo, historico):
     rev = {}
     for tentativa in range(2):
@@ -163,8 +203,8 @@ def preparar(conta_id, publicar_apos=None, forcar=False):
         base = os.path.join(pasta, "base.jpg")
     else:
         post = criar_post_revisado(conta, angulo, historico)
-        base = imagem.gerar(post["prompt_imagem"], conta["estilos_arte"][angulo["arte"]],
-                            os.path.join(pasta, "base.jpg"))
+        post["arte"] = angulo["arte"]
+        base = gerar_imagem_checada(post, conta, os.path.join(pasta, "base.jpg"))
 
     post["angulo"] = angulo["nome"]
     post["arte"] = angulo["arte"]
@@ -172,6 +212,8 @@ def preparar(conta_id, publicar_apos=None, forcar=False):
     post["base"] = os.path.basename(base)
     if teste():
         crops, pos = [s.get("crop", [0.5, 0.4, 1.6]) for s in post["slides"]], "bottom"
+    elif conta.get("fundo_slides") == "preto":
+        crops, pos = [[0.5, 0.5, 1.2]] * len(post["slides"]), "bottom"
     else:
         crops, pos = gerar_post.escolher_recortes(base, post["slides"])
     post["crops"], post["capa_pos"] = crops, pos
@@ -183,9 +225,12 @@ def preparar(conta_id, publicar_apos=None, forcar=False):
     post["gancho_usado"] = opcoes[0][0]
     gravar_json(os.path.join(pasta, "post.json"), post)
 
-    historico.append({"id": post_id, "data": agora.isoformat(), "passagem": post.get("passagem"),
-                      "tema": post.get("tema"), "angulo": angulo["nome"], "status": "preparado",
-                      **({"publicar_apos": publicar_apos} if publicar_apos else {})})
+    novo = {"id": post_id, "data": agora.isoformat(), "passagem": post.get("passagem"),
+            "tema": post.get("tema"), "angulo": angulo["nome"], "status": "preparado",
+            **({"publicar_apos": publicar_apos} if publicar_apos else {})}
+    if conta.get("publicacao") == "bitbrowser" and not telegram.ativo():
+        marcar_pronto(novo, post, conta, pasta)
+    historico.append(novo)
     gravar_json(hist_arq(conta_id), historico)
     salvar_no_repo(f"preparado {post_id}")
 
@@ -254,14 +299,22 @@ def refazer_imagem(post_id, prompt_cena):
     post = ler_json(os.path.join(pasta, "post.json"), None)
     if not post:
         raise RuntimeError(f"post {post_id} não encontrado")
-    base = imagem.gerar(prompt_cena or post["prompt_imagem"], conta["estilos_arte"][post["arte"]],
-                        os.path.join(pasta, "base.jpg"))
-    crops, pos = gerar_post.escolher_recortes(base, post["slides"])
+    post["arte"] = "escuro"
+    base = gerar_imagem_checada(post, conta, os.path.join(pasta, "base.jpg"), prompt_cena or None)
+    if conta.get("fundo_slides") == "preto":
+        crops, pos = [[0.5, 0.5, 1.2]] * len(post["slides"]), "bottom"
+    else:
+        crops, pos = gerar_post.escolher_recortes(base, post["slides"])
     post.update({"base": os.path.basename(base), "crops": crops, "capa_pos": pos,
                  "prompt_imagem": prompt_cena or post["prompt_imagem"]})
     spec = montar.spec_render(post, conta, crops, pos, post["ganchos"][post.get("gancho_usado", 0)])
     montar.renderizar(base, spec, pasta)
     gravar_json(os.path.join(pasta, "post.json"), post)
+    historico = ler_json(hist_arq(conta_id), [])
+    for h in historico:
+        if h["id"] == post_id and h["status"] in ("preparado", "pronto") and conta.get("publicacao") == "bitbrowser":
+            marcar_pronto(h, post, conta, pasta)
+    gravar_json(hist_arq(conta_id), historico)
     salvar_no_repo(f"imagem refeita {post_id}")
     log("imagem refeita:", post_id)
 

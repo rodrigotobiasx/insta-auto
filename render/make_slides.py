@@ -133,6 +133,14 @@ def palette(light):
 
 
 def background(src, spec):
+    if spec.get("fundo") == "preto":
+        bg = Image.new("RGBA", (W, H), (11, 11, 11, 255))
+        g = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        gd = ImageDraw.Draw(g)
+        for r in range(0, 900, 6):  # leve brilho no centro
+            a = int(18 * (1 - r / 900))
+            gd.ellipse((W / 2 - r, H * 0.42 - r, W / 2 + r, H * 0.42 + r), outline=(40, 34, 22, a), width=6)
+        return Image.alpha_composite(bg, g.filter(ImageFilter.GaussianBlur(40)))
     if spec.get("theme") == "light":
         crop = crop_zoom(src, *spec["crop"]).filter(ImageFilter.GaussianBlur(1.5))
         bg = Image.blend(Image.new("RGB", (W, H), CREAM), crop, 0.2)

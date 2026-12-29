@@ -11,18 +11,20 @@ from .comum import RAIZ, gravar_json
 
 def spec_render(post, conta, crops, capa_pos, gancho):
     tema = "light" if post.get("arte") == "claro" else "dark"
+    fundo = conta.get("fundo_slides", "imagem")
     cover = {"tag": gancho["tag"], "ref": post.get("passagem", "").upper(), "lines": gancho["linhas"]}
     if tema == "dark":
         cover.update({"layout": "center", "pos": capa_pos})
     slides = []
     for i, s in enumerate(post["slides"]):
-        d = {"n": i + 2, "tag": s["tag"], "crop": crops[i], "title": s["titulo"], "body": [s["texto"]]}
+        d = {"n": i + 2, "tag": s["tag"], "crop": crops[i] if i < len(crops) else [0.5, 0.5, 1.2],
+             "title": s["titulo"], "body": [s["texto"]], "fundo": fundo}
         if s.get("ref"):
             d["ref"] = s["ref"]
         slides.append(d)
     cta = conta["cta"]
     slides.append({"n": len(slides) + 2, "tag": "COMECE AQUI", "crop": [0.5, 0.5, 1.05], "last": True,
-                   "title": cta["titulo"], "body": [cta["texto"]], "cta": cta["botao"]})
+                   "title": cta["titulo"], "body": [cta["texto"]], "cta": cta["botao"], "fundo": fundo})
     return {"theme": tema, "handle": conta["handle"], "cover": cover, "slides": slides}
 
 

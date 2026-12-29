@@ -8,6 +8,9 @@ handle: "@bibliaclara.br"
 # "api" = API oficial da Meta | "bitbrowser" = o PC publica pelo perfil do BitBrowser
 publicacao: bitbrowser
 
+# Slides 2 em diante: "preto" (só a capa tem imagem) ou "imagem" (recortes da arte)
+fundo_slides: preto
+
 perfil: >
   Perfil de Instagram que explica a Bíblia de um jeito tão simples que até uma
   criança de 7 anos entende e fica impressionada. Mostra que a pessoa leu ou
@@ -36,7 +39,7 @@ angulos:
     arte: escuro
   - nome: ninguem_te_contou
     descricao: "Parte pouco conhecida de uma história famosa."
-    arte: claro
+    arte: escuro
   - nome: espelho
     descricao: "Coloca o leitor no lugar do personagem com uma pergunta pessoal."
     arte: escuro
@@ -45,7 +48,7 @@ angulos:
     arte: escuro
   - nome: pergunta
     descricao: "Pergunta que o leitor quer responder nos comentários antes de deslizar."
-    arte: claro
+    arte: escuro
   - nome: fato_impactante
     descricao: "Acontecimento chocante narrado na Bíblia, com lição clara."
     arte: escuro
