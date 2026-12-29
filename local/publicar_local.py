@@ -105,7 +105,11 @@ def baixar(h):
     for i, url in enumerate(h["slides"], 1):
         destino = os.path.join(pasta, f"slide_{i}.jpg")
         if not os.path.exists(destino):
-            r = requests.get(url, timeout=120)
+            for espera in (15, 45, 90, 0):  # GitHub às vezes responde 429 (muitos pedidos): espera e tenta de novo
+                r = requests.get(url, timeout=120)
+                if r.status_code not in (429, 500, 502, 503) or not espera:
+                    break
+                time.sleep(espera)
             r.raise_for_status()
             with open(destino, "wb") as fh:
                 fh.write(r.content)
