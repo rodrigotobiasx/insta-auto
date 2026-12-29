@@ -1,0 +1,333 @@
+"""Publicador local: roda no PC do Rodrigo (Windows), a cada 30 minutos.
+
+1. Lê no GitHub os posts com status "pronto" (preparados pela nuvem).
+2. Abre o perfil da conta no BitBrowser (API local 127.0.0.1:54345).
+3. Publica o carrossel no instagram.com, com pausas de uma pessoa.
+4. Guarda o que já publicou em estado.json e avisa no Telegram.
+
+Uso:
+  python publicar_local.py            -> publica o que estiver pronto
+  python publicar_local.py --perfis   -> lista os perfis do BitBrowser
+  python publicar_local.py --ensaio   -> faz tudo, menos clicar em Compartilhar
+"""
+import json
+import os
+import random
+import re
+import sys
+import time
+import traceback
+from datetime import datetime, timedelta
+
+import requests
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+CONFIG = os.path.join(AQUI, "config.json")
+ESTADO = os.path.join(AQUI, "estado.json")
+TRAVA = os.path.join(AQUI, "rodando.lock")
+
+
+def log(*a):
+    linha = f"[{datetime.now():%d/%m %H:%M:%S}] " + " ".join(str(x) for x in a)
+    print(linha, flush=True)
+    with open(os.path.join(AQUI, "log.txt"), "a", encoding="utf-8") as fh:
+        fh.write(linha + "\n")
+
+
+def ler(caminho, padrao):
+    try:
+        with open(caminho, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return padrao
+
+
+def gravar(caminho, dados):
+    with open(caminho, "w", encoding="utf-8") as fh:
+        json.dump(dados, fh, ensure_ascii=False, indent=2)
+
+
+def pausa(a=1.2, b=3.5):
+    time.sleep(random.uniform(a, b))
+
+
+# ---------------- Telegram ----------------
+
+def avisar(cfg, texto):
+    tok, chat = cfg.get("telegram_bot_token"), cfg.get("telegram_chat_id")
+    if not tok or not chat:
+        return
+    try:
+        requests.post(f"https://api.telegram.org/bot{tok}/sendMessage",
+                      data={"chat_id": chat, "text": texto[:4000]}, timeout=30)
+    except requests.RequestException:
+        pass
+
+
+# ---------------- GitHub (repositório público) ----------------
+
+def raw(cfg, caminho):
+    return f"https://raw.githubusercontent.com/{cfg['repo']}/{cfg.get('ramo', 'main')}/{caminho}"
+
+
+def posts_prontos(cfg, conta):
+    r = requests.get(raw(cfg, f"historico/{conta}.json"), params={"t": int(time.time())}, timeout=60)
+    if r.status_code != 200:
+        log(conta, "sem histórico no GitHub ainda")
+        return []
+    limite = datetime.now().astimezone() - timedelta(days=4)
+    out = []
+    for h in r.json():
+        if h.get("status") != "pronto" or not h.get("slides"):
+            continue
+        try:
+            if datetime.fromisoformat(h.get("pronto_em", h["data"])) < limite:
+                continue  # velho demais: não publica atrasado
+        except ValueError:
+            pass
+        out.append(h)
+    return out
+
+
+def baixar(h):
+    pasta = os.path.join(AQUI, "baixados", h["id"])
+    os.makedirs(pasta, exist_ok=True)
+    arquivos = []
+    for i, url in enumerate(h["slides"], 1):
+        destino = os.path.join(pasta, f"slide_{i}.jpg")
+        if not os.path.exists(destino):
+            r = requests.get(url, timeout=120)
+            r.raise_for_status()
+            with open(destino, "wb") as fh:
+                fh.write(r.content)
+        arquivos.append(destino)
+    return arquivos
+
+
+# ---------------- BitBrowser ----------------
+
+def bb(cfg, rota, dados):
+    base = cfg.get("bitbrowser_api", "http://127.0.0.1:54345")
+    r = requests.post(f"{base}/{rota}", json=dados, timeout=120)
+    j = r.json()
+    if not j.get("success"):
+        raise RuntimeError(f"BitBrowser {rota}: {j.get('msg')}")
+    return j.get("data")
+
+
+def listar_perfis(cfg):
+    dados = bb(cfg, "browser/list", {"page": 0, "pageSize": 200})
+    return dados.get("list", []) if isinstance(dados, dict) else []
+
+
+def achar_perfil(cfg, nome_ou_id):
+    for p in listar_perfis(cfg):
+        if nome_ou_id in (p.get("id"), p.get("name"), str(p.get("seq"))):
+            return p["id"]
+    raise RuntimeError(f"Perfil '{nome_ou_id}' não encontrado no BitBrowser")
+
+
+def abrir_perfil(cfg, pid):
+    d = bb(cfg, "browser/open", {"id": pid})
+    if not d.get("ws"):  # já estava aberto: fecha e abre de novo
+        bb(cfg, "browser/close", {"id": pid})
+        time.sleep(5)
+        d = bb(cfg, "browser/open", {"id": pid})
+    return d["ws"]
+
+
+# ---------------- Instagram (site) ----------------
+
+T = {
+    "criar": r"^(Criar|Create|Nova publicação|New post)$",
+    "publicacao": r"^(Publicação|Post)$",
+    "corte": r"(Selecionar corte|Select crop|Selecionar recorte)",
+    "avancar": r"^(Avançar|Next)$",
+    "compartilhar": r"^(Compartilhar|Share)$",
+    "agora_nao": r"^(Agora não|Not Now|Not now)$",
+    "legenda": 'div[aria-label^="Escreva uma legenda"], div[aria-label^="Write a caption"], '
+               'div[aria-label^="Adicione uma legenda"]',
+    "sucesso": r"(foi compartilhada|has been shared|Publicação compartilhada|Post shared|Seu post foi compartilhado)",
+}
+
+
+def clicar(page, papel, padrao, timeout=15000):
+    alvo = page.get_by_role(papel, name=re.compile(padrao, re.I)).first
+    alvo.wait_for(state="visible", timeout=timeout)
+    alvo.hover()
+    pausa(0.4, 1.2)
+    alvo.click()
+    pausa()
+
+
+def fechar_avisos(page):
+    for _ in range(2):
+        try:
+            clicar(page, "button", T["agora_nao"], timeout=2500)
+        except Exception:
+            break
+
+
+def publicar_instagram(page, arquivos, legenda, ensaio=False):
+    page.goto("https://www.instagram.com/", wait_until="domcontentloaded")
+    pausa(4, 7)
+    if "accounts/login" in page.url:
+        raise RuntimeError("O perfil do BitBrowser não está logado no Instagram")
+    fechar_avisos(page)
+    page.mouse.wheel(0, random.randint(300, 900))  # rola o feed um pouco, como gente
+    pausa(2, 5)
+    page.mouse.wheel(0, -2000)
+    pausa(1, 2)
+
+    # Criar -> Publicação
+    criado = False
+    for papel in ("link", "button"):
+        try:
+            clicar(page, papel, T["criar"], timeout=6000)
+            criado = True
+            break
+        except Exception:
+            continue
+    if not criado:
+        page.locator('svg[aria-label="Nova publicação"], svg[aria-label="New post"], '
+                     'svg[aria-label="Criar"], svg[aria-label="Create"]').first.click()
+        pausa()
+    for papel in ("link", "menuitem", "button"):
+        try:
+            clicar(page, papel, T["publicacao"], timeout=3000)
+            break
+        except Exception:
+            continue
+
+    # Envia as imagens (várias = carrossel)
+    entrada = page.locator('input[type="file"]').first
+    entrada.wait_for(state="attached", timeout=20000)
+    entrada.set_input_files(arquivos)
+    pausa(4, 7)
+
+    # Corte: manter 4:5 (as artes já estão em 4:5)
+    try:
+        page.locator(f'svg[aria-label="Selecionar corte"], svg[aria-label="Select crop"]').first.click(timeout=8000)
+        pausa(1, 2)
+        for txt in ("4:5", "Original"):
+            try:
+                page.get_by_text(txt, exact=True).first.click(timeout=3000)
+                break
+            except Exception:
+                continue
+        pausa(1, 2)
+    except Exception:
+        log("aviso: não achei o botão de corte; seguindo")
+
+    clicar(page, "button", T["avancar"], timeout=20000)   # corte -> filtros
+    pausa(2, 4)
+    clicar(page, "button", T["avancar"], timeout=20000)   # filtros -> legenda
+    pausa(2, 4)
+
+    caixa = page.locator(T["legenda"]).first
+    caixa.wait_for(state="visible", timeout=20000)
+    caixa.click()
+    pausa(1, 2)
+    for i, linha in enumerate(legenda.split("\n")):
+        if i:
+            page.keyboard.press("Shift+Enter")
+        if linha:
+            page.keyboard.type(linha, delay=random.randint(8, 22))
+    pausa(2, 5)
+
+    if ensaio:
+        log("ENSAIO: tudo pronto, parei antes de Compartilhar")
+        return False
+    clicar(page, "button", T["compartilhar"], timeout=20000)
+    page.get_by_text(re.compile(T["sucesso"], re.I)).first.wait_for(timeout=240000)
+    pausa(3, 6)
+    return True
+
+
+def publicar_um(cfg, conta, h, ensaio=False):
+    from playwright.sync_api import sync_playwright
+
+    arquivos = baixar(h)
+    pid = achar_perfil(cfg, cfg["contas"][conta])
+    ws = abrir_perfil(cfg, pid)
+    pausa(3, 6)
+    try:
+        with sync_playwright() as pw:
+            nav = pw.chromium.connect_over_cdp(ws)
+            ctx = nav.contexts[0] if nav.contexts else nav.new_context()
+            page = ctx.new_page()
+            try:
+                return publicar_instagram(page, arquivos, h["legenda"], ensaio)
+            except Exception:
+                os.makedirs(os.path.join(AQUI, "erros"), exist_ok=True)
+                foto = os.path.join(AQUI, "erros", f"{h['id']}-{int(time.time())}.png")
+                try:
+                    page.screenshot(path=foto, full_page=True)
+                    log("print do erro:", foto)
+                except Exception:
+                    pass
+                raise
+            finally:
+                try:
+                    page.close()
+                except Exception:
+                    pass
+    finally:
+        try:
+            bb(cfg, "browser/close", {"id": pid})
+        except Exception:
+            pass
+
+
+def main():
+    cfg = ler(CONFIG, None)
+    if not cfg:
+        print("Falta o config.json (rode o instalar.ps1).")
+        sys.exit(1)
+    if "--perfis" in sys.argv:
+        for p in listar_perfis(cfg):
+            print(f"- nome: {p.get('name')} | id: {p.get('id')} | nº {p.get('seq')}")
+        return
+    ensaio = "--ensaio" in sys.argv
+
+    if os.path.exists(TRAVA) and time.time() - os.path.getmtime(TRAVA) < 3 * 3600:
+        log("outra rodada ainda está em andamento; saindo")
+        return
+    open(TRAVA, "w").close()
+    try:
+        estado = ler(ESTADO, {"publicados": {}, "ultimo": {}})
+        intervalo = float(cfg.get("intervalo_minimo_horas", 6)) * 3600
+        contas = list(cfg["contas"].items())
+        random.shuffle(contas)
+        for n, (conta, _) in enumerate(contas):
+            ultimo = estado["ultimo"].get(conta, 0)
+            if not ensaio and time.time() - ultimo < intervalo:
+                continue
+            fila = [h for h in posts_prontos(cfg, conta) if h["id"] not in estado["publicados"]]
+            if not fila:
+                continue
+            h = sorted(fila, key=lambda x: x["id"])[0]
+            log(conta, "publicando", h["id"], "(ensaio)" if ensaio else "")
+            try:
+                ok = publicar_um(cfg, conta, h, ensaio)
+                if ok:
+                    estado["publicados"][h["id"]] = datetime.now().isoformat()
+                    estado["ultimo"][conta] = time.time()
+                    gravar(ESTADO, estado)
+                    log(conta, "publicado:", h["id"])
+                    avisar(cfg, f"✅ Publicado pelo BitBrowser: {h['id']}")
+            except Exception as e:
+                log(conta, "ERRO:", e)
+                log(traceback.format_exc())
+                avisar(cfg, f"⚠️ O PC não conseguiu publicar {h['id']}: {str(e)[:300]}")
+            if n < len(contas) - 1:
+                time.sleep(random.uniform(120, 420))  # contas em momentos diferentes
+    finally:
+        try:
+            os.remove(TRAVA)
+        except OSError:
+            pass
+
+
+if __name__ == "__main__":
+    main()

@@ -56,3 +56,19 @@ Aba **Actions** → escolha `preparar` ou `publicar` → **Run workflow**.
 pip install -r requirements.txt
 python pipeline.py testar
 ```
+
+## Publicação pelo BitBrowser (sem Facebook)
+
+Na conta com `publicacao: bitbrowser`, a nuvem prepara o post e deixa com status `pronto`.
+O PC publica pelo perfil do BitBrowser:
+
+1. BitBrowser aberto e logado, com o Instagram logado no perfil da conta.
+2. Instalação (uma vez), no PowerShell:
+   ```
+   irm https://raw.githubusercontent.com/rodrigotobiasx/insta-auto/main/local/instalar.ps1 -OutFile $env:TEMP\i.ps1
+   powershell -ExecutionPolicy Bypass -File $env:TEMP\i.ps1 -Perfil "NOME DO PERFIL"
+   ```
+3. O Agendador de Tarefas roda a cada 30 min e publica no máximo 1 post a cada 6 horas por conta.
+   Pasta: `%USERPROFILE%\insta-auto-local` (config.json, log.txt, prints de erro em `erros\`).
+
+Teste sem publicar: `py publicar_local.py --ensaio` (para antes de Compartilhar).

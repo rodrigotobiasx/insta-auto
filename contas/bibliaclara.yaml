@@ -5,6 +5,9 @@ id: bibliaclara
 ativa: true
 handle: "@bibliaclara.br"
 
+# "api" = API oficial da Meta | "bitbrowser" = o PC publica pelo perfil do BitBrowser
+publicacao: bitbrowser
+
 perfil: >
   Perfil de Instagram que explica a Bíblia de um jeito tão simples que até uma
   criança de 7 anos entende e fica impressionada. Mostra que a pessoa leu ou

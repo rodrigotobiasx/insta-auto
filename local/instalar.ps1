@@ -1,0 +1,52 @@
+# Instala o publicador local do BitBrowser (Windows).
+# Uso (PowerShell):  powershell -ExecutionPolicy Bypass -File instalar.ps1 -Perfil "nome do perfil no BitBrowser"
+param(
+    [string]$Perfil = "",
+    [string]$Repo = "rodrigotobiasx/insta-auto"
+)
+$ErrorActionPreference = "Stop"
+$dir = Join-Path $env:USERPROFILE "insta-auto-local"
+New-Item -ItemType Directory -Force -Path $dir | Out-Null
+$raw = "https://raw.githubusercontent.com/$Repo/main/local"
+
+Write-Host "1/4 Baixando o programa..."
+foreach ($f in @("publicar_local.py", "executar.ps1")) {
+    Invoke-WebRequest -UseBasicParsing "$raw/$f" -OutFile (Join-Path $dir $f)
+}
+
+Write-Host "2/4 Conferindo o Python..."
+$py = $null
+foreach ($c in @("py", "python")) {
+    try { & $c --version *> $null; if ($LASTEXITCODE -eq 0) { $py = $c; break } } catch {}
+}
+if (-not $py) {
+    Write-Host "Instalando o Python 3.12 (winget)..."
+    winget install -e --id Python.Python.3.12 --silent --accept-package-agreements --accept-source-agreements
+    $env:Path = [System.Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path", "User")
+    $py = "py"
+}
+Set-Content -Path (Join-Path $dir "python.txt") -Value $py
+
+Write-Host "3/4 Instalando bibliotecas..."
+& $py -m pip install --upgrade --quiet requests playwright
+
+$cfg = Join-Path $dir "config.json"
+if (-not (Test-Path $cfg)) {
+    $obj = [ordered]@{
+        repo = $Repo; ramo = "main"
+        contas = [ordered]@{ bibliaclara = $Perfil }
+        bitbrowser_api = "http://127.0.0.1:54345"
+        intervalo_minimo_horas = 6
+        telegram_bot_token = ""; telegram_chat_id = ""
+    }
+    $obj | ConvertTo-Json -Depth 4 | Set-Content -Encoding UTF8 $cfg
+}
+
+Write-Host "4/4 Agendando a cada 30 minutos..."
+$acao = "powershell -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$dir\executar.ps1`""
+schtasks /Create /TN "InstaAuto Publicador" /SC MINUTE /MO 30 /TR $acao /F | Out-Null
+
+Write-Host ""
+Write-Host "Pronto. Pasta: $dir"
+Write-Host "Perfis do BitBrowser encontrados:"
+& $py (Join-Path $dir "publicar_local.py") --perfis

@@ -217,6 +217,13 @@ def publicar_conta(conta_id, decisoes):
         jpgs = [os.path.join(pasta, f"slide_{i}.jpg") for i in range(1, n + 1)]
         salvar_no_repo(f"slides finais {h['id']}")
         urls = [url_publica(j) for j in jpgs]
+        if conta.get("publicacao", "api") == "bitbrowser":
+            # o PC do Rodrigo publica pelo BitBrowser (local/publicar_local.py)
+            h.update({"status": "pronto", "slides": urls, "legenda": post["legenda_final"],
+                      "pronto_em": datetime.now(BRT).isoformat()})
+            telegram.mensagem(f"📦 Post {h['id']} pronto. O seu PC publica em {conta['handle']} "
+                              "na próxima rodada (BitBrowser aberto).")
+            continue
         if teste():
             log("TESTE: publicaria", len(urls), "imagens:", urls[0])
             h["status"], h["link"] = "publicado", "teste"
@@ -251,7 +258,8 @@ def main():
         if not segredo("GEMINI_API_KEY", obrigatorio=False) and not segredo("ANTHROPIC_API_KEY", obrigatorio=False):
             log("Ainda sem GEMINI_API_KEY: nada a fazer até a configuração terminar.")
             return
-        prontas = [c for c in contas if segredo(f"IG_TOKEN_{c.upper()}", obrigatorio=False)
+        prontas = [c for c in contas if carregar_conta(c).get("publicacao") == "bitbrowser"
+                   or segredo(f"IG_TOKEN_{c.upper()}", obrigatorio=False)
                    or os.path.exists(os.path.join(RAIZ, "tokens", f"{c}.enc"))]
         for c in set(contas) - set(prontas):
             log(c, "ainda sem token do Instagram: pulando")
