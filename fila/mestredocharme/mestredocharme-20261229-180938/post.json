@@ -1,0 +1,213 @@
+{
+  "passagem": "mensagem para reativar conversa parada",
+  "tema": "como retomar contato sem parecer carente",
+  "ideia_central": "o que mandar quando ela para de responder para trazer o assunto de volta com leveza",
+  "ganchos": [
+    {
+      "tag": "SUMIU DO DIRECT",
+      "linhas": [
+        "A *conversa morreu*?",
+        "Mande *isso* para voltar"
+      ]
+    },
+    {
+      "tag": "SUMIU DO DIRECT",
+      "linhas": [
+        "Ela *parou de responder*?",
+        "O jeito leve de *voltar*"
+      ]
+    },
+    {
+      "tag": "SUMIU DO DIRECT",
+      "linhas": [
+        "O chat *travou*?",
+        "Copie esta *frase certa*"
+      ]
+    },
+    {
+      "tag": "SUMIU DO DIRECT",
+      "linhas": [
+        "Deixou no *vácuo*?",
+        "Como *reativar* o papo"
+      ]
+    },
+    {
+      "tag": "SUMIU DO DIRECT",
+      "linhas": [
+        "O papo *morreu*?",
+        "O que falar *sem cobrar*"
+      ]
+    },
+    {
+      "tag": "SUMIU DO DIRECT",
+      "linhas": [
+        "Ela *sumiu*?",
+        "Retome o contato *assim*"
+      ]
+    },
+    {
+      "tag": "SUMIU DO DIRECT",
+      "linhas": [
+        "Ficou *sem assunto*?",
+        "A mensagem que *salva*"
+      ]
+    },
+    {
+      "tag": "SUMIU DO DIRECT",
+      "linhas": [
+        "Chat *parado*?",
+        "Como *puxar o fio* de novo"
+      ]
+    },
+    {
+      "tag": "SUMIUDO DIRECT",
+      "linhas": [
+        "Vácuo *eterno*?",
+        "O jeito certo de *voltar*"
+      ]
+    },
+    {
+      "tag": "SUMIU DO DIRECT",
+      "linhas": [
+        "A conversa *esfriou*?",
+        "Mande *esta frase* exata"
+      ]
+    },
+    {
+      "tag": "ERRO COMum",
+      "linhas": [
+        "Cansado de falar *oi sumida*?",
+        "Veja o jeito certo"
+      ]
+    },
+    {
+      "tag": "BASTIDORES",
+      "linhas": [
+        "O segredo para *destravar*",
+        "Qualquer conversa no chat"
+      ]
+    },
+    {
+      "tag": "EXEMPLO PRÁTICO",
+      "linhas": [
+        "3 frases para *mandar*",
+        "Quando ela para de responder"
+      ]
+    }
+  ],
+  "gancho_escolhido": 0,
+  "motivo_escolha": "Vai direto na dor do homem que vê a conversa morrer e não sabe como voltar sem parecer chato ou carente.",
+  "slides": [
+    {
+      "tag": "O ERRO",
+      "titulo": [
+        "NÃO COBRE",
+        "RESPOSTA"
+      ],
+      "texto": "Cobrar dizendo 'sumiu' ou 'esqueceu de mim?' passa uma imagem de carência e pressiona a pessoa. Isso mata qualquer chance de o papo voltar.",
+      "ref": "",
+      "foco": "homem olhando sério para o celular"
+    },
+    {
+      "tag": "A SAÍDA",
+      "titulo": [
+        "USE UM",
+        "GANCHO NOVO"
+      ],
+      "texto": "Em vez de reclamar do silêncio, traga um assunto leve ligado a algo que vocês falaram antes ou a um meme recente.",
+      "ref": "",
+      "foco": "smartphone iluminando o rosto do homem"
+    },
+    {
+      "tag": "EXEMPLO 1",
+      "titulo": [
+        "O TESTE DO",
+        "CAFÉ OU FILME"
+      ],
+      "texto": "Mande algo como: 'Lembrei de você hoje. Vi aquele filme que a gente comentou e passei raiva com o final'. Cria curiosidade na hora.",
+      "ref": "",
+      "foco": "close nas mãos segurando o celular"
+    },
+    {
+      "tag": "EXEMPLO 2",
+      "titulo": [
+        "O GANCHINHO",
+        "DE MEME"
+      ],
+      "texto": "Ou mande um print de algo engraçado e solte: 'Isso aqui é muito a sua cara, aposto que você faz igual'. É leve e convida à risada.",
+      "ref": "",
+      "foco": "homem sorrindo levemente vendo a tela"
+    },
+    {
+      "tag": "O PORQUÊ",
+      "titulo": [
+        "MENOS PRESSÃO,",
+        "MAIS FLUXO"
+      ],
+      "texto": "Essas frases funcionam porque não exigem justificativa pelo sumiço. Elas apenas oferecem um novo motivo para a conversa fluir naturalmente.",
+      "ref": "",
+      "foco": "perfil do homem com luz de cinema ao fundo"
+    },
+    {
+      "tag": "A REGRA",
+      "titulo": [
+        "UMA TENTATIVA",
+        "E SÓ"
+      ],
+      "texto": "Mandou a frase de reativação e ela ignorou de novo? Vida que segue. Nunca mande uma terceira mensagem seguida. Respeite o espaço dela.",
+      "ref": "",
+      "foco": "homem bloqueando a tela do celular"
+    }
+  ],
+  "legenda": "A conversa morreu no direct e você não sabe como voltar? 1️⃣ Evite cobrar respostas ou reclamar do sumiço com frases como 'sumiu'. 2️⃣ Use um gancho leve, lembrando algo que vocês falaram antes. 3️⃣ Mande um meme ou assunto engraçado sem cobrar satisfação. 4️⃣ Se ela responder, siga o papo normalmente. 5️⃣ Se ignorar, não insista de jeito nenhum. A lição é que reativar o papo exige leveza, não cobrança. Qual foi a última desculpa criativa que você usou para voltar a falar com alguém?",
+  "hashtags": [
+    "#conversanodirect",
+    "#puxarassunto",
+    "#homemconfiante",
+    "#melhoraraconversa",
+    "#relacionamentos",
+    "#mestredocharme",
+    "#comunicacao"
+  ],
+  "prompt_imagem": "Cinematic dark moody lighting portrait of a focused Brazilian man in his late 20s looking down at his smartphone screen, warm orange glow reflecting on his face from the display, dark blurred background with subtle bokeh, high contrast, professional photography, vertical composition, upper body shot.",
+  "revisao": [],
+  "arte": "escuro",
+  "angulo": "frase_pronta",
+  "id": "mestredocharme-20261229-180938",
+  "base": "base.jpg",
+  "crops": [
+    [
+      0.5,
+      0.3,
+      1.2
+    ],
+    [
+      0.5,
+      0.4,
+      1.5
+    ],
+    [
+      0.5,
+      0.5,
+      2.0
+    ],
+    [
+      0.5,
+      0.35,
+      1.6
+    ],
+    [
+      0.5,
+      0.3,
+      1.4
+    ],
+    [
+      0.5,
+      0.4,
+      1.3
+    ]
+  ],
+  "capa_pos": "bottom",
+  "legenda_final": "A conversa morreu no direct e você não sabe como voltar? 1️⃣ Evite cobrar respostas ou reclamar do sumiço com frases como 'sumiu'. 2️⃣ Use um gancho leve, lembrando algo que vocês falaram antes. 3️⃣ Mande um meme ou assunto engraçado sem cobrar satisfação. 4️⃣ Se ela responder, siga o papo normalmente. 5️⃣ Se ignorar, não insista de jeito nenhum. A lição é que reativar o papo exige leveza, não cobrança. Qual foi a última desculpa criativa que você usou para voltar a falar com alguém?\n\n📲 Quer o guia completo com as mensagens prontas? Comenta CHARME que eu te mando o link.\n\nSiga @mestredocharme\n\n#conquista #relacionamento #autoconfiança #dicasdeconversa #homemdevalor #conversanodirect #puxarassunto #homemconfiante #melhoraraconversa #relacionamentos",
+  "gancho_usado": 0
+}

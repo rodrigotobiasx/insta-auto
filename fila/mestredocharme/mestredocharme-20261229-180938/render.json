@@ -1,0 +1,137 @@
+{
+  "theme": "dark",
+  "handle": "@mestredocharme",
+  "cover": {
+    "tag": "SUMIU DO DIRECT",
+    "ref": "MENSAGEM PARA REATIVAR CONVERSA PARADA",
+    "lines": [
+      "A *conversa morreu*?",
+      "Mande *isso* para voltar"
+    ],
+    "layout": "center",
+    "pos": "bottom"
+  },
+  "slides": [
+    {
+      "n": 2,
+      "tag": "O ERRO",
+      "crop": [
+        0.5,
+        0.3,
+        1.2
+      ],
+      "title": [
+        "NÃO COBRE",
+        "RESPOSTA"
+      ],
+      "body": [
+        "Cobrar dizendo 'sumiu' ou 'esqueceu de mim?' passa uma imagem de carência e pressiona a pessoa. Isso mata qualquer chance de o papo voltar."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 3,
+      "tag": "A SAÍDA",
+      "crop": [
+        0.5,
+        0.4,
+        1.5
+      ],
+      "title": [
+        "USE UM",
+        "GANCHO NOVO"
+      ],
+      "body": [
+        "Em vez de reclamar do silêncio, traga um assunto leve ligado a algo que vocês falaram antes ou a um meme recente."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 4,
+      "tag": "EXEMPLO 1",
+      "crop": [
+        0.5,
+        0.5,
+        2.0
+      ],
+      "title": [
+        "O TESTE DO",
+        "CAFÉ OU FILME"
+      ],
+      "body": [
+        "Mande algo como: 'Lembrei de você hoje. Vi aquele filme que a gente comentou e passei raiva com o final'. Cria curiosidade na hora."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 5,
+      "tag": "EXEMPLO 2",
+      "crop": [
+        0.5,
+        0.35,
+        1.6
+      ],
+      "title": [
+        "O GANCHINHO",
+        "DE MEME"
+      ],
+      "body": [
+        "Ou mande um print de algo engraçado e solte: 'Isso aqui é muito a sua cara, aposto que você faz igual'. É leve e convida à risada."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 6,
+      "tag": "O PORQUÊ",
+      "crop": [
+        0.5,
+        0.3,
+        1.4
+      ],
+      "title": [
+        "MENOS PRESSÃO,",
+        "MAIS FLUXO"
+      ],
+      "body": [
+        "Essas frases funcionam porque não exigem justificativa pelo sumiço. Elas apenas oferecem um novo motivo para a conversa fluir naturalmente."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 7,
+      "tag": "A REGRA",
+      "crop": [
+        0.5,
+        0.4,
+        1.3
+      ],
+      "title": [
+        "UMA TENTATIVA",
+        "E SÓ"
+      ],
+      "body": [
+        "Mandou a frase de reativação e ela ignorou de novo? Vida que segue. Nunca mande uma terceira mensagem seguida. Respeite o espaço dela."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 8,
+      "tag": "COMECE AQUI",
+      "crop": [
+        0.5,
+        0.5,
+        1.05
+      ],
+      "last": true,
+      "title": [
+        "QUER O PASSO A PASSO",
+        "*COMPLETO*?"
+      ],
+      "body": [
+        "Mensagens prontas e o roteiro inteiro, do primeiro oi ao encontro."
+      ],
+      "cta": "COMENTE: CHARME",
+      "fundo": "branco"
+    }
+  ]
+}
