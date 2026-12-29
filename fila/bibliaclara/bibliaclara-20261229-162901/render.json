@@ -1,0 +1,134 @@
+{
+  "theme": "light",
+  "handle": "@bibliaclara.br",
+  "cover": {
+    "tag": "HISTÓRIA DA ARCA",
+    "ref": "GÊNESIS 7",
+    "lines": [
+      "VOCÊ APRENDEU QUE",
+      "NOÉ LEVOU *SÓ DOIS*"
+    ]
+  },
+  "slides": [
+    {
+      "n": 2,
+      "tag": "O DESENHO",
+      "crop": [
+        0.52,
+        0.28,
+        1.6
+      ],
+      "title": [
+        "TODO MUNDO *APRENDEU*",
+        "A MESMA HISTÓRIA"
+      ],
+      "body": [
+        "Você cresceu ouvindo que Noé colocou apenas um casal de cada animal na arca, não foi?"
+      ],
+      "ref": "GÊNESIS 6:19"
+    },
+    {
+      "n": 3,
+      "tag": "O DETALHE",
+      "crop": [
+        0.53,
+        0.24,
+        2.1
+      ],
+      "title": [
+        "MAS DEUS DEU *OUTRA*",
+        "INSTRUÇÃO EM GÊNESIS 7"
+      ],
+      "body": [
+        "Ao se aproximar o tempo do dilúvio, Deus deu a Noé ordens específicas sobre a quantidade de cada tipo de animal."
+      ],
+      "ref": "GÊNESIS 7:1-2"
+    },
+    {
+      "n": 4,
+      "tag": "A INSTRUÇÃO",
+      "crop": [
+        0.75,
+        0.67,
+        1.8
+      ],
+      "title": [
+        "DOS ANIMAIS LIMPOS",
+        "ENTRARAM *SETE PARES*"
+      ],
+      "body": [
+        "Deus mandou Noé levar sete casais (macho e fêmea) de cada espécie de animal considerado limpo."
+      ],
+      "ref": "GÊNESIS 7:2"
+    },
+    {
+      "n": 5,
+      "tag": "OS OUTROS",
+      "crop": [
+        0.78,
+        0.64,
+        2.3
+      ],
+      "title": [
+        "E APENAS *UM CASAL*",
+        "DOS ANIMAIS NÃO LIMPOS"
+      ],
+      "body": [
+        "Dos animais que não eram considerados limpos, o texto especifica a entrada de apenas um casal: o macho e sua fêmea."
+      ],
+      "ref": "GÊNESIS 7:2"
+    },
+    {
+      "n": 6,
+      "tag": "O PROPÓSITO",
+      "crop": [
+        0.55,
+        0.8,
+        1.5
+      ],
+      "title": [
+        "O SACRIFÍCIO AO",
+        "*SAIR DA ARCA*"
+      ],
+      "body": [
+        "Ao sair da arca, Noé edificou um altar ao Senhor e ofereceu holocaustos de todos os animais e aves limpos."
+      ],
+      "ref": "GÊNESIS 8:20"
+    },
+    {
+      "n": 7,
+      "tag": "A RESPOSTA",
+      "crop": [
+        0.5,
+        0.5,
+        1.0
+      ],
+      "title": [
+        "A PROMESSA DE DEUS",
+        "APÓS O SACRIFÍCIO"
+      ],
+      "body": [
+        "O Senhor sentiu o aroma agradável do sacrifício e declarou em seu coração que jamais voltaria a amaldiçoar a terra por causa do homem."
+      ],
+      "ref": "GÊNESIS 8:21"
+    },
+    {
+      "n": 8,
+      "tag": "COMECE AQUI",
+      "crop": [
+        0.5,
+        0.5,
+        1.05
+      ],
+      "last": true,
+      "title": [
+        "A BÍBLIA FICA *FÁCIL*",
+        "QUANDO ALGUÉM EXPLICA"
+      ],
+      "body": [
+        "Comece pelos 4 Evangelhos."
+      ],
+      "cta": "COMENTE: EVANGELHOS"
+    }
+  ]
+}
