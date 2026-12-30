@@ -1,0 +1,124 @@
+{
+ "theme": "dark",
+ "handle": "@bibliaclara.br",
+ "cover": {
+  "tag": "O CHAMADO",
+  "ref": "ÊXODO 3",
+  "lines": [
+   "VOCÊ ACHA QUE É *TARDE*?",
+   "MOISÉS TINHA 80."
+  ],
+  "layout": "center",
+  "pos": "bottom"
+ },
+ "slides": [
+  {
+   "n": 2,
+   "tag": "A FUGA",
+   "crop": [
+    0.5,
+    0.45,
+    1.25
+   ],
+   "title": [
+    "FUGIU AOS",
+    "*40 ANOS*"
+   ],
+   "body": [
+    "Moisés tinha uns 40 anos quando fugiu do Egito e foi morar em Midiã."
+   ],
+   "fundo": "imagem",
+   "ref": "ATOS 7:23-29"
+  },
+  {
+   "n": 3,
+   "tag": "O DESERTO",
+   "crop": [
+    0.5,
+    0.45,
+    1.25
+   ],
+   "title": [
+    "40 ANOS",
+    "*PASTOREANDO*"
+   ],
+   "body": [
+    "Lá ele cuidou das ovelhas do sogro Jetro por mais 40 anos, longe de tudo."
+   ],
+   "fundo": "imagem",
+   "ref": "ÊXODO 3:1 · ATOS 7:30"
+  },
+  {
+   "n": 4,
+   "tag": "A SARÇA",
+   "crop": [
+    0.5,
+    0.45,
+    1.25
+   ],
+   "title": [
+    "O FOGO QUE",
+    "*NÃO QUEIMAVA*"
+   ],
+   "body": [
+    "No monte Horebe, uma sarça pegava fogo e não se consumia. Dali, Deus chamou Moisés pelo nome."
+   ],
+   "fundo": "imagem",
+   "ref": "ÊXODO 3:2-4"
+  },
+  {
+   "n": 5,
+   "tag": "A IDADE",
+   "crop": [
+    0.5,
+    0.45,
+    1.25
+   ],
+   "title": [
+    "80 ANOS",
+    "*DIANTE DO FARAÓ*"
+   ],
+   "body": [
+    "Quando foi falar com o Faraó, Moisés tinha 80 anos, e seu irmão Arão, 83."
+   ],
+   "fundo": "imagem",
+   "ref": "ÊXODO 7:7"
+  },
+  {
+   "n": 6,
+   "tag": "A LIÇÃO",
+   "crop": [
+    0.5,
+    0.45,
+    1.25
+   ],
+   "title": [
+    "PARA DEUS",
+    "*NUNCA É TARDE*"
+   ],
+   "body": [
+    "Deus não olhou a idade de Moisés. Ele chamou um coração disposto a obedecer."
+   ],
+   "fundo": "imagem"
+  },
+  {
+   "n": 7,
+   "tag": "COMECE AQUI",
+   "crop": [
+    0.5,
+    0.5,
+    1.05
+   ],
+   "last": true,
+   "title": [
+    "A BÍBLIA FICA *FÁCIL*",
+    "QUANDO ALGUÉM EXPLICA"
+   ],
+   "body": [
+    "Comece pelos 4 Evangelhos."
+   ],
+   "cta": "COMENTE: EVANGELHOS",
+   "fundo": "imagem"
+  }
+ ]
+}

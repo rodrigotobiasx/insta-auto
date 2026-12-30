@@ -1,0 +1,124 @@
+{
+ "theme": "dark",
+ "handle": "@bibliaclara.br",
+ "cover": {
+  "tag": "OS CORVOS",
+  "ref": "1 REIS 17",
+  "lines": [
+   "POR QUE DEUS USOU",
+   "*AVES IMPURAS*?"
+  ],
+  "layout": "center",
+  "pos": "bottom"
+ },
+ "slides": [
+  {
+   "n": 2,
+   "tag": "A ORDEM",
+   "crop": [
+    0.5,
+    0.45,
+    1.25
+   ],
+   "title": [
+    "ESCONDE-TE",
+    "*NO RIACHO*"
+   ],
+   "body": [
+    "Durante a seca, Deus mandou Elias se esconder junto ao riacho de Querite."
+   ],
+   "fundo": "imagem",
+   "ref": "1 REIS 17:2-3"
+  },
+  {
+   "n": 3,
+   "tag": "A PROMESSA",
+   "crop": [
+    0.5,
+    0.45,
+    1.25
+   ],
+   "title": [
+    "OS CORVOS",
+    "*TE SUSTENTARÃO*"
+   ],
+   "body": [
+    "Deus disse que ordenaria aos corvos que levassem comida ao profeta."
+   ],
+   "fundo": "imagem",
+   "ref": "1 REIS 17:4"
+  },
+  {
+   "n": 4,
+   "tag": "O DETALHE",
+   "crop": [
+    0.5,
+    0.45,
+    1.25
+   ],
+   "title": [
+    "UMA AVE",
+    "*IMPURA*"
+   ],
+   "body": [
+    "Pela Lei de Moisés, o corvo era uma ave impura, que não podia ser comida."
+   ],
+   "fundo": "imagem",
+   "ref": "LEVÍTICO 11:13-15"
+  },
+  {
+   "n": 5,
+   "tag": "O MILAGRE",
+   "crop": [
+    0.5,
+    0.45,
+    1.25
+   ],
+   "title": [
+    "PÃO E CARNE",
+    "*DUAS VEZES*"
+   ],
+   "body": [
+    "Mesmo assim, os corvos traziam pão e carne para Elias de manhã e à tarde."
+   ],
+   "fundo": "imagem",
+   "ref": "1 REIS 17:6"
+  },
+  {
+   "n": 6,
+   "tag": "A LIÇÃO",
+   "crop": [
+    0.5,
+    0.45,
+    1.25
+   ],
+   "title": [
+    "DEUS USA",
+    "*O INESPERADO*"
+   ],
+   "body": [
+    "Deus pode cuidar de você pelo caminho que você menos espera."
+   ],
+   "fundo": "imagem"
+  },
+  {
+   "n": 7,
+   "tag": "COMECE AQUI",
+   "crop": [
+    0.5,
+    0.5,
+    1.05
+   ],
+   "last": true,
+   "title": [
+    "A BÍBLIA FICA *FÁCIL*",
+    "QUANDO ALGUÉM EXPLICA"
+   ],
+   "body": [
+    "Comece pelos 4 Evangelhos."
+   ],
+   "cta": "COMENTE: EVANGELHOS",
+   "fundo": "imagem"
+  }
+ ]
+}

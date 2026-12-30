@@ -9,6 +9,7 @@ handle: "@bibliaclara.br"
 publicacao: bitbrowser
 
 # Slides 2 em diante: "preto" (só a capa tem imagem) ou "imagem" (recortes da arte)
+pausar_geracao_ate: "2027-01-03"   # série de 10 posts manuais (Gemini) agendada no Business Suite
 fundo_slides: imagem          # slides internos com a capa borrada ao fundo (como nos primeiros posts)
 
 perfil: >

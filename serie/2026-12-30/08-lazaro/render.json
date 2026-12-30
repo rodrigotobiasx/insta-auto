@@ -1,0 +1,125 @@
+{
+ "theme": "dark",
+ "handle": "@bibliaclara.br",
+ "cover": {
+  "tag": "LÁZARO",
+  "ref": "JOÃO 11",
+  "lines": [
+   "POR QUE JESUS",
+   "*ESPEROU 2 DIAS*?"
+  ],
+  "layout": "center",
+  "pos": "bottom"
+ },
+ "slides": [
+  {
+   "n": 2,
+   "tag": "O RECADO",
+   "crop": [
+    0.5,
+    0.45,
+    1.25
+   ],
+   "title": [
+    "AQUELE QUE",
+    "*TU AMAS*"
+   ],
+   "body": [
+    "Marta e Maria mandaram avisar Jesus: o amigo que tu amas está doente."
+   ],
+   "fundo": "imagem",
+   "ref": "JOÃO 11:3"
+  },
+  {
+   "n": 3,
+   "tag": "A DEMORA",
+   "crop": [
+    0.5,
+    0.45,
+    1.25
+   ],
+   "title": [
+    "FICOU MAIS",
+    "*DOIS DIAS*"
+   ],
+   "body": [
+    "Mesmo amando aquela família, Jesus ficou mais dois dias onde estava."
+   ],
+   "fundo": "imagem",
+   "ref": "JOÃO 11:5-6"
+  },
+  {
+   "n": 4,
+   "tag": "O MOTIVO",
+   "crop": [
+    0.5,
+    0.45,
+    1.25
+   ],
+   "title": [
+    "PARA A",
+    "*GLÓRIA DE DEUS*"
+   ],
+   "body": [
+    "Jesus disse que aquela doença era para a glória de Deus."
+   ],
+   "fundo": "imagem",
+   "ref": "JOÃO 11:4"
+  },
+  {
+   "n": 5,
+   "tag": "AS LÁGRIMAS",
+   "crop": [
+    0.5,
+    0.45,
+    1.25
+   ],
+   "title": [
+    "JESUS",
+    "*CHOROU*"
+   ],
+   "body": [
+    "Quando chegou, Lázaro já estava no túmulo havia quatro dias. E Jesus chorou."
+   ],
+   "fundo": "imagem",
+   "ref": "JOÃO 11:17 · 11:35"
+  },
+  {
+   "n": 6,
+   "tag": "O MILAGRE",
+   "crop": [
+    0.5,
+    0.45,
+    1.25
+   ],
+   "title": [
+    "LÁZARO,",
+    "*VEM PARA FORA*"
+   ],
+   "body": [
+    "Jesus chamou em voz alta, e Lázaro saiu do túmulo vivo."
+   ],
+   "fundo": "imagem",
+   "ref": "JOÃO 11:43-44"
+  },
+  {
+   "n": 7,
+   "tag": "COMECE AQUI",
+   "crop": [
+    0.5,
+    0.5,
+    1.05
+   ],
+   "last": true,
+   "title": [
+    "A BÍBLIA FICA *FÁCIL*",
+    "QUANDO ALGUÉM EXPLICA"
+   ],
+   "body": [
+    "Comece pelos 4 Evangelhos."
+   ],
+   "cta": "COMENTE: EVANGELHOS",
+   "fundo": "imagem"
+  }
+ ]
+}

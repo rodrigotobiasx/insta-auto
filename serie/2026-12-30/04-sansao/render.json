@@ -1,0 +1,125 @@
+{
+ "theme": "dark",
+ "handle": "@bibliaclara.br",
+ "cover": {
+  "tag": "O FIM DE SANSÃO",
+  "ref": "JUÍZES 16",
+  "lines": [
+   "A *ÚLTIMA ORAÇÃO*",
+   "DE SANSÃO"
+  ],
+  "layout": "center",
+  "pos": "bottom"
+ },
+ "slides": [
+  {
+   "n": 2,
+   "tag": "O SEGREDO",
+   "crop": [
+    0.5,
+    0.45,
+    1.25
+   ],
+   "title": [
+    "O VOTO DE",
+    "*NAZIREU*"
+   ],
+   "body": [
+    "Sansão era consagrado a Deus desde o ventre: a navalha nunca devia passar em sua cabeça."
+   ],
+   "fundo": "imagem",
+   "ref": "JUÍZES 13:5 · 16:17"
+  },
+  {
+   "n": 3,
+   "tag": "A TRAIÇÃO",
+   "crop": [
+    0.5,
+    0.45,
+    1.25
+   ],
+   "title": [
+    "DALILA E",
+    "*O SEGREDO*"
+   ],
+   "body": [
+    "Ele contou o segredo a Dalila, que mandou raspar seu cabelo enquanto ele dormia."
+   ],
+   "fundo": "imagem",
+   "ref": "JUÍZES 16:17-19"
+  },
+  {
+   "n": 4,
+   "tag": "A PRISÃO",
+   "crop": [
+    0.5,
+    0.45,
+    1.25
+   ],
+   "title": [
+    "CEGO E",
+    "*ACORRENTADO*"
+   ],
+   "body": [
+    "Os filisteus o prenderam, furaram seus olhos e o puseram para trabalhar no moinho."
+   ],
+   "fundo": "imagem",
+   "ref": "JUÍZES 16:21"
+  },
+  {
+   "n": 5,
+   "tag": "A ORAÇÃO",
+   "crop": [
+    0.5,
+    0.45,
+    1.25
+   ],
+   "title": [
+    "LEMBRA-TE",
+    "*DE MIM*"
+   ],
+   "body": [
+    "No templo dos filisteus, Sansão clamou: Senhor, lembra-te de mim e dá-me forças só desta vez."
+   ],
+   "fundo": "imagem",
+   "ref": "JUÍZES 16:28"
+  },
+  {
+   "n": 6,
+   "tag": "A LIÇÃO",
+   "crop": [
+    0.5,
+    0.45,
+    1.25
+   ],
+   "title": [
+    "DEUS OUVE",
+    "*QUEM SE VOLTA*"
+   ],
+   "body": [
+    "Mesmo depois de cair, Sansão se voltou para Deus em oração, e Deus o ouviu."
+   ],
+   "fundo": "imagem",
+   "ref": "JUÍZES 16:29-30"
+  },
+  {
+   "n": 7,
+   "tag": "COMECE AQUI",
+   "crop": [
+    0.5,
+    0.5,
+    1.05
+   ],
+   "last": true,
+   "title": [
+    "A BÍBLIA FICA *FÁCIL*",
+    "QUANDO ALGUÉM EXPLICA"
+   ],
+   "body": [
+    "Comece pelos 4 Evangelhos."
+   ],
+   "cta": "COMENTE: EVANGELHOS",
+   "fundo": "imagem"
+  }
+ ]
+}

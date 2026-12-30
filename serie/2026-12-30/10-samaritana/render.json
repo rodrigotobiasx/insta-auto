@@ -1,0 +1,125 @@
+{
+ "theme": "dark",
+ "handle": "@bibliaclara.br",
+ "cover": {
+  "tag": "A SAMARITANA",
+  "ref": "JOÃO 4",
+  "lines": [
+   "POR QUE ELA FOI AO POÇO",
+   "*AO MEIO-DIA*?"
+  ],
+  "layout": "center",
+  "pos": "bottom"
+ },
+ "slides": [
+  {
+   "n": 2,
+   "tag": "O HORÁRIO",
+   "crop": [
+    0.5,
+    0.45,
+    1.25
+   ],
+   "title": [
+    "POR VOLTA DO",
+    "*MEIO-DIA*"
+   ],
+   "body": [
+    "Jesus, cansado da viagem, sentou-se junto ao poço. O texto não diz por que ela veio na hora do sol mais forte."
+   ],
+   "fundo": "imagem",
+   "ref": "JOÃO 4:6"
+  },
+  {
+   "n": 3,
+   "tag": "O PEDIDO",
+   "crop": [
+    0.5,
+    0.45,
+    1.25
+   ],
+   "title": [
+    "DÁ-ME",
+    "*DE BEBER*"
+   ],
+   "body": [
+    "Uma mulher samaritana veio tirar água, e Jesus lhe pediu de beber."
+   ],
+   "fundo": "imagem",
+   "ref": "JOÃO 4:7"
+  },
+  {
+   "n": 4,
+   "tag": "O ESPANTO",
+   "crop": [
+    0.5,
+    0.45,
+    1.25
+   ],
+   "title": [
+    "JUDEUS E",
+    "*SAMARITANOS*"
+   ],
+   "body": [
+    "Ela estranhou, porque judeus não se davam com samaritanos."
+   ],
+   "fundo": "imagem",
+   "ref": "JOÃO 4:9"
+  },
+  {
+   "n": 5,
+   "tag": "A ÁGUA VIVA",
+   "crop": [
+    0.5,
+    0.45,
+    1.25
+   ],
+   "title": [
+    "NUNCA MAIS",
+    "*TERÁ SEDE*"
+   ],
+   "body": [
+    "Jesus falou de uma água que mata a sede para sempre: a vida eterna."
+   ],
+   "fundo": "imagem",
+   "ref": "JOÃO 4:13-14"
+  },
+  {
+   "n": 6,
+   "tag": "A REVELAÇÃO",
+   "crop": [
+    0.5,
+    0.45,
+    1.25
+   ],
+   "title": [
+    "SOU EU,",
+    "*QUE FALO CONTIGO*"
+   ],
+   "body": [
+    "A ela, Jesus revelou ser o Messias. E ela deixou o cântaro e correu para contar a todos."
+   ],
+   "fundo": "imagem",
+   "ref": "JOÃO 4:26-28"
+  },
+  {
+   "n": 7,
+   "tag": "COMECE AQUI",
+   "crop": [
+    0.5,
+    0.5,
+    1.05
+   ],
+   "last": true,
+   "title": [
+    "A BÍBLIA FICA *FÁCIL*",
+    "QUANDO ALGUÉM EXPLICA"
+   ],
+   "body": [
+    "Comece pelos 4 Evangelhos."
+   ],
+   "cta": "COMENTE: EVANGELHOS",
+   "fundo": "imagem"
+  }
+ ]
+}

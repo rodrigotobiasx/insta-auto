@@ -1,0 +1,125 @@
+{
+ "theme": "dark",
+ "handle": "@bibliaclara.br",
+ "cover": {
+  "tag": "A ESTRANGEIRA",
+  "ref": "RUTE 1-4",
+  "lines": [
+   "COMO UMA ESTRANGEIRA",
+   "ENTROU NA *FAMÍLIA DE JESUS*?"
+  ],
+  "layout": "center",
+  "pos": "bottom"
+ },
+ "slides": [
+  {
+   "n": 2,
+   "tag": "QUEM ERA",
+   "crop": [
+    0.5,
+    0.45,
+    1.25
+   ],
+   "title": [
+    "RUTE ERA",
+    "*MOABITA*"
+   ],
+   "body": [
+    "Rute não era israelita. Ela era de Moabe, um povo vizinho de Israel."
+   ],
+   "fundo": "imagem",
+   "ref": "RUTE 1:4"
+  },
+  {
+   "n": 3,
+   "tag": "A PERDA",
+   "crop": [
+    0.5,
+    0.45,
+    1.25
+   ],
+   "title": [
+    "VIÚVA E",
+    "*SEM NADA*"
+   ],
+   "body": [
+    "O marido de Rute morreu, e a sogra, Noemi, decidiu voltar para Belém."
+   ],
+   "fundo": "imagem",
+   "ref": "RUTE 1:5-6"
+  },
+  {
+   "n": 4,
+   "tag": "A ESCOLHA",
+   "crop": [
+    0.5,
+    0.45,
+    1.25
+   ],
+   "title": [
+    "ELA NÃO",
+    "*FOI EMBORA*"
+   ],
+   "body": [
+    "Rute prometeu ficar com Noemi: o povo e o Deus de Noemi seriam também os seus."
+   ],
+   "fundo": "imagem",
+   "ref": "RUTE 1:16"
+  },
+  {
+   "n": 5,
+   "tag": "O CAMPO",
+   "crop": [
+    0.5,
+    0.45,
+    1.25
+   ],
+   "title": [
+    "CASOU COM",
+    "*BOAZ*"
+   ],
+   "body": [
+    "Em Belém, ela colheu espigas no campo de Boaz, que depois se casou com ela."
+   ],
+   "fundo": "imagem",
+   "ref": "RUTE 2:2-3 · 4:13"
+  },
+  {
+   "n": 6,
+   "tag": "O FINAL",
+   "crop": [
+    0.5,
+    0.45,
+    1.25
+   ],
+   "title": [
+    "BISAVÓ DO",
+    "*REI DAVI*"
+   ],
+   "body": [
+    "O filho de Rute, Obede, foi avô do rei Davi. E o nome de Rute está na genealogia de Jesus."
+   ],
+   "fundo": "imagem",
+   "ref": "RUTE 4:17 · MATEUS 1:5"
+  },
+  {
+   "n": 7,
+   "tag": "COMECE AQUI",
+   "crop": [
+    0.5,
+    0.5,
+    1.05
+   ],
+   "last": true,
+   "title": [
+    "A BÍBLIA FICA *FÁCIL*",
+    "QUANDO ALGUÉM EXPLICA"
+   ],
+   "body": [
+    "Comece pelos 4 Evangelhos."
+   ],
+   "cta": "COMENTE: EVANGELHOS",
+   "fundo": "imagem"
+  }
+ ]
+}

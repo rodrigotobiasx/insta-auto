@@ -1,0 +1,125 @@
+{
+ "theme": "dark",
+ "handle": "@bibliaclara.br",
+ "cover": {
+  "tag": "PEDRO NO MAR",
+  "ref": "MATEUS 14",
+  "lines": [
+   "O QUE FEZ PEDRO",
+   "*AFUNDAR*?"
+  ],
+  "layout": "center",
+  "pos": "bottom"
+ },
+ "slides": [
+  {
+   "n": 2,
+   "tag": "A TEMPESTADE",
+   "crop": [
+    0.5,
+    0.45,
+    1.25
+   ],
+   "title": [
+    "DE MADRUGADA",
+    "*NO MAR*"
+   ],
+   "body": [
+    "Os discípulos estavam no barco, batido pelas ondas, com o vento contra eles."
+   ],
+   "fundo": "imagem",
+   "ref": "MATEUS 14:24-25"
+  },
+  {
+   "n": 3,
+   "tag": "O SUSTO",
+   "crop": [
+    0.5,
+    0.45,
+    1.25
+   ],
+   "title": [
+    "ACHARAM QUE",
+    "*ERA FANTASMA*"
+   ],
+   "body": [
+    "Jesus veio andando sobre o mar, e eles gritaram de medo."
+   ],
+   "fundo": "imagem",
+   "ref": "MATEUS 14:26"
+  },
+  {
+   "n": 4,
+   "tag": "O PEDIDO",
+   "crop": [
+    0.5,
+    0.45,
+    1.25
+   ],
+   "title": [
+    "MANDA-ME",
+    "*IR ATÉ TI*"
+   ],
+   "body": [
+    "Pedro pediu para ir até Jesus. Jesus disse: vem. E Pedro andou sobre as águas."
+   ],
+   "fundo": "imagem",
+   "ref": "MATEUS 14:28-29"
+  },
+  {
+   "n": 5,
+   "tag": "O MEDO",
+   "crop": [
+    0.5,
+    0.45,
+    1.25
+   ],
+   "title": [
+    "ELE OLHOU",
+    "*O VENTO*"
+   ],
+   "body": [
+    "Ao reparar na força do vento, teve medo, começou a afundar e gritou: Senhor, salva-me!"
+   ],
+   "fundo": "imagem",
+   "ref": "MATEUS 14:30"
+  },
+  {
+   "n": 6,
+   "tag": "A MÃO",
+   "crop": [
+    0.5,
+    0.45,
+    1.25
+   ],
+   "title": [
+    "JESUS",
+    "*O SEGUROU*"
+   ],
+   "body": [
+    "No mesmo instante, Jesus estendeu a mão e o segurou."
+   ],
+   "fundo": "imagem",
+   "ref": "MATEUS 14:31"
+  },
+  {
+   "n": 7,
+   "tag": "COMECE AQUI",
+   "crop": [
+    0.5,
+    0.5,
+    1.05
+   ],
+   "last": true,
+   "title": [
+    "A BÍBLIA FICA *FÁCIL*",
+    "QUANDO ALGUÉM EXPLICA"
+   ],
+   "body": [
+    "Comece pelos 4 Evangelhos."
+   ],
+   "cta": "COMENTE: EVANGELHOS",
+   "fundo": "imagem"
+  }
+ ]
+}

@@ -397,6 +397,10 @@ def main():
             manual = entradas_manuais()
             hrs_manual = [x.strip() for x in (manual.get("horarios") or "").split(",") if x.strip()]
             for conta in contas:
+              pausa_ate = str(carregar_conta(conta).get("pausar_geracao_ate") or "")
+              if pausa_ate and not manual.get("qtd") and datetime.now().strftime("%Y-%m-%d") <= pausa_ate:
+                  log(conta, f"geração automática pausada até {pausa_ate} (posts da série manual)")
+                  continue
               qtd_conta = int(manual.get("qtd") or carregar_conta(conta).get("posts_por_dia") or qtd)
               for k in range(qtd_conta):
                 apos = None
