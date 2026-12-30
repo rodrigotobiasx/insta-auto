@@ -1,0 +1,2 @@
+{"_explicacao": "Horários (do PC) em que o robô pode abrir o BitBrowser. Fora disso ele não abre nada.",
+ "janelas": ["06:00-06:59", "08:00-08:59", "10:00-10:59"]}

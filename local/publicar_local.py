@@ -789,6 +789,21 @@ def proximo_horario(cfg):
     return min(candidatos) if candidatos else None
 
 
+JANELAS_PADRAO = ["06:00-06:59", "08:00-08:59", "10:00-10:59"]
+
+
+def dentro_da_janela(cfg, quando=None):
+    """O robô só abre o BitBrowser nas janelas de local/janelas.json (padrão: 06h, 08h e 10h)."""
+    try:
+        r = requests.get(raw(cfg, "local/janelas.json"), params={"t": int(time.time())}, timeout=30)
+        janelas = r.json().get("janelas") if r.status_code == 200 else None
+    except Exception:
+        janelas = None
+    janelas = janelas or JANELAS_PADRAO
+    agora = (quando or datetime.now()).strftime("%H:%M")
+    return any(j.split("-")[0] <= agora <= j.split("-")[1] for j in janelas)
+
+
 def main():
     cfg = ler(CONFIG, None)
     if not cfg:
@@ -799,6 +814,9 @@ def main():
             print(f"- nome: {p.get('name')} | id: {p.get('id')} | nº {p.get('seq')}")
         return
     ensaio = "--ensaio" in sys.argv
+    manual = any(x in sys.argv for x in ("--ensaio", "--seguir", "--explorar", "--agora"))
+    if not manual and not dentro_da_janela(cfg):
+        return   # fora dos horários permitidos: não abre nada (nem o BitBrowser)
     try:  # lista local dos perfis (nome e id), para ligar contas novas no config.json
         gravar(os.path.join(AQUI, "perfis.json"),
                [{"nome": p.get("name"), "id": p.get("id"), "seq": p.get("seq")} for p in listar_perfis(cfg)])
@@ -839,6 +857,8 @@ def main():
             except Exception as e:
                 log("explorar ERRO:", e)
             prox = proximo_horario(cfg)
+            if prox and not dentro_da_janela(cfg, datetime.fromtimestamp(prox)):
+                break   # o próximo post cai fora das janelas: sai e espera a próxima janela
             if not prox or prox > limite or prox <= time.time():
                 break   # nada para hoje nesta meia hora, ou o post que devia sair falhou (tenta de novo na próxima)
             espera = max(0, prox - time.time()) + random.uniform(20, 90)
