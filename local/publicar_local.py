@@ -460,6 +460,33 @@ def com_navegador(cfg, pid, acao):
 BLOQUEIO = re.compile(r"(Tente novamente mais tarde|Try again later|Ação bloqueada|Action blocked|restring|limitamos)", re.I)
 
 
+def abrir_seguidores(page, fonte):
+    """Clica em "N seguidores"; o Instagram muda o link com frequência, então tenta mais de um jeito."""
+    texto = re.compile(r"^[\d.,\s]*(mil|mi|k|m)?\s*(seguidores|followers)$", re.I)
+    candidatos = [
+        page.locator('main a[href*="/followers"]'),
+        page.locator('a[href*="/followers"]'),
+        page.get_by_role("link", name=re.compile(r"seguidores|followers", re.I)),
+        page.get_by_role("button", name=texto),
+        page.get_by_text(texto),
+    ]
+    try:
+        page.get_by_text(re.compile(r"seguidores|followers", re.I)).first.wait_for(state="visible", timeout=25000)
+    except Exception:
+        pass
+    for c in candidatos:
+        try:
+            if not c.count():
+                continue
+            c.first.click(timeout=6000)
+            page.locator('div[role="dialog"]').get_by_role(
+                "button", name=re.compile(r"^Seguir$|^Follow$|^Seguindo$|^Following$")).first.wait_for(state="visible", timeout=12000)
+            return True
+        except Exception:
+            continue
+    return False
+
+
 def seguir_na_pagina(page, fontes, quantos, ja_seguidos):
     """Abre a lista de seguidores de um perfil parecido e segue alguns. Devolve (seguidos, bloqueado)."""
     seguidos = []
@@ -472,10 +499,19 @@ def seguir_na_pagina(page, fontes, quantos, ja_seguidos):
         if "accounts/login" in page.url:
             raise RuntimeError("O perfil do BitBrowser não está logado no Instagram")
         fechar_avisos(page)
-        try:
-            page.locator(f'a[href="/{fonte}/followers/"]').first.click(timeout=10000)
-        except Exception:
-            log(f"seguir: não consegui abrir os seguidores de @{fonte}")
+        if not abrir_seguidores(page, fonte):
+            log(f"seguir: não consegui abrir os seguidores de @{fonte}; endereço: {page.url}")
+            try:  # guarda o que estava na tela, para achar a causa
+                log("seguir: links/botões na página:", page.evaluate("""() => [...document.querySelectorAll(
+                    'main a, main button, main [role=button], main [role=link], [role=dialog] button')]
+                    .map(e => (e.innerText || e.getAttribute('aria-label') || '').trim().replace(/\\s+/g, ' ').slice(0, 40)
+                         + ' > ' + (e.getAttribute('href') || '')).slice(0, 40)"""))
+                foto = os.path.join(AQUI, "erros", f"seguir-{fonte}-{int(time.time())}.png")
+                os.makedirs(os.path.dirname(foto), exist_ok=True)
+                page.screenshot(path=foto)
+                log("seguir: print da tela:", foto)
+            except Exception as e:
+                log("seguir: não consegui guardar o print:", str(e)[:150])
             continue
         dialogo = page.locator('div[role="dialog"]').last
         try:
