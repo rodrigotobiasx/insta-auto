@@ -460,6 +460,23 @@ def com_navegador(cfg, pid, acao):
 BLOQUEIO = re.compile(r"(Tente novamente mais tarde|Try again later|Ação bloqueada|Action blocked|restring|limitamos)", re.I)
 
 
+def guardar_tela(page, fonte):
+    """Quando o seguir falha, guarda o que estava na tela para achar a causa."""
+    try:
+        log("seguir: janelas abertas:", page.evaluate("""() => [...document.querySelectorAll('[role=dialog]')]
+            .map(d => d.innerText.trim().replace(/\\s+/g, ' ').slice(0, 600))"""))
+        log("seguir: links/botões na página:", page.evaluate("""() => [...document.querySelectorAll(
+            '[role=dialog] a, [role=dialog] button, [role=dialog] [role=button], main a, main button')]
+            .map(e => e.tagName + ' ' + (e.innerText || e.getAttribute('aria-label') || '').trim().replace(/\\s+/g, ' ').slice(0, 40)
+                 + ' > ' + (e.getAttribute('href') || '')).slice(0, 40)"""))
+        foto = os.path.join(AQUI, "erros", f"seguir-{fonte}-{int(time.time())}.png")
+        os.makedirs(os.path.dirname(foto), exist_ok=True)
+        page.screenshot(path=foto)
+        log("seguir: print da tela:", foto)
+    except Exception as e:
+        log("seguir: não consegui guardar o print:", str(e)[:150])
+
+
 def abrir_seguidores(page, fonte):
     """Clica em "N seguidores"; o Instagram muda o link com frequência, então tenta mais de um jeito."""
     texto = re.compile(r"^[\d.,\s]*(mil|mi|k|m)?\s*(seguidores|followers)$", re.I)
@@ -505,19 +522,11 @@ def seguir_na_pagina(page, fontes, quantos, ja_seguidos, seguidos=None):
         if not page.locator('div[role="dialog"]').get_by_role(
                 "button", name=re.compile(r"^Seguir$|^Follow$|^Seguindo$|^Following$")).count():
             log(f"seguir: não consegui abrir os seguidores de @{fonte}; endereço: {page.url}")
-            try:  # guarda o que estava na tela, para achar a causa
-                log("seguir: links/botões na página:", page.evaluate("""() => [...document.querySelectorAll(
-                    'main a, main button, main [role=button], main [role=link], [role=dialog] button')]
-                    .map(e => (e.innerText || e.getAttribute('aria-label') || '').trim().replace(/\\s+/g, ' ').slice(0, 40)
-                         + ' > ' + (e.getAttribute('href') || '')).slice(0, 40)"""))
-                foto = os.path.join(AQUI, "erros", f"seguir-{fonte}-{int(time.time())}.png")
-                os.makedirs(os.path.dirname(foto), exist_ok=True)
-                page.screenshot(path=foto)
-                log("seguir: print da tela:", foto)
-            except Exception as e:
-                log("seguir: não consegui guardar o print:", str(e)[:150])
+            guardar_tela(page, fonte)
             continue
-        dialogo = page.locator('div[role="dialog"]').last
+        dialogo = page.locator('div[role="dialog"]').filter(
+            has=page.get_by_role("button", name=re.compile(r"^Seguir$|^Follow$|^Seguindo$|^Following$"))).last
+        antes = len(seguidos)
         try:
             dialogo.wait_for(state="visible", timeout=15000)
         except Exception:
@@ -554,12 +563,16 @@ def seguir_na_pagina(page, fontes, quantos, ja_seguidos, seguidos=None):
                     time.sleep(random.uniform(25, 80))  # espaço entre um e outro, como gente
             if not achou or len(seguidos) < quantos:
                 try:
-                    dialogo.locator("div").filter(has=page.get_by_role("button")).last.hover()
+                    cx = dialogo.bounding_box()
+                    page.mouse.move(cx["x"] + cx["width"] / 2, cx["y"] + cx["height"] * 0.7)
                     page.mouse.wheel(0, random.randint(500, 900))
                 except Exception:
                     pass
                 pausa(2, 4)
                 rolagens += 1
+        if len(seguidos) == antes:
+            log(f"seguir: abri a lista de @{fonte}, mas não achei ninguém para seguir")
+            guardar_tela(page, fonte)
         try:
             page.keyboard.press("Escape")
         except Exception:
@@ -602,7 +615,9 @@ def rodada_seguir(cfg, forcar=False):
             log(conta, "seguir ERRO:", e)
             feitos, bloqueado = parcial, False   # guarda quem já foi seguido antes do erro
         if feitos or bloqueado:
-            info["ultimo"] = time.time()   # sem ninguém seguido, tenta de novo na próxima rodada
+            info["ultimo"] = time.time()
+        else:  # ninguém seguido: tenta de novo em uns 20 min (o robô agora acorda a cada 5)
+            info["ultimo"] = time.time() - float(conf.get("a_cada_horas", 2)) * 3600 + 300 + 20 * 60
         info["seguidos"] = (info.get("seguidos", []) + feitos)[-5000:]
         if bloqueado:
             info["pausado_ate"] = time.time() + 48 * 3600
