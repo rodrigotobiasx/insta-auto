@@ -607,13 +607,19 @@ def rodada_seguir(cfg, forcar=False):
         pid = achar_perfil(cfg, pid_nome)
         ja = set(info.get("seguidos", []))
         log(conta, "seguir: começando")
-        parcial = []
-        try:
-            feitos, bloqueado = com_navegador(
-                cfg, pid, lambda page: seguir_na_pagina(page, list(conf.get("fontes", [])), int(conf.get("por_vez", 3)), ja, parcial))
-        except Exception as e:
-            log(conta, "seguir ERRO:", e)
-            feitos, bloqueado = parcial, False   # guarda quem já foi seguido antes do erro
+        parcial, bloqueado = [], False
+        quantos = int(conf.get("por_vez", 3))
+        for tentativa in range(1, 4):  # se a janela do BitBrowser fechar no meio, reabre e continua de onde parou
+            try:
+                _, bloqueado = com_navegador(
+                    cfg, pid, lambda page: seguir_na_pagina(page, list(conf.get("fontes", [])), quantos, ja, parcial))
+                break
+            except Exception as e:
+                log(conta, f"seguir ERRO (tentativa {tentativa}):", e)
+                if "has been closed" not in str(e) and "TargetClosed" not in type(e).__name__:
+                    break
+                time.sleep(20)
+        feitos = parcial   # inclui quem já foi seguido antes de um erro
         if feitos or bloqueado:
             info["ultimo"] = time.time()
         else:  # ninguém seguido: tenta de novo em uns 20 min (o robô agora acorda a cada 5)
