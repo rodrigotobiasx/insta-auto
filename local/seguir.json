@@ -7,5 +7,13 @@
     "a_cada_horas": 2,
     "das": 8,
     "ate": 22
+  },
+  "mestredocharme": {
+    "ativo": true,
+    "fontes": ["labianapratica"],
+    "por_vez": 2,
+    "a_cada_horas": 2,
+    "das": 8,
+    "ate": 22
   }
 }
