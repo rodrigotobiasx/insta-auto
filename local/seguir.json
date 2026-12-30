@@ -7,9 +7,9 @@
       "bibliaemarte17"
     ],
     "por_vez": 3,
-    "a_cada_horas": 2,
-    "das": 8,
-    "ate": 22
+    "a_cada_horas": 1.5,
+    "das": 6,
+    "ate": 11
   },
   "mestredocharme": {
     "ativo": true,
@@ -17,8 +17,8 @@
       "labianapratica"
     ],
     "por_vez": 2,
-    "a_cada_horas": 2,
-    "das": 8,
-    "ate": 22
+    "a_cada_horas": 1.5,
+    "das": 6,
+    "ate": 11
   }
 }
