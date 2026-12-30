@@ -738,7 +738,8 @@ def uma_rodada(cfg, ensaio=False):
             log(conta, "ERRO:", e)
             log(traceback.format_exc())
             avisar(cfg, f"⚠️ O PC não conseguiu publicar {h['id']}: {str(e)[:300]}")
-        if n < len(contas) - 1:
+        # só espera se outra conta também tiver post para sair agora
+        if any(h2["id"] not in estado["publicados"] for c2, _ in contas[n + 1:] for h2 in posts_prontos(cfg, c2)):
             time.sleep(random.uniform(120, 420))  # contas em momentos diferentes
 
 
