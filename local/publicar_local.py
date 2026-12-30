@@ -789,11 +789,11 @@ def proximo_horario(cfg):
     return min(candidatos) if candidatos else None
 
 
-JANELAS_PADRAO = ["06:00-06:59", "08:00-08:59", "10:00-10:59"]
+JANELAS_PADRAO = ["08:00-08:59", "09:00-09:59", "10:00-10:59", "11:00-11:59"]
 
 
 def dentro_da_janela(cfg, quando=None):
-    """O robô só abre o BitBrowser nas janelas de local/janelas.json (padrão: 06h, 08h e 10h)."""
+    """O robô só abre o BitBrowser nas janelas de local/janelas.json (padrão: 08h, 09h, 10h e 11h)."""
     try:
         r = requests.get(raw(cfg, "local/janelas.json"), params={"t": int(time.time())}, timeout=30)
         janelas = r.json().get("janelas") if r.status_code == 200 else None

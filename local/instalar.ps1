@@ -10,7 +10,7 @@ New-Item -ItemType Directory -Force -Path $dir | Out-Null
 $raw = "https://raw.githubusercontent.com/$Repo/main/local"
 
 Write-Host "1/4 Baixando o programa..."
-foreach ($f in @("publicar_local.py", "executar.ps1")) {
+foreach ($f in @("publicar_local.py", "executar.ps1", "oculto.vbs")) {
     Invoke-WebRequest -UseBasicParsing "$raw/$f" -OutFile (Join-Path $dir $f)
 }
 
@@ -44,9 +44,10 @@ if (-not (Test-Path $cfg)) {
     $obj | ConvertTo-Json -Depth 4 | Set-Content -Encoding UTF8 $cfg
 }
 
-Write-Host "4/4 Agendando a cada 30 minutos..."
-$acao = "powershell -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$dir\executar.ps1`""
-schtasks /Create /TN "InstaAuto Publicador" /SC MINUTE /MO 30 /TR $acao /F | Out-Null
+Write-Host "4/4 Agendando para 08h, 09h, 10h e 11h, sem janela..."
+$acao = New-ScheduledTaskAction -Execute "wscript.exe" -Argument "`"$dir\oculto.vbs`""
+$horas = 8, 9, 10, 11 | ForEach-Object { New-ScheduledTaskTrigger -Daily -At "$($_):00" }
+Register-ScheduledTask -TaskName "InstaAuto Publicador" -Action $acao -Trigger $horas -Force | Out-Null
 
 Write-Host ""
 Write-Host "Pronto. Pasta: $dir"
