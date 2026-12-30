@@ -500,6 +500,10 @@ def seguir_na_pagina(page, fontes, quantos, ja_seguidos):
             raise RuntimeError("O perfil do BitBrowser não está logado no Instagram")
         fechar_avisos(page)
         if not abrir_seguidores(page, fonte):
+            page.goto(f"https://www.instagram.com/{fonte}/followers/", wait_until="domcontentloaded")
+            pausa(5, 8)
+        if not page.locator('div[role="dialog"]').get_by_role(
+                "button", name=re.compile(r"^Seguir$|^Follow$|^Seguindo$|^Following$")).count():
             log(f"seguir: não consegui abrir os seguidores de @{fonte}; endereço: {page.url}")
             try:  # guarda o que estava na tela, para achar a causa
                 log("seguir: links/botões na página:", page.evaluate("""() => [...document.querySelectorAll(
@@ -596,7 +600,8 @@ def rodada_seguir(cfg, forcar=False):
         except Exception as e:
             log(conta, "seguir ERRO:", e)
             continue
-        info["ultimo"] = time.time()
+        if feitos or bloqueado:
+            info["ultimo"] = time.time()   # sem ninguém seguido, tenta de novo na próxima rodada
         info["seguidos"] = (info.get("seguidos", []) + feitos)[-5000:]
         if bloqueado:
             info["pausado_ate"] = time.time() + 48 * 3600
