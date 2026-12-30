@@ -21,7 +21,9 @@ REGRAS DE GANCHO:
 - 13 ganchos: os 10 primeiros com a MESMA ideia central, os 3 últimos com ângulos diferentes.
 - Cada gancho tem "tag" (2 a 4 palavras, maiúsculas, vai numa faixa vermelha) e "linhas" (1 ou 2 linhas
   curtas em MAIÚSCULAS, no máximo 32 caracteres por linha). Marque o trecho de destaque entre *asteriscos*.
-- O gancho precisa gerar curiosidade forte para {publico_gancho}.
+- O gancho precisa gerar curiosidade forte para {publico_gancho}: de preferência uma PERGUNTA ou uma
+  frase de curiosidade que faça a pessoa parar de rolar (ex.: "VOCÊ ACHA QUE É *TARDE*? / MOISÉS TINHA 80.",
+  "A *ÚLTIMA ORAÇÃO* / DE SANSÃO", "O QUE FEZ PEDRO / *AFUNDAR*?"). Escolha sozinho o mais forte.
 - O gancho não pode prometer algo que o carrossel não entrega.
 
 FORMATO DOS SLIDES:
