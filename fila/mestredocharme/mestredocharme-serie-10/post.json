@@ -1,0 +1,111 @@
+{
+  "id": "mestredocharme-serie-10",
+  "tema": "puxar assunto pessoalmente",
+  "passagem": "puxar assunto pessoalmente",
+  "angulo": "passo_a_passo",
+  "arte": "escuro",
+  "base": "base.jpg",
+  "crops": [
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ]
+  ],
+  "capa_pos": "bottom",
+  "ganchos": [
+    {
+      "tag": "AO VIVO",
+      "linhas": [
+        "COMO PUXAR",
+        "ASSUNTO *SEM*",
+        "*TRAVAR*?"
+      ]
+    }
+  ],
+  "gancho_usado": 0,
+  "slides": [
+    {
+      "tag": "PASSO 1",
+      "titulo": [
+        "ESCOLHA O",
+        "*MOMENTO*"
+      ],
+      "texto": "Fone no ouvido, pressa ou cara de ocupada? Deixe para lá. Procure quem está à vontade.",
+      "ref": ""
+    },
+    {
+      "tag": "PASSO 2",
+      "titulo": [
+        "COMECE PELO",
+        "*LUGAR*"
+      ],
+      "texto": "Fale do que os dois estão vendo: a fila, a música, o livro na mão. Nada de comentar o corpo.",
+      "ref": ""
+    },
+    {
+      "tag": "DIGA ASSIM",
+      "titulo": [
+        "UMA PERGUNTA",
+        "*FÁCIL*"
+      ],
+      "texto": "“Oi, você já provou alguma coisa daqui? Tô entre dois e não consigo decidir.”",
+      "ref": ""
+    },
+    {
+      "tag": "PASSO 3",
+      "titulo": [
+        "*OBSERVE* A",
+        "RESPOSTA"
+      ],
+      "texto": "Ela sorriu e devolveu a pergunta? Continue. Respondeu curto e virou o rosto? Agradeça e siga.",
+      "ref": ""
+    },
+    {
+      "tag": "PASSO 4",
+      "titulo": [
+        "SE APRESENTE E",
+        "*DESPEÇA-SE*"
+      ],
+      "texto": "“Sou o André, gostei do papo. Posso te passar meu Instagram?” Assim ela decide se quer chamar.",
+      "ref": ""
+    },
+    {
+      "tag": "LEMBRE",
+      "titulo": [
+        "O OBJETIVO É",
+        "*PRATICAR*"
+      ],
+      "texto": "Converse com todo mundo: porteiro, atendente, vizinho. Quem treina no dia a dia trava menos.",
+      "ref": ""
+    }
+  ],
+  "legenda": "Como puxar assunto sem travar?\n\n1️⃣ Escolha quem está à vontade\n2️⃣ Comente algo do lugar\n3️⃣ Observe a resposta\n4️⃣ Se apresente e deixe ela decidir\n\nSe ela não quiser papo, agradeça e siga. Zero drama.\n\nOnde você mais trava: no direct ou pessoalmente? 👇",
+  "hashtags": [],
+  "legenda_final": "Como puxar assunto sem travar?\n\n1️⃣ Escolha quem está à vontade\n2️⃣ Comente algo do lugar\n3️⃣ Observe a resposta\n4️⃣ Se apresente e deixe ela decidir\n\nSe ela não quiser papo, agradeça e siga. Zero drama.\n\nOnde você mais trava: no direct ou pessoalmente? 👇\n\n📌 Salve este post para consultar depois e siga @mestredalabia para mais dicas.\n\n🤖 André Borges é um personagem criado com IA.\n\n#relacionamento #relacionamentos #paquera #dicasdeconversa #flerte"
+}

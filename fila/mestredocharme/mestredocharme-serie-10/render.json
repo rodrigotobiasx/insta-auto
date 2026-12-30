@@ -1,0 +1,138 @@
+{
+  "theme": "dark",
+  "handle": "@mestredalabia",
+  "cover": {
+    "tag": "AO VIVO",
+    "ref": "",
+    "lines": [
+      "COMO PUXAR",
+      "ASSUNTO *SEM*",
+      "*TRAVAR*?"
+    ],
+    "layout": "center",
+    "pos": "bottom"
+  },
+  "slides": [
+    {
+      "n": 2,
+      "tag": "PASSO 1",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "ESCOLHA O",
+        "*MOMENTO*"
+      ],
+      "body": [
+        "Fone no ouvido, pressa ou cara de ocupada? Deixe para lá. Procure quem está à vontade."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 3,
+      "tag": "PASSO 2",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "COMECE PELO",
+        "*LUGAR*"
+      ],
+      "body": [
+        "Fale do que os dois estão vendo: a fila, a música, o livro na mão. Nada de comentar o corpo."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 4,
+      "tag": "DIGA ASSIM",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "UMA PERGUNTA",
+        "*FÁCIL*"
+      ],
+      "body": [
+        "“Oi, você já provou alguma coisa daqui? Tô entre dois e não consigo decidir.”"
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 5,
+      "tag": "PASSO 3",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "*OBSERVE* A",
+        "RESPOSTA"
+      ],
+      "body": [
+        "Ela sorriu e devolveu a pergunta? Continue. Respondeu curto e virou o rosto? Agradeça e siga."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 6,
+      "tag": "PASSO 4",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "SE APRESENTE E",
+        "*DESPEÇA-SE*"
+      ],
+      "body": [
+        "“Sou o André, gostei do papo. Posso te passar meu Instagram?” Assim ela decide se quer chamar."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 7,
+      "tag": "LEMBRE",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "O OBJETIVO É",
+        "*PRATICAR*"
+      ],
+      "body": [
+        "Converse com todo mundo: porteiro, atendente, vizinho. Quem treina no dia a dia trava menos."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 8,
+      "tag": "COMECE AQUI",
+      "crop": [
+        0.5,
+        0.5,
+        1.05
+      ],
+      "last": true,
+      "title": [
+        "QUER CONVERSAR",
+        "*MELHOR*?"
+      ],
+      "body": [
+        "Salve este post para consultar depois e siga o perfil para mais dicas."
+      ],
+      "cta": "SALVE E SIGA",
+      "fundo": "branco"
+    }
+  ]
+}

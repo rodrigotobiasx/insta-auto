@@ -1,0 +1,138 @@
+{
+  "theme": "dark",
+  "handle": "@mestredalabia",
+  "cover": {
+    "tag": "LEIA OS SINAIS",
+    "ref": "",
+    "lines": [
+      "ELA TEM *INTERESSE*",
+      "OU SÓ ESTÁ SENDO",
+      "EDUCADA?"
+    ],
+    "layout": "center",
+    "pos": "bottom"
+  },
+  "slides": [
+    {
+      "n": 2,
+      "tag": "SINAL 1",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "ELA TAMBÉM",
+        "*PERGUNTA*"
+      ],
+      "body": [
+        "Quem quer conversar devolve a bola. Quem só é educada responde e para por ali."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 3,
+      "tag": "SINAL 2",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "ELA *LEMBRA*",
+        "DO QUE VOCÊ DISSE"
+      ],
+      "body": [
+        "Voltar num detalhe da conversa de ontem mostra atenção de verdade."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 4,
+      "tag": "SINAL 3",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "ELA PUXA",
+        "*ASSUNTO*"
+      ],
+      "body": [
+        "Se às vezes é ela quem começa, o interesse em conversar existe dos dois lados."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 5,
+      "tag": "ATENÇÃO",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "EDUCAÇÃO NÃO É",
+        "*CONVITE*"
+      ],
+      "body": [
+        "Simpatia, emoji e sorriso sozinhos não provam nada. Muita gente é gentil com todo mundo."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 6,
+      "tag": "NA DÚVIDA",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "*PERGUNTE*",
+        "COM LEVEZA"
+      ],
+      "body": [
+        "“Gosto de conversar com você. Topa um café essa semana?” Uma pergunta clara vale mais que dez teorias."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 7,
+      "tag": "A REGRA",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "TALVEZ NÃO É",
+        "*SIM*"
+      ],
+      "body": [
+        "Resposta vaga ou sumiço pede espaço, não insistência. Só um sim claro é sim."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 8,
+      "tag": "COMECE AQUI",
+      "crop": [
+        0.5,
+        0.5,
+        1.05
+      ],
+      "last": true,
+      "title": [
+        "QUER CONVERSAR",
+        "*MELHOR*?"
+      ],
+      "body": [
+        "Salve este post para consultar depois e siga o perfil para mais dicas."
+      ],
+      "cta": "SALVE E SIGA",
+      "fundo": "branco"
+    }
+  ]
+}

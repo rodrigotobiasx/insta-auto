@@ -1,0 +1,138 @@
+{
+  "theme": "dark",
+  "handle": "@mestredalabia",
+  "cover": {
+    "tag": "MITO",
+    "ref": "",
+    "lines": [
+      "PRECISA SER",
+      "*ENGRAÇADO* PRA",
+      "CONQUISTAR?"
+    ],
+    "layout": "center",
+    "pos": "bottom"
+  },
+  "slides": [
+    {
+      "n": 2,
+      "tag": "O MITO",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "“MULHER GOSTA DE",
+        "QUEM FAZ *RIR*”"
+      ],
+      "body": [
+        "Bom humor ajuda. Mas virar comediante para agradar deixa a conversa forçada."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 3,
+      "tag": "O ERRO",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "PIADA *DECORADA*",
+        "SOA DECORADA"
+      ],
+      "body": [
+        "Frase pronta fora do contexto quebra o clima. Piada sobre o corpo dela, nem pensar."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 4,
+      "tag": "O QUE FUNCIONA",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "*ESCUTAR* DE",
+        "VERDADE"
+      ],
+      "body": [
+        "Quem presta atenção sempre tem assunto. E o humor aparece sozinho, no detalhe da conversa."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 5,
+      "tag": "TROQUE ISSO",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "PIADA POR",
+        "*OBSERVAÇÃO*"
+      ],
+      "body": [
+        "“Você falou de comida três vezes em dez minutos. Já sei onde te levar pra jantar.”"
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 6,
+      "tag": "SE VOCÊ É TÍMIDO",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "CALMA TAMBÉM",
+        "É *CHARME*"
+      ],
+      "body": [
+        "Falar menos, olhar nos olhos e perguntar com interesse vale mais que um show de piadas."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 7,
+      "tag": "RESUMO",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "SEJA *PRESENTE*,",
+        "NÃO PALHAÇO"
+      ],
+      "body": [
+        "Ela não precisa de um artista. Precisa de alguém com quem seja bom conversar."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 8,
+      "tag": "COMECE AQUI",
+      "crop": [
+        0.5,
+        0.5,
+        1.05
+      ],
+      "last": true,
+      "title": [
+        "QUER CONVERSAR",
+        "*MELHOR*?"
+      ],
+      "body": [
+        "Salve este post para consultar depois e siga o perfil para mais dicas."
+      ],
+      "cta": "SALVE E SIGA",
+      "fundo": "branco"
+    }
+  ]
+}

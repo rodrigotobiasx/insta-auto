@@ -1,0 +1,111 @@
+{
+  "id": "mestredocharme-serie-07",
+  "tema": "conversa ou entrevista",
+  "passagem": "conversa ou entrevista",
+  "angulo": "erro_comum",
+  "arte": "escuro",
+  "base": "base.jpg",
+  "crops": [
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ]
+  ],
+  "capa_pos": "bottom",
+  "ganchos": [
+    {
+      "tag": "ERRO COMUM",
+      "linhas": [
+        "VOCÊ CONVERSA",
+        "OU FAZ",
+        "*ENTREVISTA*?"
+      ]
+    }
+  ],
+  "gancho_usado": 0,
+  "slides": [
+    {
+      "tag": "O ERRO",
+      "titulo": [
+        "PERGUNTA ATRÁS",
+        "DE *PERGUNTA*"
+      ],
+      "texto": "“Mora onde? Trabalha com quê? Tem irmãos?” Parece interesse, mas soa como formulário.",
+      "ref": ""
+    },
+    {
+      "tag": "POR QUE TRAVA",
+      "titulo": [
+        "ELA SÓ *RESPONDE*",
+        "E VOCÊ SOME"
+      ],
+      "texto": "Quando você só pergunta, ela não descobre nada sobre você. O papo fica de um lado só.",
+      "ref": ""
+    },
+    {
+      "tag": "O JEITO CERTO",
+      "titulo": [
+        "PERGUNTE E",
+        "*CONTE ALGO*"
+      ],
+      "texto": "Para cada pergunta, divida um pedacinho seu. É a troca que cria conexão.",
+      "ref": ""
+    },
+    {
+      "tag": "ANTES",
+      "titulo": [
+        "“TRABALHA COM",
+        "*QUÊ*?”"
+      ],
+      "texto": "Ela responde “sou dentista”, você diz “legal” e o assunto acaba.",
+      "ref": ""
+    },
+    {
+      "tag": "DEPOIS",
+      "titulo": [
+        "“DENTISTA? EU",
+        "*TREMO* NA CADEIRA”"
+      ],
+      "texto": "“Tem muito paciente medroso igual a mim ou eu sou o pior caso?” Agora tem história dos dois lados.",
+      "ref": ""
+    },
+    {
+      "tag": "RESUMO",
+      "titulo": [
+        "CONVERSA É",
+        "*PINGUE-PONGUE*"
+      ],
+      "texto": "Pergunte, escute, comente, conte. Se a bola só vai, não é jogo.",
+      "ref": ""
+    }
+  ],
+  "legenda": "Você conversa ou faz entrevista?\n\nPergunta atrás de pergunta cansa. O segredo é a troca:\n\n1️⃣ Pergunte\n2️⃣ Escute a resposta\n3️⃣ Comente algo sobre ela\n4️⃣ Conte um pedacinho seu\n\nTeste na próxima conversa e repare como o papo muda.\n\nQual pergunta você faz sempre? 👇",
+  "hashtags": [],
+  "legenda_final": "Você conversa ou faz entrevista?\n\nPergunta atrás de pergunta cansa. O segredo é a troca:\n\n1️⃣ Pergunte\n2️⃣ Escute a resposta\n3️⃣ Comente algo sobre ela\n4️⃣ Conte um pedacinho seu\n\nTeste na próxima conversa e repare como o papo muda.\n\nQual pergunta você faz sempre? 👇\n\n📌 Salve este post para consultar depois e siga @mestredalabia para mais dicas.\n\n🤖 André Borges é um personagem criado com IA.\n\n#relacionamento #relacionamentos #paquera #dicasdeconversa #flerte"
+}

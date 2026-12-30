@@ -1,0 +1,111 @@
+{
+  "id": "mestredocharme-serie-09",
+  "tema": "precisa ser engraçado",
+  "passagem": "precisa ser engraçado",
+  "angulo": "mito",
+  "arte": "escuro",
+  "base": "base.jpg",
+  "crops": [
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ]
+  ],
+  "capa_pos": "bottom",
+  "ganchos": [
+    {
+      "tag": "MITO",
+      "linhas": [
+        "PRECISA SER",
+        "*ENGRAÇADO* PRA",
+        "CONQUISTAR?"
+      ]
+    }
+  ],
+  "gancho_usado": 0,
+  "slides": [
+    {
+      "tag": "O MITO",
+      "titulo": [
+        "“MULHER GOSTA DE",
+        "QUEM FAZ *RIR*”"
+      ],
+      "texto": "Bom humor ajuda. Mas virar comediante para agradar deixa a conversa forçada.",
+      "ref": ""
+    },
+    {
+      "tag": "O ERRO",
+      "titulo": [
+        "PIADA *DECORADA*",
+        "SOA DECORADA"
+      ],
+      "texto": "Frase pronta fora do contexto quebra o clima. Piada sobre o corpo dela, nem pensar.",
+      "ref": ""
+    },
+    {
+      "tag": "O QUE FUNCIONA",
+      "titulo": [
+        "*ESCUTAR* DE",
+        "VERDADE"
+      ],
+      "texto": "Quem presta atenção sempre tem assunto. E o humor aparece sozinho, no detalhe da conversa.",
+      "ref": ""
+    },
+    {
+      "tag": "TROQUE ISSO",
+      "titulo": [
+        "PIADA POR",
+        "*OBSERVAÇÃO*"
+      ],
+      "texto": "“Você falou de comida três vezes em dez minutos. Já sei onde te levar pra jantar.”",
+      "ref": ""
+    },
+    {
+      "tag": "SE VOCÊ É TÍMIDO",
+      "titulo": [
+        "CALMA TAMBÉM",
+        "É *CHARME*"
+      ],
+      "texto": "Falar menos, olhar nos olhos e perguntar com interesse vale mais que um show de piadas.",
+      "ref": ""
+    },
+    {
+      "tag": "RESUMO",
+      "titulo": [
+        "SEJA *PRESENTE*,",
+        "NÃO PALHAÇO"
+      ],
+      "texto": "Ela não precisa de um artista. Precisa de alguém com quem seja bom conversar.",
+      "ref": ""
+    }
+  ],
+  "legenda": "Precisa ser engraçado pra conquistar?\n\nNão. Bom humor ajuda, mas escutar bem ajuda mais.\n\n❌ Piada decorada\n❌ Brincadeira com a aparência dela\n✅ Atenção aos detalhes\n✅ Comentário leve sobre o que ela contou\n\nSe você é tímido, use a calma a seu favor.\n\nVocê é do time piadista ou do time bom ouvinte? 👇",
+  "hashtags": [],
+  "legenda_final": "Precisa ser engraçado pra conquistar?\n\nNão. Bom humor ajuda, mas escutar bem ajuda mais.\n\n❌ Piada decorada\n❌ Brincadeira com a aparência dela\n✅ Atenção aos detalhes\n✅ Comentário leve sobre o que ela contou\n\nSe você é tímido, use a calma a seu favor.\n\nVocê é do time piadista ou do time bom ouvinte? 👇\n\n📌 Salve este post para consultar depois e siga @mestredalabia para mais dicas.\n\n🤖 André Borges é um personagem criado com IA.\n\n#relacionamento #relacionamentos #paquera #dicasdeconversa #flerte"
+}

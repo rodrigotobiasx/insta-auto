@@ -1,0 +1,138 @@
+{
+  "theme": "dark",
+  "handle": "@mestredalabia",
+  "cover": {
+    "tag": "ERRO COMUM",
+    "ref": "",
+    "lines": [
+      "VOCÊ CONVERSA",
+      "OU FAZ",
+      "*ENTREVISTA*?"
+    ],
+    "layout": "center",
+    "pos": "bottom"
+  },
+  "slides": [
+    {
+      "n": 2,
+      "tag": "O ERRO",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "PERGUNTA ATRÁS",
+        "DE *PERGUNTA*"
+      ],
+      "body": [
+        "“Mora onde? Trabalha com quê? Tem irmãos?” Parece interesse, mas soa como formulário."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 3,
+      "tag": "POR QUE TRAVA",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "ELA SÓ *RESPONDE*",
+        "E VOCÊ SOME"
+      ],
+      "body": [
+        "Quando você só pergunta, ela não descobre nada sobre você. O papo fica de um lado só."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 4,
+      "tag": "O JEITO CERTO",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "PERGUNTE E",
+        "*CONTE ALGO*"
+      ],
+      "body": [
+        "Para cada pergunta, divida um pedacinho seu. É a troca que cria conexão."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 5,
+      "tag": "ANTES",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "“TRABALHA COM",
+        "*QUÊ*?”"
+      ],
+      "body": [
+        "Ela responde “sou dentista”, você diz “legal” e o assunto acaba."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 6,
+      "tag": "DEPOIS",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "“DENTISTA? EU",
+        "*TREMO* NA CADEIRA”"
+      ],
+      "body": [
+        "“Tem muito paciente medroso igual a mim ou eu sou o pior caso?” Agora tem história dos dois lados."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 7,
+      "tag": "RESUMO",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "CONVERSA É",
+        "*PINGUE-PONGUE*"
+      ],
+      "body": [
+        "Pergunte, escute, comente, conte. Se a bola só vai, não é jogo."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 8,
+      "tag": "COMECE AQUI",
+      "crop": [
+        0.5,
+        0.5,
+        1.05
+      ],
+      "last": true,
+      "title": [
+        "QUER CONVERSAR",
+        "*MELHOR*?"
+      ],
+      "body": [
+        "Salve este post para consultar depois e siga o perfil para mais dicas."
+      ],
+      "cta": "SALVE E SIGA",
+      "fundo": "branco"
+    }
+  ]
+}

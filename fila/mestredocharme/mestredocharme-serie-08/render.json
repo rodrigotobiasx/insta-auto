@@ -1,0 +1,135 @@
+{
+  "theme": "dark",
+  "handle": "@mestredalabia",
+  "cover": {
+    "tag": "FRASES PRONTAS",
+    "ref": "",
+    "lines": [
+      "ELA RESPONDEU",
+      "SÓ *“SIM”*.",
+      "E AGORA?"
+    ],
+    "layout": "center",
+    "pos": "bottom"
+  },
+  "slides": [
+    {
+      "n": 2,
+      "tag": "PRIMEIRO",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "OLHE A SUA",
+        "*PERGUNTA*"
+      ],
+      "body": [
+        "Pergunta de sim ou não recebe sim ou não. Às vezes, o problema está no que você mandou."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 3,
+      "tag": "FRASE 1",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "PEÇA A *HISTÓRIA*"
+      ],
+      "body": [
+        "“Tá, agora quero a versão completa. Como você foi parar nisso?”"
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 4,
+      "tag": "FRASE 2",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "DÊ DUAS *OPÇÕES*"
+      ],
+      "body": [
+        "“Praia lotada com sol ou serra vazia com frio? Sua resposta diz muito.”"
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 5,
+      "tag": "FRASE 3",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "BRINQUE COM",
+        "*LEVEZA*"
+      ],
+      "body": [
+        "“Resposta curta assim, você tá no trabalho ou economizando letra?”"
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 6,
+      "tag": "O CUIDADO",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "SEM *COBRAR*"
+      ],
+      "body": [
+        "Nada de “nossa, que seca”. Ela pode estar ocupada, cansada ou sem vontade de conversar."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 7,
+      "tag": "A REGRA",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "DUAS SECAS?",
+        "DÊ *ESPAÇO*"
+      ],
+      "body": [
+        "Se você tentou e continua curto, encerre bem: “Vou te deixar em paz, bom resto de dia!”"
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 8,
+      "tag": "COMECE AQUI",
+      "crop": [
+        0.5,
+        0.5,
+        1.05
+      ],
+      "last": true,
+      "title": [
+        "QUER CONVERSAR",
+        "*MELHOR*?"
+      ],
+      "body": [
+        "Salve este post para consultar depois e siga o perfil para mais dicas."
+      ],
+      "cta": "SALVE E SIGA",
+      "fundo": "branco"
+    }
+  ]
+}

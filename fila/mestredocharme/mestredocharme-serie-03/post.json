@@ -1,0 +1,111 @@
+{
+  "id": "mestredocharme-serie-03",
+  "tema": "fazer-se de difícil",
+  "passagem": "fazer-se de difícil",
+  "angulo": "mito",
+  "arte": "escuro",
+  "base": "base.jpg",
+  "crops": [
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ]
+  ],
+  "capa_pos": "bottom",
+  "ganchos": [
+    {
+      "tag": "MITO OU VERDADE",
+      "linhas": [
+        "SE FAZER DE",
+        "*DIFÍCIL* FUNCIONA",
+        "MESMO?"
+      ]
+    }
+  ],
+  "gancho_usado": 0,
+  "slides": [
+    {
+      "tag": "O CONSELHO",
+      "titulo": [
+        "“DEMORA PRA",
+        "*RESPONDER*”"
+      ],
+      "texto": "Muita gente ensina a esperar horas para parecer ocupado. Parece estratégia, mas costuma soar como desinteresse.",
+      "ref": ""
+    },
+    {
+      "tag": "O PROBLEMA",
+      "titulo": [
+        "JOGO *CANSA*",
+        "OS DOIS"
+      ],
+      "texto": "Ela não sabe se você quer conversar. Você gasta energia contando minutos em vez de curtir o papo.",
+      "ref": ""
+    },
+    {
+      "tag": "A VERDADE",
+      "titulo": [
+        "INTERESSE CLARO",
+        "NÃO É *CARÊNCIA*"
+      ],
+      "texto": "Responder quando pode e mostrar que gostou da conversa é segurança. Carência é cobrar resposta.",
+      "ref": ""
+    },
+    {
+      "tag": "O JEITO CERTO",
+      "titulo": [
+        "TENHA *VIDA*,",
+        "NÃO TEATRO"
+      ],
+      "texto": "Se está ocupado, responda depois. Se está livre, responda agora. Sem cronômetro.",
+      "ref": ""
+    },
+    {
+      "tag": "DIGA ASSIM",
+      "titulo": [
+        "SEJA *DIRETO*",
+        "E LEVE"
+      ],
+      "texto": "“Tô entrando numa reunião, mas quero ouvir o resto dessa história mais tarde.”",
+      "ref": ""
+    },
+    {
+      "tag": "RESUMO",
+      "titulo": [
+        "CLAREZA VENCE",
+        "*JOGUINHO*"
+      ],
+      "texto": "Quem gosta de você não precisa ser confundida para continuar conversando.",
+      "ref": ""
+    }
+  ],
+  "legenda": "Se fazer de difícil funciona mesmo?\n\nNa maioria das vezes, só confunde. Demorar de propósito não te deixa mais interessante, deixa a conversa mais fria.\n\n✅ Responda quando puder\n✅ Mostre que gostou do papo\n✅ Se estiver ocupado, avise com leveza\n❌ Não cobre resposta nem conte minutos\n\nVocê já demorou para responder de propósito? Conta aqui 👇",
+  "hashtags": [],
+  "legenda_final": "Se fazer de difícil funciona mesmo?\n\nNa maioria das vezes, só confunde. Demorar de propósito não te deixa mais interessante, deixa a conversa mais fria.\n\n✅ Responda quando puder\n✅ Mostre que gostou do papo\n✅ Se estiver ocupado, avise com leveza\n❌ Não cobre resposta nem conte minutos\n\nVocê já demorou para responder de propósito? Conta aqui 👇\n\n📌 Salve este post para consultar depois e siga @mestredalabia para mais dicas.\n\n🤖 André Borges é um personagem criado com IA.\n\n#relacionamento #relacionamentos #paquera #dicasdeconversa #flerte"
+}

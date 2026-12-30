@@ -1,0 +1,111 @@
+{
+  "id": "mestredocharme-serie-06",
+  "tema": "interesse ou educação",
+  "passagem": "interesse ou educação",
+  "angulo": "sinais",
+  "arte": "escuro",
+  "base": "base.jpg",
+  "crops": [
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ]
+  ],
+  "capa_pos": "bottom",
+  "ganchos": [
+    {
+      "tag": "LEIA OS SINAIS",
+      "linhas": [
+        "ELA TEM *INTERESSE*",
+        "OU SÓ ESTÁ SENDO",
+        "EDUCADA?"
+      ]
+    }
+  ],
+  "gancho_usado": 0,
+  "slides": [
+    {
+      "tag": "SINAL 1",
+      "titulo": [
+        "ELA TAMBÉM",
+        "*PERGUNTA*"
+      ],
+      "texto": "Quem quer conversar devolve a bola. Quem só é educada responde e para por ali.",
+      "ref": ""
+    },
+    {
+      "tag": "SINAL 2",
+      "titulo": [
+        "ELA *LEMBRA*",
+        "DO QUE VOCÊ DISSE"
+      ],
+      "texto": "Voltar num detalhe da conversa de ontem mostra atenção de verdade.",
+      "ref": ""
+    },
+    {
+      "tag": "SINAL 3",
+      "titulo": [
+        "ELA PUXA",
+        "*ASSUNTO*"
+      ],
+      "texto": "Se às vezes é ela quem começa, o interesse em conversar existe dos dois lados.",
+      "ref": ""
+    },
+    {
+      "tag": "ATENÇÃO",
+      "titulo": [
+        "EDUCAÇÃO NÃO É",
+        "*CONVITE*"
+      ],
+      "texto": "Simpatia, emoji e sorriso sozinhos não provam nada. Muita gente é gentil com todo mundo.",
+      "ref": ""
+    },
+    {
+      "tag": "NA DÚVIDA",
+      "titulo": [
+        "*PERGUNTE*",
+        "COM LEVEZA"
+      ],
+      "texto": "“Gosto de conversar com você. Topa um café essa semana?” Uma pergunta clara vale mais que dez teorias.",
+      "ref": ""
+    },
+    {
+      "tag": "A REGRA",
+      "titulo": [
+        "TALVEZ NÃO É",
+        "*SIM*"
+      ],
+      "texto": "Resposta vaga ou sumiço pede espaço, não insistência. Só um sim claro é sim.",
+      "ref": ""
+    }
+  ],
+  "legenda": "Ela tem interesse ou só está sendo educada?\n\nObserve o conjunto:\n✅ Ela também faz perguntas\n✅ Lembra do que você contou\n✅ Puxa assunto às vezes\n\n⚠️ Nenhum sinal sozinho é garantia. Na dúvida, pergunte com leveza e respeite a resposta.\n\nQual sinal mais te confunde? 👇",
+  "hashtags": [],
+  "legenda_final": "Ela tem interesse ou só está sendo educada?\n\nObserve o conjunto:\n✅ Ela também faz perguntas\n✅ Lembra do que você contou\n✅ Puxa assunto às vezes\n\n⚠️ Nenhum sinal sozinho é garantia. Na dúvida, pergunte com leveza e respeite a resposta.\n\nQual sinal mais te confunde? 👇\n\n📌 Salve este post para consultar depois e siga @mestredalabia para mais dicas.\n\n🤖 André Borges é um personagem criado com IA.\n\n#relacionamento #relacionamentos #paquera #dicasdeconversa #flerte"
+}

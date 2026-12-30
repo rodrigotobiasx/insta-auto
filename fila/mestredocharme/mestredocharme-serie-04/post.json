@@ -1,0 +1,111 @@
+{
+  "id": "mestredocharme-serie-04",
+  "tema": "digitar e apagar",
+  "passagem": "digitar e apagar",
+  "angulo": "espelho",
+  "arte": "escuro",
+  "base": "base.jpg",
+  "crops": [
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ]
+  ],
+  "capa_pos": "bottom",
+  "ganchos": [
+    {
+      "tag": "SÓ VOCÊ?",
+      "linhas": [
+        "VOCÊ DIGITA,",
+        "*APAGA* E NUNCA",
+        "ENVIA?"
+      ]
+    }
+  ],
+  "gancho_usado": 0,
+  "slides": [
+    {
+      "tag": "A CENA",
+      "titulo": [
+        "VOCÊ JÁ ESCREVEU",
+        "*CINCO* VERSÕES"
+      ],
+      "texto": "Lê de novo, acha bobo, apaga. Quando percebe, passou uma hora e você não mandou nada.",
+      "ref": ""
+    },
+    {
+      "tag": "O MOTIVO",
+      "titulo": [
+        "VOCÊ QUER A",
+        "MENSAGEM *PERFEITA*"
+      ],
+      "texto": "Só que ela não está dando nota. Ela só quer uma conversa fácil de responder.",
+      "ref": ""
+    },
+    {
+      "tag": "A TROCA",
+      "titulo": [
+        "TROQUE PERFEITO",
+        "POR *SIMPLES*"
+      ],
+      "texto": "Uma mensagem boa tem duas partes: um comentário sobre algo real e uma pergunta leve.",
+      "ref": ""
+    },
+    {
+      "tag": "EXEMPLO",
+      "titulo": [
+        "COMENTE E",
+        "*PERGUNTE*"
+      ],
+      "texto": "“Vi que você foi pra trilha no domingo. Foi tranquila ou você se arrependeu no meio?”",
+      "ref": ""
+    },
+    {
+      "tag": "A REGRA",
+      "titulo": [
+        "LEIA UMA VEZ",
+        "E *ENVIE*"
+      ],
+      "texto": "Confira se está gentil e se tem uma pergunta. Se tem os dois, mande. Depois largue o celular.",
+      "ref": ""
+    },
+    {
+      "tag": "LEMBRE",
+      "titulo": [
+        "SILÊNCIO TAMBÉM",
+        "É *RESPOSTA*"
+      ],
+      "texto": "Se ela não responder, tudo bem. Não é prova do seu valor, e não precisa insistir.",
+      "ref": ""
+    }
+  ],
+  "legenda": "Você digita, apaga e nunca envia?\n\nO problema quase nunca é a mensagem. É querer que ela saia perfeita.\n\nUse este modelo:\n1️⃣ Comente algo real que você viu\n2️⃣ Faça uma pergunta leve\n3️⃣ Leia uma vez e envie\n\nE se não vier resposta, siga em frente sem cobrar.\n\nQuantas versões você escreveu da última mensagem? 👇",
+  "hashtags": [],
+  "legenda_final": "Você digita, apaga e nunca envia?\n\nO problema quase nunca é a mensagem. É querer que ela saia perfeita.\n\nUse este modelo:\n1️⃣ Comente algo real que você viu\n2️⃣ Faça uma pergunta leve\n3️⃣ Leia uma vez e envie\n\nE se não vier resposta, siga em frente sem cobrar.\n\nQuantas versões você escreveu da última mensagem? 👇\n\n📌 Salve este post para consultar depois e siga @mestredalabia para mais dicas.\n\n🤖 André Borges é um personagem criado com IA.\n\n#relacionamento #relacionamentos #paquera #dicasdeconversa #flerte"
+}

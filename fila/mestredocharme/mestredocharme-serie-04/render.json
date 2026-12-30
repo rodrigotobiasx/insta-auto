@@ -1,0 +1,138 @@
+{
+  "theme": "dark",
+  "handle": "@mestredalabia",
+  "cover": {
+    "tag": "SÓ VOCÊ?",
+    "ref": "",
+    "lines": [
+      "VOCÊ DIGITA,",
+      "*APAGA* E NUNCA",
+      "ENVIA?"
+    ],
+    "layout": "center",
+    "pos": "bottom"
+  },
+  "slides": [
+    {
+      "n": 2,
+      "tag": "A CENA",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "VOCÊ JÁ ESCREVEU",
+        "*CINCO* VERSÕES"
+      ],
+      "body": [
+        "Lê de novo, acha bobo, apaga. Quando percebe, passou uma hora e você não mandou nada."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 3,
+      "tag": "O MOTIVO",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "VOCÊ QUER A",
+        "MENSAGEM *PERFEITA*"
+      ],
+      "body": [
+        "Só que ela não está dando nota. Ela só quer uma conversa fácil de responder."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 4,
+      "tag": "A TROCA",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "TROQUE PERFEITO",
+        "POR *SIMPLES*"
+      ],
+      "body": [
+        "Uma mensagem boa tem duas partes: um comentário sobre algo real e uma pergunta leve."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 5,
+      "tag": "EXEMPLO",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "COMENTE E",
+        "*PERGUNTE*"
+      ],
+      "body": [
+        "“Vi que você foi pra trilha no domingo. Foi tranquila ou você se arrependeu no meio?”"
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 6,
+      "tag": "A REGRA",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "LEIA UMA VEZ",
+        "E *ENVIE*"
+      ],
+      "body": [
+        "Confira se está gentil e se tem uma pergunta. Se tem os dois, mande. Depois largue o celular."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 7,
+      "tag": "LEMBRE",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "SILÊNCIO TAMBÉM",
+        "É *RESPOSTA*"
+      ],
+      "body": [
+        "Se ela não responder, tudo bem. Não é prova do seu valor, e não precisa insistir."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 8,
+      "tag": "COMECE AQUI",
+      "crop": [
+        0.5,
+        0.5,
+        1.05
+      ],
+      "last": true,
+      "title": [
+        "QUER CONVERSAR",
+        "*MELHOR*?"
+      ],
+      "body": [
+        "Salve este post para consultar depois e siga o perfil para mais dicas."
+      ],
+      "cta": "SALVE E SIGA",
+      "fundo": "branco"
+    }
+  ]
+}

@@ -43,11 +43,11 @@ revisor: |
   Responda somente com JSON dentro de <json></json>:
   {"aprovado": true/false, "problemas": ["..."], "post": { ...o post completo já corrigido, mesmo formato... }}
 
-cta:
-  titulo: ["QUER O PASSO A PASSO", "*COMPLETO*?"]
-  texto: "Mensagens prontas e o roteiro inteiro, do primeiro oi ao encontro."
-  botao: "COMENTE: CHARME"
-  legenda: "📲 Quer o guia completo com as mensagens prontas? Comenta CHARME que eu te mando o link."
+cta:   # enquanto o guia não existe, não promete link. Depois: "Comenta CHARME que eu te mando o link."
+  titulo: ["QUER CONVERSAR", "*MELHOR*?"]
+  texto: "Salve este post para consultar depois e siga o perfil para mais dicas."
+  botao: "SALVE E SIGA"
+  legenda: "📌 Salve este post para consultar depois."
 
 angulos:
   - nome: erro_comum

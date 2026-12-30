@@ -1,0 +1,108 @@
+{
+  "id": "mestredocharme-serie-08",
+  "tema": "resposta seca",
+  "passagem": "resposta seca",
+  "angulo": "frase_pronta",
+  "arte": "escuro",
+  "base": "base.jpg",
+  "crops": [
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ]
+  ],
+  "capa_pos": "bottom",
+  "ganchos": [
+    {
+      "tag": "FRASES PRONTAS",
+      "linhas": [
+        "ELA RESPONDEU",
+        "SÓ *“SIM”*.",
+        "E AGORA?"
+      ]
+    }
+  ],
+  "gancho_usado": 0,
+  "slides": [
+    {
+      "tag": "PRIMEIRO",
+      "titulo": [
+        "OLHE A SUA",
+        "*PERGUNTA*"
+      ],
+      "texto": "Pergunta de sim ou não recebe sim ou não. Às vezes, o problema está no que você mandou.",
+      "ref": ""
+    },
+    {
+      "tag": "FRASE 1",
+      "titulo": [
+        "PEÇA A *HISTÓRIA*"
+      ],
+      "texto": "“Tá, agora quero a versão completa. Como você foi parar nisso?”",
+      "ref": ""
+    },
+    {
+      "tag": "FRASE 2",
+      "titulo": [
+        "DÊ DUAS *OPÇÕES*"
+      ],
+      "texto": "“Praia lotada com sol ou serra vazia com frio? Sua resposta diz muito.”",
+      "ref": ""
+    },
+    {
+      "tag": "FRASE 3",
+      "titulo": [
+        "BRINQUE COM",
+        "*LEVEZA*"
+      ],
+      "texto": "“Resposta curta assim, você tá no trabalho ou economizando letra?”",
+      "ref": ""
+    },
+    {
+      "tag": "O CUIDADO",
+      "titulo": [
+        "SEM *COBRAR*"
+      ],
+      "texto": "Nada de “nossa, que seca”. Ela pode estar ocupada, cansada ou sem vontade de conversar.",
+      "ref": ""
+    },
+    {
+      "tag": "A REGRA",
+      "titulo": [
+        "DUAS SECAS?",
+        "DÊ *ESPAÇO*"
+      ],
+      "texto": "Se você tentou e continua curto, encerre bem: “Vou te deixar em paz, bom resto de dia!”",
+      "ref": ""
+    }
+  ],
+  "legenda": "Ela respondeu só “sim”. E agora?\n\nAntes de culpar a resposta, olhe a pergunta. Pergunta fechada recebe resposta fechada.\n\n💬 “Agora quero a versão completa.”\n💬 “Praia lotada ou serra vazia?”\n💬 “Tá no trabalho ou economizando letra?”\n\nSe continuar seco, dê espaço. Insistir só piora.\n\nQual dessas você usaria? 👇",
+  "hashtags": [],
+  "legenda_final": "Ela respondeu só “sim”. E agora?\n\nAntes de culpar a resposta, olhe a pergunta. Pergunta fechada recebe resposta fechada.\n\n💬 “Agora quero a versão completa.”\n💬 “Praia lotada ou serra vazia?”\n💬 “Tá no trabalho ou economizando letra?”\n\nSe continuar seco, dê espaço. Insistir só piora.\n\nQual dessas você usaria? 👇\n\n📌 Salve este post para consultar depois e siga @mestredalabia para mais dicas.\n\n🤖 André Borges é um personagem criado com IA.\n\n#relacionamento #relacionamentos #paquera #dicasdeconversa #flerte"
+}

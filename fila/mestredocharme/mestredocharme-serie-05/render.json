@@ -1,0 +1,138 @@
+{
+  "theme": "dark",
+  "handle": "@mestredalabia",
+  "cover": {
+    "tag": "PASSO A PASSO",
+    "ref": "",
+    "lines": [
+      "COMO *CHAMAR ELA*",
+      "PRA SAIR SEM",
+      "FORÇAR?"
+    ],
+    "layout": "center",
+    "pos": "bottom"
+  },
+  "slides": [
+    {
+      "n": 2,
+      "tag": "PASSO 1",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "ESPERE O PAPO",
+        "*FLUIR*"
+      ],
+      "body": [
+        "Convide quando os dois estão perguntando e respondendo. Se só você puxa assunto, ainda não é hora."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 3,
+      "tag": "PASSO 2",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "USE ALGO QUE",
+        "ELA *JÁ DISSE*"
+      ],
+      "body": [
+        "Ela falou de café, filme ou comida japonesa? O convite nasce daí e soa natural."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 4,
+      "tag": "PASSO 3",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "CONVIDE COM",
+        "*DIA E LUGAR*"
+      ],
+      "body": [
+        "“Vamos marcar algo” morre no ar. Proposta concreta é mais fácil de responder."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 5,
+      "tag": "DIGA ASSIM",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "CURTO E",
+        "*CLARO*"
+      ],
+      "body": [
+        "“Você falou tanto daquele café que fiquei curioso. Topa ir comigo no sábado à tarde?”"
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 6,
+      "tag": "PASSO 4",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "DEIXE A *SAÍDA*",
+        "ABERTA"
+      ],
+      "body": [
+        "“Se não der, sem problema.” Lugar público e horário tranquilo deixam qualquer pessoa mais à vontade."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 7,
+      "tag": "SE ELA DISSER NÃO",
+      "crop": [
+        0.5,
+        0.5,
+        1.2
+      ],
+      "title": [
+        "AGRADEÇA E",
+        "*RESPEITE*"
+      ],
+      "body": [
+        "“Tranquilo, obrigado por falar.” Sem insistir e sem pedir explicação. Não é não."
+      ],
+      "fundo": "branco"
+    },
+    {
+      "n": 8,
+      "tag": "COMECE AQUI",
+      "crop": [
+        0.5,
+        0.5,
+        1.05
+      ],
+      "last": true,
+      "title": [
+        "QUER CONVERSAR",
+        "*MELHOR*?"
+      ],
+      "body": [
+        "Salve este post para consultar depois e siga o perfil para mais dicas."
+      ],
+      "cta": "SALVE E SIGA",
+      "fundo": "branco"
+    }
+  ]
+}

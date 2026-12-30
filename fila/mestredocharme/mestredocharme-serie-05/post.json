@@ -1,0 +1,111 @@
+{
+  "id": "mestredocharme-serie-05",
+  "tema": "chamar para sair",
+  "passagem": "chamar para sair",
+  "angulo": "passo_a_passo",
+  "arte": "escuro",
+  "base": "base.jpg",
+  "crops": [
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ],
+    [
+      0.5,
+      0.5,
+      1.2
+    ]
+  ],
+  "capa_pos": "bottom",
+  "ganchos": [
+    {
+      "tag": "PASSO A PASSO",
+      "linhas": [
+        "COMO *CHAMAR ELA*",
+        "PRA SAIR SEM",
+        "FORÇAR?"
+      ]
+    }
+  ],
+  "gancho_usado": 0,
+  "slides": [
+    {
+      "tag": "PASSO 1",
+      "titulo": [
+        "ESPERE O PAPO",
+        "*FLUIR*"
+      ],
+      "texto": "Convide quando os dois estão perguntando e respondendo. Se só você puxa assunto, ainda não é hora.",
+      "ref": ""
+    },
+    {
+      "tag": "PASSO 2",
+      "titulo": [
+        "USE ALGO QUE",
+        "ELA *JÁ DISSE*"
+      ],
+      "texto": "Ela falou de café, filme ou comida japonesa? O convite nasce daí e soa natural.",
+      "ref": ""
+    },
+    {
+      "tag": "PASSO 3",
+      "titulo": [
+        "CONVIDE COM",
+        "*DIA E LUGAR*"
+      ],
+      "texto": "“Vamos marcar algo” morre no ar. Proposta concreta é mais fácil de responder.",
+      "ref": ""
+    },
+    {
+      "tag": "DIGA ASSIM",
+      "titulo": [
+        "CURTO E",
+        "*CLARO*"
+      ],
+      "texto": "“Você falou tanto daquele café que fiquei curioso. Topa ir comigo no sábado à tarde?”",
+      "ref": ""
+    },
+    {
+      "tag": "PASSO 4",
+      "titulo": [
+        "DEIXE A *SAÍDA*",
+        "ABERTA"
+      ],
+      "texto": "“Se não der, sem problema.” Lugar público e horário tranquilo deixam qualquer pessoa mais à vontade.",
+      "ref": ""
+    },
+    {
+      "tag": "SE ELA DISSER NÃO",
+      "titulo": [
+        "AGRADEÇA E",
+        "*RESPEITE*"
+      ],
+      "texto": "“Tranquilo, obrigado por falar.” Sem insistir e sem pedir explicação. Não é não.",
+      "ref": ""
+    }
+  ],
+  "legenda": "Como chamar ela pra sair sem forçar?\n\n1️⃣ Espere o papo fluir dos dois lados\n2️⃣ Use algo que ela já contou\n3️⃣ Proponha dia e lugar\n4️⃣ Deixe claro que tudo bem se não der\n\nE se ela disser não, agradeça e respeite. Isso também é charme.\n\nQual foi o melhor convite que você já fez? 👇",
+  "hashtags": [],
+  "legenda_final": "Como chamar ela pra sair sem forçar?\n\n1️⃣ Espere o papo fluir dos dois lados\n2️⃣ Use algo que ela já contou\n3️⃣ Proponha dia e lugar\n4️⃣ Deixe claro que tudo bem se não der\n\nE se ela disser não, agradeça e respeite. Isso também é charme.\n\nQual foi o melhor convite que você já fez? 👇\n\n📌 Salve este post para consultar depois e siga @mestredalabia para mais dicas.\n\n🤖 André Borges é um personagem criado com IA.\n\n#relacionamento #relacionamentos #paquera #dicasdeconversa #flerte"
+}
