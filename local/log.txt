@@ -2,3 +2,8 @@
 [29/12 17:09:50] bibliaclara seguir: 3 seguidos nesta rodada
 [29/12 18:23:00] bibliaclara seguir: começando
 [29/12 18:23:00] bibliaclara seguir: 1 seguidos nesta rodada
+[30/12 12:45:59] m seguir: chegou a hora de seguir
+[30/12 12:45:59] m seguir: começando
+[30/12 12:45:59] m seguir ERRO (tentativa 1): Page.goto: Target page, context or browser has been closed
+[30/12 12:45:59] m seguir ERRO (tentativa 2): Page.goto: Target page, context or browser has been closed
+[30/12 12:45:59] m seguir: 3 seguidos nesta rodada

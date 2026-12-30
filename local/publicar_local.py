@@ -481,9 +481,8 @@ def abrir_seguidores(page, fonte):
     """Clica em "N seguidores"; o Instagram muda o link com frequência, então tenta mais de um jeito."""
     texto = re.compile(r"^[\d.,\s]*(mil|mi|k|m)?\s*(seguidores|followers)$", re.I)
     candidatos = [
-        page.locator('main a[href*="/followers"]'),
-        page.locator('a[href*="/followers"]'),
-        page.get_by_role("link", name=re.compile(r"seguidores|followers", re.I)),
+        page.get_by_role("link", name=texto),   # "369 mil seguidores" (o endereço às vezes é só "#")
+        page.locator('a[href*="/followers"]:not([href*="mutual"])'),   # mutualOnly = só os em comum
         page.get_by_role("button", name=texto),
         page.get_by_text(texto),
     ]
@@ -498,6 +497,10 @@ def abrir_seguidores(page, fonte):
             c.first.click(timeout=6000)
             page.locator('div[role="dialog"]').get_by_role(
                 "button", name=re.compile(r"^Seguir$|^Follow$|^Seguindo$|^Following$")).first.wait_for(state="visible", timeout=12000)
+            todos = page.locator('div[role="dialog"]').get_by_text(re.compile(r"^(Ver todos os seguidores|See all followers)$", re.I))
+            if todos.count():   # abriu só a lista de seguidores em comum
+                todos.first.click(timeout=6000)
+                pausa(3, 5)
             return True
         except Exception:
             continue
