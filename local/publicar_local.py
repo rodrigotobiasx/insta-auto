@@ -487,9 +487,9 @@ def abrir_seguidores(page, fonte):
     return False
 
 
-def seguir_na_pagina(page, fontes, quantos, ja_seguidos):
+def seguir_na_pagina(page, fontes, quantos, ja_seguidos, seguidos=None):
     """Abre a lista de seguidores de um perfil parecido e segue alguns. Devolve (seguidos, bloqueado)."""
-    seguidos = []
+    seguidos = [] if seguidos is None else seguidos
     random.shuffle(fontes)
     for fonte in fontes:
         if len(seguidos) >= quantos:
@@ -594,12 +594,13 @@ def rodada_seguir(cfg, forcar=False):
         pid = achar_perfil(cfg, pid_nome)
         ja = set(info.get("seguidos", []))
         log(conta, "seguir: começando")
+        parcial = []
         try:
             feitos, bloqueado = com_navegador(
-                cfg, pid, lambda page: seguir_na_pagina(page, list(conf.get("fontes", [])), int(conf.get("por_vez", 3)), ja))
+                cfg, pid, lambda page: seguir_na_pagina(page, list(conf.get("fontes", [])), int(conf.get("por_vez", 3)), ja, parcial))
         except Exception as e:
             log(conta, "seguir ERRO:", e)
-            continue
+            feitos, bloqueado = parcial, False   # guarda quem já foi seguido antes do erro
         if feitos or bloqueado:
             info["ultimo"] = time.time()   # sem ninguém seguido, tenta de novo na próxima rodada
         info["seguidos"] = (info.get("seguidos", []) + feitos)[-5000:]
