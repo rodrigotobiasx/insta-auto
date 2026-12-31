@@ -1,10 +1,17 @@
 {
  "_explicacao": "Horários (do PC) em que o robô pode abrir o BitBrowser. Fora disso ele não abre nada.",
  "janelas": [
-  "06:00-06:59",
   "08:00-08:59",
+  "09:00-09:59",
   "10:00-10:59",
-  "13:00-16:59"
+  "11:00-11:59"
  ],
- "_hoje": "31/12: janela extra 13h-16h para repor o que não rodou de manhã (voltar ao normal depois)"
+ "extras": {
+  "2026-12-31": [
+   "13:00-13:59",
+   "14:00-14:59",
+   "15:00-15:59",
+   "16:00-16:59"
+  ]
+ }
 }

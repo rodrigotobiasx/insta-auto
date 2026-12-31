@@ -796,7 +796,11 @@ def dentro_da_janela(cfg, quando=None):
     """O robô só abre o BitBrowser nas janelas de local/janelas.json (padrão: 08h, 09h, 10h e 11h)."""
     try:
         r = requests.get(raw(cfg, "local/janelas.json"), params={"t": int(time.time())}, timeout=30)
-        janelas = r.json().get("janelas") if r.status_code == 200 else None
+        dados = r.json() if r.status_code == 200 else {}
+        janelas = dados.get("janelas")
+        extra = (dados.get("extras") or {}).get((quando or datetime.now()).strftime("%Y-%m-%d"))
+        if extra:   # horários a mais só para aquele dia
+            janelas = (janelas or JANELAS_PADRAO) + extra
     except Exception:
         janelas = None
     janelas = janelas or JANELAS_PADRAO

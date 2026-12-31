@@ -44,10 +44,10 @@ if (-not (Test-Path $cfg)) {
     $obj | ConvertTo-Json -Depth 4 | Set-Content -Encoding UTF8 $cfg
 }
 
-Write-Host "4/4 Agendando para 08h, 09h, 10h e 11h, sem janela..."
+Write-Host "4/4 Agendando de hora em hora, sem janela (so abre o BitBrowser nos horarios do janelas.json)..."
 $acao = New-ScheduledTaskAction -Execute "wscript.exe" -Argument "`"$dir\oculto.vbs`""
-$horas = 8, 9, 10, 11 | ForEach-Object { New-ScheduledTaskTrigger -Daily -At "$($_):00" }
-Register-ScheduledTask -TaskName "InstaAuto Publicador" -Action $acao -Trigger $horas -Force | Out-Null
+$horas = 0..23 | ForEach-Object { New-ScheduledTaskTrigger -Daily -At "$($_):00" }
+Register-ScheduledTask -TaskName "InstaAuto Publicador" -Action $acao -Trigger $horas -Settings (New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries) -Force | Out-Null
 
 Write-Host ""
 Write-Host "Pronto. Pasta: $dir"
