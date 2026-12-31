@@ -29,6 +29,13 @@ ESTADO = os.path.join(AQUI, "estado.json")
 TRAVA = os.path.join(AQUI, "rodando.lock")
 
 
+for _saida in (sys.stdout, sys.stderr):   # emoji no texto não pode derrubar o robô no Windows
+    try:
+        _saida.reconfigure(errors="replace")
+    except Exception:
+        pass
+
+
 def log(*a):
     linha = f"[{datetime.now():%d/%m %H:%M:%S}] " + " ".join(str(x) for x in a)
     print(linha, flush=True)
