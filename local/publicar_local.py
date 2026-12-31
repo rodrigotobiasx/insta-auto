@@ -584,6 +584,105 @@ def seguir_na_pagina(page, fontes, quantos, ja_seguidos, seguidos=None):
     return seguidos, False
 
 
+# ---------------- Comentar em posts de perfis parecidos ----------------
+
+def config_comentar(cfg):
+    try:
+        r = requests.get(raw(cfg, "local/comentar.json"), params={"t": int(time.time())}, timeout=60)
+        return r.json() if r.status_code == 200 else {}
+    except Exception:
+        return {}
+
+
+def comentar_na_pagina(page, fontes, frases, ja_comentados, ultimas_frases):
+    """Abre o post mais recente ainda não comentado de um perfil parecido e deixa um comentário curto."""
+    random.shuffle(fontes)
+    for fonte in fontes:
+        page.goto(f"https://www.instagram.com/{fonte}/", wait_until="domcontentloaded")
+        pausa(5, 8)
+        if "accounts/login" in page.url:
+            raise RuntimeError("O perfil do BitBrowser não está logado no Instagram")
+        fechar_avisos(page)
+        links = []
+        for a in page.locator('a[href*="/p/"], a[href*="/reel/"]').all()[:9]:
+            try:
+                h = a.get_attribute("href") or ""
+            except Exception:
+                continue
+            h = h.split("?")[0]
+            if h and h not in links:
+                links.append(h)
+        alvo = next((h for h in links[1:6] + links[:1] if h not in ja_comentados), None)  # pula o 1º (pode ser fixado)
+        if not alvo:
+            continue
+        page.goto("https://www.instagram.com" + alvo, wait_until="domcontentloaded")
+        pausa(6, 9)
+        fechar_avisos(page)
+        opcoes = [f for f in frases if f not in ultimas_frases] or frases
+        texto = random.choice(opcoes)
+        caixa = page.locator('textarea[aria-label*="coment" i], textarea[aria-label*="comment" i], textarea[placeholder*="coment" i]').first
+        try:
+            caixa.click(timeout=10000)
+        except Exception:
+            log(f"comentar: não achei a caixa de comentário em {alvo}")
+            continue
+        pausa(1, 2)
+        caixa = page.locator('textarea[aria-label*="coment" i], textarea[aria-label*="comment" i], textarea[placeholder*="coment" i]').first
+        for letra in texto:
+            caixa.type(letra, delay=random.randint(40, 120))
+        pausa(1, 3)
+        enviado = False
+        for nome in (re.compile(r"^Publicar$|^Post$", re.I),):
+            b = page.get_by_role("button", name=nome)
+            if b.count():
+                try:
+                    b.last.click(timeout=6000)
+                    enviado = True
+                except Exception:
+                    pass
+        if not enviado:
+            page.keyboard.press("Enter")
+        pausa(4, 6)
+        if BLOQUEIO.search(page.locator("body").inner_text()[:20000]):
+            log("comentar: o Instagram mostrou aviso de bloqueio; parando")
+            return None, True
+        log(f"comentar: comentei em {alvo} (@{fonte}): {texto}")
+        return (alvo, texto), False
+    return None, False
+
+
+def rodada_comentar(cfg, forcar=False):
+    conf_geral = config_comentar(cfg)
+    for conta, pid_nome in cfg["contas"].items():
+        conf = conf_geral.get(conta) or {}
+        if not conf.get("ativo") or not conf.get("frases"):
+            continue
+        estado = ler(ESTADO, {"publicados": {}, "ultimo": {}})
+        info = estado.setdefault("comentar", {}).setdefault(conta, {"ultimo": 0, "pausado_ate": 0, "posts": [], "frases": []})
+        if not forcar:
+            if time.time() < info.get("pausado_ate", 0):
+                continue
+            if time.time() - info.get("ultimo", 0) < float(conf.get("a_cada_horas", 4)) * 3600 - 600:
+                continue
+        log(conta, "comentar: começando")
+        try:
+            feito, bloqueado = com_navegador(cfg, achar_perfil(cfg, pid_nome), lambda page: comentar_na_pagina(
+                page, list(conf.get("fontes", [])), list(conf["frases"]), set(info.get("posts", [])), info.get("frases", [])[-8:]))
+        except Exception as e:
+            log(conta, "comentar ERRO:", e)
+            feito, bloqueado = None, False
+        estado = ler(ESTADO, {"publicados": {}, "ultimo": {}})
+        info = estado.setdefault("comentar", {}).setdefault(conta, info)
+        info["ultimo"] = time.time()
+        if feito:
+            info["posts"] = (info.get("posts", []) + [feito[0]])[-500:]
+            info["frases"] = (info.get("frases", []) + [feito[1]])[-50:]
+        if bloqueado:
+            info["pausado_ate"] = time.time() + 48 * 3600
+            avisar(cfg, f"⚠️ {conta}: Instagram mostrou aviso ao comentar; pausei os comentários por 48 h")
+        gravar(ESTADO, estado)
+
+
 def rodada_seguir(cfg, forcar=False):
     conf_geral = config_seguir(cfg)
     estado = ler(ESTADO, {"publicados": {}, "ultimo": {}})
@@ -818,7 +917,7 @@ def main():
             print(f"- nome: {p.get('name')} | id: {p.get('id')} | nº {p.get('seq')}")
         return
     ensaio = "--ensaio" in sys.argv
-    manual = any(x in sys.argv for x in ("--ensaio", "--seguir", "--explorar", "--agora"))
+    manual = any(x in sys.argv for x in ("--ensaio", "--seguir", "--explorar", "--agora", "--comentar"))
     if not manual and not dentro_da_janela(cfg):
         return   # fora dos horários permitidos: não abre nada (nem o BitBrowser)
     try:
@@ -850,6 +949,9 @@ def main():
         if "--seguir" in sys.argv:
             rodada_seguir(cfg, forcar=True)
             return
+        if "--comentar" in sys.argv:
+            rodada_comentar(cfg, forcar=True)
+            return
         if "--explorar" in sys.argv:
             explorar_meta(cfg)
             return
@@ -863,6 +965,10 @@ def main():
                 rodada_seguir(cfg)
             except Exception as e:
                 log("seguir ERRO:", e)
+            try:
+                rodada_comentar(cfg)
+            except Exception as e:
+                log("comentar ERRO:", e)
             try:
                 explorar_meta(cfg)
             except Exception as e:

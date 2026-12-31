@@ -1,0 +1,49 @@
+{
+ "_explicacao": "Comentários em posts de perfis parecidos. Um comentário por vez, no máximo a cada 'a_cada_horas'. Nunca repete o mesmo post nem o mesmo texto seguido. Sem links e sem pedir para seguir.",
+ "bibliaclara": {
+  "ativo": true,
+  "fontes": ["biblianimada23", "bibliaemarte17"],
+  "a_cada_horas": 4,
+  "frases": [
+   "Amém! Que palavra forte para começar o dia 🙏",
+   "Glória a Deus por essa mensagem. Precisava ler isso hoje.",
+   "Que lindo! A Palavra de Deus sempre traz paz ao coração 🙌",
+   "Isso me lembrou que Deus nunca nos abandona. Amém!",
+   "Mensagem abençoada. Que Deus continue usando vocês 🙏",
+   "Senhor, fortalece a nossa fé. Amém!",
+   "Que reflexão bonita. A Bíblia é viva e atual!",
+   "Deus é fiel em todo tempo. Obrigado por compartilhar 🙏",
+   "Palavra que consola. Que Deus abençoe cada um que ler isso.",
+   "Amém! Que o Senhor nos dê sabedoria para viver isso.",
+   "Que arte linda e que mensagem verdadeira 🙌",
+   "Ler isso hoje foi um recado de Deus pra mim. Amém!",
+   "A fé move montanhas. Glória a Deus!",
+   "Que Deus abençoe esse trabalho de levar a Palavra a tanta gente.",
+   "Amém! Que nunca falte a Palavra na nossa casa 🙏",
+   "Jesus é o caminho, a verdade e a vida. Amém!",
+   "Que paz essa mensagem trouxe. Obrigado!",
+   "Salvei para ler de novo. Palavra abençoada 🙏",
+   "Deus está no controle de tudo. Amém!",
+   "Que história linda da Bíblia. Nunca canso de aprender 🙌"
+  ]
+ },
+ "mestredocharme": {
+  "ativo": true,
+  "fontes": ["labianapratica"],
+  "a_cada_horas": 4,
+  "frases": [
+   "Conteúdo muito bom. Simples e direto ao ponto 👏",
+   "Isso aqui é ouro pra quem trava na conversa.",
+   "Verdade! Confiança e respeito fazem toda a diferença.",
+   "Dica prática demais. Salvei aqui.",
+   "Faz todo sentido. A maioria erra justamente nisso.",
+   "Excelente ponto. Conversa boa é leve e sem pressão.",
+   "Muito bem explicado 👏",
+   "Concordo 100%. Ser natural funciona mais que qualquer frase pronta.",
+   "Esse é o tipo de conteúdo que faltava quando eu tinha 18 anos 😂",
+   "Ótima dica. Ouvir de verdade já muda tudo.",
+   "Simples, mas pouca gente faz. Muito bom!",
+   "Respeito e bom humor sempre. Ótimo post!"
+  ]
+ }
+}
