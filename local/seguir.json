@@ -9,7 +9,7 @@
   "por_vez": 3,
   "a_cada_horas": 0.9,
   "das": 6,
-  "ate": 11
+  "ate": 17
  },
  "mestredocharme": {
   "ativo": true,
@@ -19,6 +19,6 @@
   "por_vez": 2,
   "a_cada_horas": 0.9,
   "das": 6,
-  "ate": 11
+  "ate": 17
  }
 }
