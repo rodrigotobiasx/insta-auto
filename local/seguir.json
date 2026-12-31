@@ -1,24 +1,24 @@
 {
- "_explicacao": "Seguir pessoas que seguem perfis parecidos. O PC lê este arquivo do GitHub a cada rodada; dá para mudar daqui sem mexer no PC.",
- "bibliaclara": {
-  "ativo": true,
-  "fontes": [
-   "biblianimada23",
-   "bibliaemarte17"
-  ],
-  "por_vez": 3,
-  "a_cada_horas": 2,
-  "das": 6,
-  "ate": 11
- },
- "mestredocharme": {
-  "ativo": true,
-  "fontes": [
-   "labianapratica"
-  ],
-  "por_vez": 2,
-  "a_cada_horas": 2,
-  "das": 6,
-  "ate": 11
- }
+  "_explicacao": "Seguir pessoas que seguem perfis parecidos. O PC lê este arquivo do GitHub a cada rodada; dá para mudar daqui sem mexer no PC.",
+  "bibliaclara": {
+    "ativo": true,
+    "fontes": [
+      "biblianimada23",
+      "bibliaemarte17"
+    ],
+    "por_vez": 3,
+    "a_cada_horas": 2,
+    "das": 6,
+    "ate": 23
+  },
+  "mestredocharme": {
+    "ativo": true,
+    "fontes": [
+      "labianapratica"
+    ],
+    "por_vez": 2,
+    "a_cada_horas": 2,
+    "das": 6,
+    "ate": 23
+  }
 }
