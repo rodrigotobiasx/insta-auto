@@ -821,6 +821,13 @@ def main():
     manual = any(x in sys.argv for x in ("--ensaio", "--seguir", "--explorar", "--agora"))
     if not manual and not dentro_da_janela(cfg):
         return   # fora dos horários permitidos: não abre nada (nem o BitBrowser)
+    try:
+        pz0 = requests.get(raw(cfg, "local/pausa.json"), params={"t": int(time.time())}, timeout=30)
+        ate0 = pz0.json().get("ate") if pz0.status_code == 200 else None
+        if not manual and ate0 and datetime.now().astimezone() < datetime.fromisoformat(ate0):
+            return   # pausado: não toca no BitBrowser
+    except Exception:
+        pass
     try:  # lista local dos perfis (nome e id), para ligar contas novas no config.json
         gravar(os.path.join(AQUI, "perfis.json"),
                [{"nome": p.get("name"), "id": p.get("id"), "seq": p.get("seq")} for p in listar_perfis(cfg)])
