@@ -143,8 +143,8 @@
       "https://raw.githubusercontent.com/rodrigotobiasx/insta-auto/main/fila/mestredocharme/mestredocharme-serie-07/slide_8.jpg"
     ],
     "status": "pronto",
-    "publicar_apos": "2027-01-02T08:00:00-03:00",
-    "pronto_em": "2027-01-02T08:00:00-03:00"
+    "publicar_apos": "2027-01-01T18:45:00-03:00",
+    "pronto_em": "2027-01-01T18:45:00-03:00"
   },
   {
     "id": "mestredocharme-serie-08",
@@ -164,8 +164,8 @@
       "https://raw.githubusercontent.com/rodrigotobiasx/insta-auto/main/fila/mestredocharme/mestredocharme-serie-08/slide_8.jpg"
     ],
     "status": "pronto",
-    "publicar_apos": "2027-01-02T10:00:00-03:00",
-    "pronto_em": "2027-01-02T10:00:00-03:00"
+    "publicar_apos": "2027-01-02T08:00:00-03:00",
+    "pronto_em": "2027-01-02T08:00:00-03:00"
   },
   {
     "id": "mestredocharme-serie-09",
@@ -185,8 +185,8 @@
       "https://raw.githubusercontent.com/rodrigotobiasx/insta-auto/main/fila/mestredocharme/mestredocharme-serie-09/slide_8.jpg"
     ],
     "status": "pronto",
-    "publicar_apos": "2027-01-03T08:00:00-03:00",
-    "pronto_em": "2027-01-03T08:00:00-03:00"
+    "publicar_apos": "2027-01-02T10:00:00-03:00",
+    "pronto_em": "2027-01-02T10:00:00-03:00"
   },
   {
     "id": "mestredocharme-serie-10",
@@ -206,7 +206,7 @@
       "https://raw.githubusercontent.com/rodrigotobiasx/insta-auto/main/fila/mestredocharme/mestredocharme-serie-10/slide_8.jpg"
     ],
     "status": "pronto",
-    "publicar_apos": "2027-01-03T10:00:00-03:00",
-    "pronto_em": "2027-01-03T10:00:00-03:00"
+    "publicar_apos": "2027-01-03T08:00:00-03:00",
+    "pronto_em": "2027-01-03T08:00:00-03:00"
   }
 ]
