@@ -182,14 +182,22 @@ def iniciar_bitbrowser(cfg):
     return False
 
 
+_bb_respondeu = False
+
+
 def bb(cfg, rota, dados):
+    global _bb_respondeu
     base = cfg.get("bitbrowser_api", "http://127.0.0.1:54345")
     try:
         r = requests.post(f"{base}/{rota}", json=dados, timeout=120)
     except requests.ConnectionError:
+        if _bb_respondeu:   # estava aberto e fechou no meio da rodada: foi o Rodrigo, não reabre
+            log("o BitBrowser foi fechado durante a rodada; parando até o próximo horário")
+            raise SystemExit(0)
         if not iniciar_bitbrowser(cfg):
             raise RuntimeError("O BitBrowser está fechado. Deixe o BitBrowser aberto (pode ficar minimizado).")
         r = requests.post(f"{base}/{rota}", json=dados, timeout=120)
+    _bb_respondeu = True
     j = r.json()
     if not j.get("success"):
         raise RuntimeError(f"BitBrowser {rota}: {j.get('msg')}")
