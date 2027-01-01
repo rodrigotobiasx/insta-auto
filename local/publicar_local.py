@@ -38,7 +38,10 @@ for _saida in (sys.stdout, sys.stderr):   # emoji no texto não pode derrubar o 
 
 def log(*a):
     linha = f"[{datetime.now():%d/%m %H:%M:%S}] " + " ".join(str(x) for x in a)
-    print(linha, flush=True)
+    try:
+        print(linha, flush=True)
+    except UnicodeEncodeError:  # console do Windows não mostra emoji: troca por ?
+        print(linha.encode("ascii", "replace").decode(), flush=True)
     with open(os.path.join(AQUI, "log.txt"), "a", encoding="utf-8") as fh:
         fh.write(linha + "\n")
 
